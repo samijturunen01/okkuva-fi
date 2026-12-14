@@ -1,0 +1,57 @@
+{
+  "name": "okkuva-fi",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "okkuva.fi – Okkuva × Hades Design: ohjattu palvelukonfiguraattori (React, Vite, TypeScript, prerender, GitHub Pages, Apps Script).",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && node scripts/build.mjs",
+    "build:core": "node scripts/build-core.mjs",
+    "preview": "node scripts/serve-dist.mjs",
+    "typecheck": "tsc -b",
+    "lint": "eslint .",
+    "test": "node scripts/vitest.mjs run",
+    "test:coverage": "node scripts/vitest.mjs run --coverage",
+    "test:e2e": "playwright test",
+    "check": "node scripts/check-dist.mjs",
+    "check:secrets": "node scripts/check-secrets.mjs",
+    "check:references": "node scripts/check-references.mjs",
+    "verify:deploy": "node scripts/verify-deploy.mjs",
+    "media": "node scripts/process-media.mjs",
+    "og": "node scripts/og-images.mjs",
+    "icons": "node scripts/icons.mjs",
+    "speedtest": "node scripts/speedtest.mjs",
+    "shots": "node scripts/review-shots.mjs",
+    "validate": "npm run lint && npm run typecheck && npm test && npm run build && npm run check && npm run check:references && npm run check:secrets && npm run test:e2e"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@fontsource-variable/fraunces": "^5.3.2",
+    "@fontsource-variable/hanken-grotesk": "^5.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^8.5.4"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "sharp": "^0.35.5",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vite": "^8.4.3",
+    "vitest": "^5.1.2"
+  }
+}
