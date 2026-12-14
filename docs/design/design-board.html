@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Design board – Okkuva × Hades Design (Phase 2)</title>
+<!--
+  STAATTINEN SUUNNITTELUNÄYTE (Phase 2). Ei sivuston koodia eikä uudelleenkäytettäviä komponentteja.
+  Fontit ladataan tässä näytteessä Google Fontsista vain esikatselun helpottamiseksi;
+  tuotannossa fontit ovat itse isännöityjä (@fontsource-variable, TP-35) eikä sivusto tee kolmannen osapuolen pyyntöjä.
+  Tokenit: docs/DESIGN_SYSTEM.md §2–§8. Kuvapaikat ovat merkittyjä paikkamerkkejä (ei tekoälykuvia).
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Hanken+Grotesk:wght@300..800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --action-bg: linear-gradient(135deg, #ffa53a, #f86b2c);
+  --action-ink: #121213;
+  --f-ui: 'Hanken Grotesk', system-ui, sans-serif;
+  --f-okk: 'Bricolage Grotesque', 'Hanken Grotesk', sans-serif;
+  --f-had: 'Fraunces', Georgia, serif;
+}
+[data-theme='duo'], [data-surface='duo'] {
+  --canvas: #f5f0e8; --surface: #fffcf8; --surface-alt: #ece5da; --ink: #17151a; --ink-2: #4a4650; --ink-3: #6b6570;
+  --border: #d9d0c3; --border-strong: #8a8178; --accent-text: #b63c0b; --selected-bg: #fbeadc; --selected-border: #b63c0b;
+  --focus-ring: #17151a; --success: #1d6b3f; --success-bg: #e6f4ec; --warning: #8a5300; --warning-bg: #fdf3e1;
+  --shadow-card: 0 1px 2px rgb(23 21 26 / .06), 0 12px 32px rgb(23 21 26 / .07); --r-md: 18px; --r-lg: 28px;
+  color-scheme: light;
+}
+[data-theme='okkuva'], [data-surface='okkuva'] {
+  --canvas: #fffcf8; --surface: #ffffff; --surface-alt: #fff3e8; --ink: #121213; --ink-2: #4b4a48; --ink-3: #6e6a63;
+  --border: #efe3d6; --border-strong: #857b70; --accent-text: #c2410c; --selected-bg: #fff3e8; --selected-border: #c2410c;
+  --focus-ring: #121213; --success: #1d6b3f; --success-bg: #e6f4ec; --warning: #8a5300; --warning-bg: #fdf3e1;
+  --shadow-card: 0 1px 2px rgb(18 18 19 / .05), 0 14px 34px rgb(194 65 12 / .08); --r-md: 22px; --r-lg: 32px;
+  color-scheme: light;
+}
+[data-theme='hades'], [data-surface='hades'] {
+  --canvas: #09080d; --surface: #100e16; --surface-alt: #17141f; --ink: #ece8f2; --ink-2: #bdb6ca; --ink-3: #958da4;
+  --border: #2a2633; --border-strong: #6c6480; --accent-text: #ff7a3d; --selected-bg: #1c130f; --selected-border: #ff7a3d;
+  --focus-ring: #ffb36b; --success: #7fe0b0; --success-bg: #10261c; --warning: #ffcf70; --warning-bg: #2a2010;
+  --shadow-card: 0 0 0 1px rgb(255 255 255 / .06), 0 20px 48px rgb(0 0 0 / .5); --r-md: 16px; --r-lg: 24px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--f-ui); background: var(--canvas); color: var(--ink); font-size: 16px; line-height: 1.6; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+header.board { background: #1b2a44; color: #fff; padding: 20px 0; }
+header.board p { margin: 4px 0 0; color: #c9d5e8; font-size: 14px; }
+h2.sec { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); margin: 64px 0 20px; font-weight: 700; }
+.eyebrow { font-size: 13px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+
+/* Etusivun konsepti */
+.home { padding: 48px 0 56px; }
+.lockup { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 15px; }
+.okk-logo { display: inline-grid; place-items: center; width: 108px; height: 38px; border: 1.5px dashed #e3b48c; border-radius: 8px; font-size: 11px; color: #8c877f; background: #fff3e8; }
+.h-mark { width: 32px; height: 32px; border-radius: 8px; background: #141318; border: 1.5px solid #a58bff; color: #ece8f2; display: grid; place-items: center; font-weight: 700; font-size: 16px; }
+.home h1 { font-size: clamp(2.5rem, 1.5rem + 3vw, 3.6rem); line-height: 1.06; font-weight: 800; letter-spacing: -.02em; margin: 56px 0 10px; text-wrap: balance; }
+.lead { font-size: 1.2rem; color: var(--ink-2); margin: 0; }
+.steps { display: flex; gap: 10px; flex-wrap: wrap; margin: 20px 0 36px; }
+.steps span { background: var(--surface-alt); color: var(--ink-2); border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 600; }
+/* Palvelukortit: ALLEKKAIN kaikilla leveyksillä (OP-30) – ei sarakeruudukkoa millään breakpointilla. */
+.portals { display: grid; grid-template-columns: 1fr; gap: 32px; }
+.portal { position: relative; overflow: hidden; border-radius: var(--r-lg); padding: 24px; background: var(--surface); color: var(--ink); border: 1px solid var(--border); box-shadow: var(--shadow-card); display: grid; grid-template-columns: 1fr; gap: 24px; text-decoration: none; transition: transform .32s var(--ease-out), box-shadow .32s var(--ease-out); }
+@media (min-width: 1024px) { .portal { grid-template-columns: 5fr 7fr; gap: 56px; padding: 48px; min-height: 440px; align-items: center; } }
+.portal:hover { transform: translateY(-4px); }
+.portal:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+.portal > * { min-width: 0; }
+.portal .ptext { display: flex; flex-direction: column; align-items: flex-start; }
+.portal h3 { margin: 22px 0 10px; font-size: clamp(2.3rem, 1.6rem + 2.4vw, 3.4rem); line-height: 1; }
+.portal p { margin: 0; color: var(--ink-2); font-size: 1.12rem; max-width: 34ch; }
+.portal .price { font-weight: 750; font-size: 1.2rem; margin: 28px 0 14px; }
+.portal .cta { display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; padding: 15px 28px; background: var(--action-bg); color: var(--action-ink); font-weight: 650; min-width: min(100%, 320px); }
+.portal .pvis { position: relative; min-height: 240px; display: flex; align-items: center; justify-content: center; gap: 14px; }
+.ph { width: 30%; max-width: 170px; aspect-ratio: 9 / 16; border-radius: 22px; background: #2a2730; border: 1.5px solid #cbbfb1; display: grid; place-items: center; color: #c3bdcd; font-size: 11px; text-align: center; padding: 8px; }
+.ph.big { max-width: 200px; width: 34%; }
+.portal[data-surface='okkuva'] { background: radial-gradient(60% 70% at 88% 8%, rgb(255 165 58 / .30), transparent 60%), var(--canvas); }
+.portal[data-surface='okkuva'] h3 { font-family: var(--f-okk); font-weight: 800; letter-spacing: -.02em; }
+.portal[data-surface='hades'] { background: radial-gradient(70% 45% at 70% 120%, rgb(255 106 43 / .34), transparent 65%), radial-gradient(80% 24% at 50% -6%, rgb(165 139 255 / .16), transparent 70%), var(--canvas); border-color: #2a2633; }
+.portal[data-surface='hades'] h3 { font-family: var(--f-had); font-style: italic; font-weight: 600; }
+.browser { width: 100%; max-width: 560px; border-radius: 12px; overflow: hidden; border: 1px solid #2a2633; background: #17141f; }
+.browser .bar { height: 26px; background: #221e2c; display: flex; gap: 6px; align-items: center; padding: 0 12px; }
+.browser .bar i { width: 8px; height: 8px; border-radius: 50%; background: #6c6480; }
+.browser .shot { aspect-ratio: 16 / 10; display: grid; place-items: center; color: #958da4; font-size: 12px; border-top: 1px dashed #6c6480; padding: 12px; text-align: center; }
+.mob { position: absolute; right: 2%; bottom: -6px; width: 22%; max-width: 130px; aspect-ratio: 9 / 18; border-radius: 20px; background: #0e0d12; border: 1.5px solid #6c6480; display: grid; place-items: center; color: #958da4; font-size: 11px; }
+.portal.boost { background: radial-gradient(50% 40% at 20% 0%, rgb(255 165 58 / .10), transparent 70%), var(--surface); }
+.portal.boost h3 { font-family: var(--f-okk); font-weight: 800; letter-spacing: -.02em; }
+.portal.boost ul { padding-left: 0; list-style: none; margin: 18px 0 0; color: var(--ink); line-height: 1.95; }
+.duo-split { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: 100%; align-self: stretch; }
+.duo-split > div { border-radius: 24px; padding: 22px; min-height: 220px; display: flex; flex-direction: column; gap: 8px; }
+.duo-split > div { min-width: 0; }
+.duo-split h4 { margin: 10px 0 0; font-size: clamp(1rem, 0.8rem + 1vw, 1.75rem); line-height: 1.05; overflow-wrap: anywhere; hyphens: auto; }
+@media (max-width: 599px) { .duo-split { gap: 10px; } .duo-split > div { padding: 12px; min-height: 200px; } .duo-split .okk-logo { width: 84px; font-size: 9px; } }
+.duo-split [data-surface='okkuva'] { background: radial-gradient(70% 50% at 90% 0%, rgb(255 165 58 / .26), transparent 70%), var(--canvas); border: 1px solid #efe3d6; }
+.duo-split [data-surface='okkuva'] h4 { font-family: var(--f-okk); font-weight: 800; }
+.duo-split [data-surface='hades'] { background: radial-gradient(90% 40% at 50% 115%, rgb(255 106 43 / .30), transparent 65%), var(--canvas); color: var(--ink); border: 1px solid #2a2633; }
+.duo-split [data-surface='hades'] h4 { font-family: var(--f-had); font-style: italic; font-weight: 600; }
+.duo-split small { color: var(--ink-2); font-size: 13px; }
+.duo-split .mini-ph { display: flex; gap: 8px; margin-top: auto; }
+.duo-split .mini-ph span { width: 40%; max-width: 92px; aspect-ratio: 9 / 16; border-radius: 14px; background: #2a2730; }
+.duo-split .mini-br { margin-top: auto; aspect-ratio: 16 / 10; border-radius: 10px; border: 1px dashed #6c6480; background: #17141f; }
+.duo-split .x { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 44px; height: 44px; border-radius: 50%; background: #fff; border: 1px solid #d9d0c3; display: grid; place-items: center; font-weight: 700; color: #17151a; }
+
+/* TALOS-havainnollistus (Hades-sivu, OP-31) */
+.talos { background: radial-gradient(70% 30% at 50% 108%, rgb(255 106 43 / .22), transparent 70%), #141219; color: var(--ink); border: 1px solid #a58bff; border-radius: 28px; padding: clamp(22px, 4vw, 48px); }
+.talos .eyebrow { color: #c7b6ff; }
+.talos h3 { font-family: var(--f-had); font-weight: 600; font-style: italic; font-size: clamp(1.9rem, 1.2rem + 2.4vw, 3rem); line-height: 1.12; margin: 10px 0 14px; text-wrap: balance; }
+.talos h3 em { color: var(--accent-text); }
+.talos .tlead { color: var(--ink-2); font-size: 1.08rem; max-width: 70ch; margin: 0 0 18px; }
+.talos .chip { background: var(--surface-alt); color: var(--ink-2); }
+.tsteps { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 40px; grid-template-columns: 1fr; }
+@media (min-width: 1024px) { .tsteps { grid-template-columns: 1fr 0.9fr 1.3fr; } }
+.tstep { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 20px; }
+.tstep.result { border: 1.5px solid var(--accent-text); }
+.tstep + .tstep::before { content: '↓'; position: absolute; left: 50%; top: -34px; translate: -50% 0; color: var(--accent-text); font-weight: 800; font-size: 22px; }
+@media (min-width: 1024px) { .tstep + .tstep::before { content: '→'; left: -30px; top: 50%; translate: 0 -50%; } }
+.tstep h4 { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 14px; font-size: 1.05rem; }
+.tstep h4 b { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--accent-text); color: #141212; display: grid; place-items: center; font-size: 14px; }
+.tnote { color: var(--ink-2); font-size: 13.5px; margin: 12px 0 0; }
+.fbpost { background: #f4f2f7; color: #1d1b22; border-radius: 14px; padding: 14px 16px; }
+.fbpost .who { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
+.fbpost .who i { width: 30px; height: 30px; border-radius: 50%; background: #d6d1de; }
+.fbpost .who small { display: block; color: #5b5661; font-size: 11.5px; }
+.fbpost p { margin: 0; font-size: 15px; line-height: 1.5; }
+.facts { background: var(--surface-alt); border-radius: 14px; padding: 14px; display: grid; gap: 8px; }
+.facts .target { justify-self: start; font-size: 12px; font-weight: 700; color: var(--accent-text); border: 1.5px solid var(--accent-text); border-radius: 999px; padding: 2px 10px; }
+.facts div { display: grid; grid-template-columns: 52px 1fr auto; align-items: center; gap: 8px; background: var(--surface); border-radius: 8px; padding: 6px 10px; font-size: 14px; }
+.facts .tag { font-size: 11px; font-weight: 700; border-radius: 999px; padding: 2px 8px; background: var(--surface-alt); color: var(--ink-2); }
+.facts .tag.ch { background: var(--success-bg); color: var(--success); }
+.site { background: #fffdf9; color: #24212a; border-radius: 12px; overflow: hidden; border: 1px solid #d9d0c3; }
+.site .bar { background: #ece5da; font-size: 11.5px; color: #5b5661; padding: 5px 12px; }
+.site .body { padding: 14px 18px 18px; }
+.site h5 { margin: 0 0 8px; font-size: 1.15rem; }
+.site table { width: 100%; border-collapse: collapse; font-size: 14.5px; font-variant-numeric: tabular-nums; }
+.site thead th { text-align: left; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: #5b5661; padding: 4px 6px; }
+.site tbody th { text-align: left; padding: 6px; }
+.site th.now { color: #1d6b3f; }
+.site td { padding: 6px; }
+.site td.old { color: #6b6570; }
+.site tr.changed td.old span { text-decoration: line-through; }
+.site tr.changed td.new { background: #e6f4ec; box-shadow: inset 0 0 0 1.5px #1d6b3f; border-radius: 8px; font-weight: 800; }
+.site .upd { display: inline-block; margin-top: 12px; background: #e6f4ec; color: #1d6b3f; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 3px 12px; }
+.tscope { margin-top: 36px; }
+.tscope h4 { margin: 0 0 10px; font-size: 1.05rem; }
+.tscope p { color: var(--ink-2); font-size: 14px; margin: 12px 0 0; max-width: 90ch; }
+.tbenefits { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.tbenefits li { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 16px 18px; font-weight: 650; display: flex; gap: 10px; }
+.tbenefits li::before { content: '✓'; color: var(--accent-text); font-weight: 800; }
+.tcare { margin-top: 22px; background: var(--selected-bg); border: 1.5px solid var(--selected-border); border-radius: 16px; padding: 14px 18px; font-weight: 700; }
+@media (prefers-reduced-motion: no-preference) { /* Myöhempi animaatio (DESIGN_SYSTEM §6.14) – ei toteutettu tässä näytteessä. */ }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.chip { font-size: 13px; font-weight: 600; border-radius: 999px; padding: 4px 12px; background: var(--surface-alt); color: var(--ink-2); }
+.chip.ok { background: var(--success-bg); color: var(--success); }
+.btn { display: inline-flex; justify-content: center; align-items: center; gap: 8px; border: 0; border-radius: 999px; padding: 14px 24px; font: 650 1rem var(--f-ui); cursor: pointer; text-decoration: none; transition: transform .2s var(--ease-out), filter .2s; }
+.btn.primary { background: var(--action-bg); color: var(--action-ink); }
+.btn.primary:hover { filter: brightness(1.05); }
+.btn.secondary { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--border-strong); }
+.btn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.btn.block { width: 100%; }
+
+/* Teemapaneelit */
+.themes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.theme { background: var(--canvas); color: var(--ink); border-radius: 28px; padding: 28px; border: 1px solid #d9d0c3; }
+.theme h3.display { margin: 6px 0 4px; font-size: 2.1rem; line-height: 1.05; }
+.theme[data-theme='okkuva'] h3.display { font-family: var(--f-okk); font-weight: 800; }
+.theme[data-theme='hades'] h3.display { font-family: var(--f-had); font-weight: 600; }
+.theme[data-theme='hades'] h3.display em { color: var(--accent-text); }
+.theme[data-theme='duo'] h3.display { font-weight: 800; letter-spacing: -.02em; }
+.swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 16px 0; }
+.sw { border-radius: 12px; height: 54px; border: 1px solid var(--border); display: flex; align-items: flex-end; padding: 6px; font-size: 10.5px; font-weight: 650; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); padding: 16px 18px; box-shadow: var(--shadow-card); position: relative; margin-top: 14px; }
+.choice { display: grid; grid-template-columns: 24px 1fr auto; gap: 10px; align-items: start; }
+.ind { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--border-strong); margin-top: 2px; }
+.ind.box { border-radius: 6px; }
+.card.sel { background: var(--selected-bg); border: 2px solid var(--selected-border); padding-bottom: 28px; }
+.card.sel .ind { border-color: var(--selected-border); background: radial-gradient(circle, var(--selected-border) 40%, transparent 44%); }
+.card.sel .ind.box { background: var(--selected-border); }
+.card .t { font-weight: 700; }
+.card .p { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.card .d { grid-column: 2 / 4; font-size: 14px; color: var(--ink-2); margin-top: -4px; }
+.card .state { position: absolute; right: 14px; bottom: 8px; font-size: 11px; font-weight: 700; color: var(--accent-text); }
+.badge { position: absolute; top: -11px; left: 16px; font-size: 11.5px; font-weight: 700; color: var(--accent-text); background: var(--surface); border: 1.5px solid var(--accent-text); border-radius: 999px; padding: 1px 10px; }
+.save { font-size: 12.5px; font-weight: 700; color: var(--accent-text); }
+.stepper { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+.stepper b { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--border-strong); font-size: 18px; }
+.stepper output { display: grid; place-items: center; width: 52px; height: 40px; border-radius: 10px; border: 1.5px solid var(--border-strong); font-weight: 700; }
+.stepper small { color: var(--ink-3); font-size: 12px; }
+.notice { display: flex; gap: 10px; border-radius: 12px; padding: 12px 14px; font-size: 14px; margin-top: 14px; }
+.notice.ok { background: var(--success-bg); color: var(--ink); box-shadow: inset 0 0 0 1px var(--success); }
+.notice.warn { background: var(--warning-bg); color: var(--ink); box-shadow: inset 0 0 0 1px var(--warning); }
+.notice i { font-style: normal; font-weight: 800; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; flex: none; color: var(--canvas); }
+.notice.ok i { background: var(--success); } .notice.warn i { background: var(--warning); }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 16px; }
+.focus-demo { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Hintayhteenveto */
+.summary-demo { display: grid; grid-template-columns: 1.35fr 1fr; gap: 24px; align-items: start; }
+.panel { background: var(--surface); border-radius: 28px; padding: 26px; border: 1px solid var(--border); box-shadow: var(--shadow-card); }
+.panel h4 { margin: 0 0 14px; font-size: 1.25rem; display: flex; justify-content: space-between; align-items: baseline; }
+.panel h4 small { font-size: 12px; color: var(--ink-2); font-weight: 600; }
+.grp { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); margin: 12px 0 4px; }
+.line { display: flex; justify-content: space-between; font-size: 14.5px; color: var(--ink-2); padding: 3px 0; }
+.line b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.line.disc, .line.disc b { color: var(--success); font-weight: 700; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 12px 0; }
+.total { display: flex; justify-content: space-between; align-items: end; margin: 10px 0 4px; }
+.total strong { font-size: 2.2rem; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.total span { font-weight: 650; }
+.vat { text-align: right; font-size: 12px; color: var(--ink-2); }
+.monthly { background: var(--surface-alt); border-radius: 16px; padding: 12px 14px; margin: 14px 0; }
+.meeting { font-size: 13.5px; color: var(--ink-2); font-weight: 600; margin: 10px 0 12px; }
+.brandstack { display: grid; gap: 14px; }
+.brandpanel { border-radius: 24px; padding: 20px 22px; border: 1px solid var(--border); background: var(--canvas); color: var(--ink); }
+.brandpanel h5 { margin: 0 0 10px; font-size: 1.3rem; }
+.brandpanel[data-surface='hades'] h5 { font-family: var(--f-had); font-weight: 600; }
+.brandpanel[data-surface='okkuva'] h5 { font-family: var(--f-okk); font-weight: 800; }
+.mini { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.mini .card { margin-top: 6px; padding: 12px 14px; }
+
+/* Kalenteri */
+.cal { display: grid; grid-template-columns: 340px 1fr; gap: 28px; }
+.grid7 { display: grid; grid-template-columns: repeat(7, 44px); gap: 4px; }
+.grid7 span { height: 44px; display: grid; place-items: center; border-radius: 10px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.grid7 .h { color: var(--ink-3); font-weight: 700; font-size: 12px; height: 28px; }
+.grid7 .a { background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); }
+.grid7 .x { color: var(--ink-3); background: repeating-linear-gradient(135deg, var(--surface-alt) 0 4px, transparent 4px 8px); }
+.grid7 .su { text-decoration: line-through; }
+.grid7 .t { box-shadow: inset 0 0 0 1.5px var(--ink-2); color: var(--ink-3); border-radius: 50%; }
+.grid7 .s { background: var(--action-bg); color: var(--action-ink); font-weight: 800; }
+.slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.slots span { border-radius: 999px; padding: 10px 0; text-align: center; box-shadow: inset 0 0 0 1.5px var(--border-strong); font-size: 14px; font-variant-numeric: tabular-nums; }
+.slots .s { background: var(--action-bg); box-shadow: none; color: var(--action-ink); font-weight: 750; }
+.picked { margin-top: 16px; background: var(--selected-bg); border: 1.5px solid var(--selected-border); border-radius: 14px; padding: 12px 16px; font-weight: 700; }
+.picked small { display: block; font-weight: 400; color: var(--ink-2); }
+
+table.contrast { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--surface); border-radius: 16px; overflow: hidden; }
+table.contrast td, table.contrast th { padding: 10px 14px; border-bottom: 1px solid var(--border); text-align: left; }
+.chipcol { display: inline-block; width: 14px; height: 14px; border-radius: 4px; vertical-align: -2px; margin-right: 6px; border: 1px solid #0002; }
+footer.board { margin: 80px 0 0; padding: 28px 0 40px; border-top: 1px solid var(--border); font-size: 13px; color: var(--ink-2); }
+@media (max-width: 1000px) { .themes, .summary-demo, .cal { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } .portal:hover { transform: none; } }
+</style>
+</head>
+<body data-theme="duo">
+<header class="board"><div class="wrap">
+  <strong>Okkuva × Hades Design – Design board</strong>
+  <p>Phase 2 · 14.12.2026 · päivitetty omistajan korjauksilla OP-30 (etusivun palvelukortit allekkain) ja OP-31 (TALOS-esittely) · staattinen suunnittelunäyte (ei sivuston koodia). Tekstit luonnoksia, kuvapaikat merkittyjä paikkamerkkejä. Tokenit: DESIGN_SYSTEM.md.</p>
+</div></header>
+
+<main class="wrap">
+  <h2 class="sec">1 · Etusivun konsepti (yhteinen teema "Kultainen tunti") – palvelukokonaisuudet allekkain</h2>
+  <section class="home">
+    <div class="lockup"><span class="okk-logo">[OKKUVA-logo]</span><span style="color:var(--ink-3);font-weight:300">×</span><span class="h-mark">H</span>HADES DESIGN</div>
+    <h1>Mitä yrityksesi tarvitsee seuraavaksi?</h1>
+    <p class="lead">Valitse palvelu, kokoa paketti ja näe hinta heti. Palaveri on maksuton ja sitoumukseton.</p>
+    <div class="steps"><span>1 Valitse palvelu</span><span>2 Tutustu</span><span>3 Kokoa paketti</span><span>4 Varaa maksuton palaveri</span></div>
+    <!-- Kolme palvelukokonaisuutta allekkain kaikilla leveyksillä (OP-30). Koko kortti on yksi linkki; "Tutustu …" on visuaalinen toimintavihje (span), ei sisäkkäinen painike. -->
+    <div class="portals">
+      <a class="portal" data-surface="okkuva" href="#" aria-labelledby="p1-t" aria-describedby="p1-d p1-p">
+        <div class="ptext">
+          <span class="okk-logo">[OKKUVA-logo]</span>
+          <h3 id="p1-t">Digimarkkinointi</h3>
+          <p id="p1-d">UGC-videot yrityksesi kanaviin ja kaupalliset yhteistyöt Danielin somekanavilla.</p>
+          <div class="chips"><span class="chip">UGC-markkinointi</span><span class="chip">Kaupallinen yhteistyö</span></div>
+          <div class="price" id="p1-p">alkaen 200 € + alv</div>
+          <span class="cta" aria-hidden="true">Tutustu digimarkkinointiin →</span>
+        </div>
+        <div class="pvis" aria-hidden="true"><span class="ph">[poster 9:16 – työnäyte]</span><span class="ph big">[poster 9:16 – työnäyte, oikeudet vahvistettava]</span><span class="ph">[poster 9:16 – työnäyte]</span></div>
+      </a>
+      <a class="portal" data-surface="hades" href="#" aria-labelledby="p2-t" aria-describedby="p2-d p2-p">
+        <div class="ptext">
+          <div class="lockup" style="font-size:13px;color:var(--ink-2)"><span class="h-mark">H</span>HADES DESIGN</div>
+          <h3 id="p2-t">Verkkosivut</h3>
+          <p id="p2-d">Myyntiä tukevat verkkosivut, jotka päivittyvät Facebookista.</p>
+          <div class="chips"><span class="chip">Yksi- tai monisivuiset</span><span class="chip">Päivittyy Facebook-julkaisuista</span></div>
+          <div class="price" id="p2-p">alkaen 800 € + alv</div>
+          <span class="cta" aria-hidden="true">Tutustu verkkosivuihin →</span>
+        </div>
+        <div class="pvis" aria-hidden="true">
+          <div class="browser"><div class="bar"><i></i><i></i><i></i></div><div class="shot">[Kuvakaappaus asiakastyöstä, desktop – oikeudet G-R3]</div></div>
+          <div class="mob">[mobiili]</div>
+        </div>
+      </a>
+      <a class="portal boost" href="#" aria-labelledby="p3-t" aria-describedby="p3-d p3-p">
+        <div class="ptext">
+          <span class="eyebrow">Okkuva × Hades Design</span>
+          <h3 id="p3-t">Kunnon boosti</h3>
+          <p id="p3-d">Verkkosivut ja digimarkkinointi yhdessä – yksi kokonaisuus ja yksi maksuton palaveri.</p>
+          <div class="chips"><span class="chip ok" id="p3-p">−20 % kaikista kertaluonteisista hinnoista</span></div>
+          <ul><li>✓ Hades Designin verkkosivut</li><li>✓ Vähintään yksi Okkuvan palvelu</li><li>✓ Yksi 90 min maksuton palaveri</li></ul>
+          <span class="cta" aria-hidden="true" style="margin-top:24px">Tutustu Kunnon boostiin →</span>
+        </div>
+        <div class="pvis" aria-hidden="true">
+          <div class="duo-split">
+            <div data-surface="okkuva"><span class="okk-logo">[OKKUVA-logo]</span><h4>Digimarkkinointi</h4><small>UGC-markkinointi · Kaupallinen yhteistyö</small><div class="mini-ph"><span></span><span></span></div></div>
+            <div data-surface="hades"><div class="lockup" style="font-size:12px;color:var(--ink-2)"><span class="h-mark">H</span>HADES DESIGN</div><h4>Verkkosivut</h4><small>Yksi- tai monisivuiset · päivittyvät Facebookista</small><div class="mini-br"></div></div>
+            <span class="x">×</span>
+          </div>
+        </div>
+      </a>
+    </div>
+    <p style="font-size:13px;color:var(--ink-2);margin:22px 0 0">Kortit ovat allekkain kaikilla leveyksillä (ei kolmen sarakkeen ruudukkoa). ≥ 1024 px: teksti 5/12 | visuaali 7/12; kapeammilla sisältö pystysuunnassa. Kunnon boostissa Okkuva ja Hades Design rinnakkain myös mobiilissa. Tämän jälkeen etusivulla tulevat vain referenssit ja työnäytteet sekä footer.</p>
+  </section>
+
+  <h2 class="sec">2 · Hades Design – automaattiset päivitykset Facebookista (TALOS-havainnollistus)</h2>
+  <section class="talos" data-theme="hades" aria-labelledby="talos-h">
+    <span class="eyebrow">Automaattiset päivitykset Facebookista</span>
+    <h3 id="talos-h">Julkaise Facebookissa kuten ennenkin. <em>Verkkosivusi päivittyvät automaattisesti.</em></h3>
+    <p class="tlead">Automaatio ei pelkästään näytä julkaisujasi tai päivitä uutisosiota. Se tunnistaa julkaisusta olennaiset tiedot ja päivittää ne verkkosivustosi oikeisiin sisältöosioihin – esimerkiksi aukioloaikoihin, tapahtumiin ja hinnastoon.</p>
+    <span class="chip">Havainnollistava esimerkki – ei asiakastapaus</span>
+    <ol class="tsteps">
+      <li class="tstep">
+        <h4><b>1</b>Julkaiset Facebookissa</h4>
+        <div class="fbpost">
+          <div class="who"><i></i><div><strong>Yrityksesi</strong><small>Facebook-julkaisu · 2 t</small></div></div>
+          <p>Palvelemme jatkossa pidempään! Uudet aukioloajat: ma–pe 9–18 ja la 10–16. Sunnuntaisin olemme kiinni.</p>
+        </div>
+        <p class="tnote">Kuten ennenkin – tekstinä tai kuvana, esimerkiksi julisteena tai hinnastokuvana.</p>
+      </li>
+      <li class="tstep">
+        <h4><b>2</b>Älykäs automaatio tunnistaa muuttuneet tiedot</h4>
+        <div class="facts">
+          <span class="target">Kohde: Aukioloajat-osio</span>
+          <div><b>ma–pe</b><b>9–18</b><span class="tag ch">muuttunut</span></div>
+          <div><b>la</b><b>10–16</b><span class="tag ch">muuttunut</span></div>
+          <div><b>su</b><span>suljettu</span><span class="tag">ennallaan</span></div>
+        </div>
+        <p class="tnote">Tiedot luetaan myös julkaisun kuvista. Epäselvä julkaisu ohitetaan – sivusto pysyy ennallaan.</p>
+      </li>
+      <li class="tstep result">
+        <h4><b>3</b>Verkkosivusi aukioloaikaosio päivittyy</h4>
+        <div class="site">
+          <div class="bar">● ● ● &nbsp; verkkosivusi · Aukioloajat-osio</div>
+          <div class="body">
+            <h5>Aukioloajat</h5>
+            <table>
+              <thead><tr><th scope="col"><span class="sr">Päivä</span></th><th scope="col">Ennen</th><th scope="col" class="now">Nyt</th></tr></thead>
+              <tbody>
+                <tr class="changed"><th scope="row">ma–pe</th><td class="old"><span>10–17</span></td><td class="new">9–18</td></tr>
+                <tr class="changed"><th scope="row">la</th><td class="old"><span>10–14</span></td><td class="new">10–16</td></tr>
+                <tr><th scope="row">su</th><td class="old">suljettu</td><td>suljettu</td></tr>
+              </tbody>
+            </table>
+            <span class="upd">✓ Päivitetty automaattisesti Facebook-julkaisusta</span>
+          </div>
+        </div>
+      </li>
+    </ol>
+    <div class="tscope">
+      <h4>Mitä verkkosivuillasi voi päivittyä automaattisesti?</h4>
+      <div class="chips"><span class="chip">Aukioloajat</span><span class="chip">Tapahtumat</span><span class="chip">Palvelut</span><span class="chip">Hinnastot</span><span class="chip">Ajankohtaiset tiedot</span><span class="chip">Kausittaiset sisällöt</span><span class="chip">Yhteystiedot</span><span class="chip">Muut sovitut osiot</span></div>
+      <p>Automaattisesti päivittyvät osiot sovitaan sivustoa suunniteltaessa. Automaatio päivittää tietoja – ulkoasu, sivujen rakenne ja markkinointitekstit pysyvät ennallaan.</p>
+    </div>
+    <ul class="tbenefits">
+      <li>Samoja tietoja ei tarvitse päivittää kahteen paikkaan</li>
+      <li>Sisällönhallintajärjestelmää ei tarvitse opetella</li>
+      <li>Verkkosivujen ylläpito helpottuu</li>
+      <li>Asiakkaasi löytävät ajantasaiset tiedot</li>
+      <li>Voit keskittyä omaan liiketoimintaasi</li>
+    </ul>
+    <div class="tcare">Sisältyy valinnaiseen ylläpitopalveluun: 30&nbsp;€/kk&nbsp;+&nbsp;alv, verkkokaupan kanssa 70&nbsp;€/kk&nbsp;+&nbsp;alv.</div>
+  </section>
+  <p style="font-size:13px;color:var(--ink-2);margin:14px 0 0">Staattinen lopputila. Myöhempi animaatio (DESIGN_SYSTEM.md §6.14): julkaisu ilmestyy → tunnistetut tiedot korostuvat → NYT-arvot vaihtuvat ENNEN-arvojen tilalle korostuksin. Reduced motion: tämä staattinen näkymä.</p>
+
+  <h2 class="sec">3 · Kolme teemaa, yksi käyttöliittymä</h2>
+  <div class="themes">
+    <section class="theme" data-theme="duo">
+      <span class="eyebrow">Yhteinen · duo</span>
+      <h3 class="display">Kokoa Kunnon boosti</h3>
+      <p style="color:var(--ink-2);margin:0">Hanken Grotesk – kaikki toiminnallinen teksti kaikissa teemoissa.</p>
+      <div class="swatches"><div class="sw" style="background:#f5f0e8">#f5f0e8</div><div class="sw" style="background:#fffcf8">#fffcf8</div><div class="sw" style="background:#17151a;color:#fff">#17151a</div><div class="sw" style="background:#b63c0b;color:#fff">#b63c0b</div></div>
+      <div class="card sel"><div class="choice"><span class="ind"></span><span class="t">3 videota</span><span class="p">550 €</span><span class="d"><span class="save">Säästät 50 €</span> · 183,33 € / video</span></div><span class="state">✓ Valittu</span></div>
+      <div class="notice ok"><i>✓</i><span>✓ Verkkosivut · ✓ Okkuvan palvelu → <b>−20 % voimassa</b></span></div>
+      <div class="row"><span class="btn primary">Jatka →</span><span class="btn secondary">← Takaisin</span></div>
+    </section>
+    <section class="theme" data-theme="okkuva">
+      <span class="eyebrow">Okkuva · päivänvalo</span>
+      <h3 class="display">Videoita, jotka tuovat yrityksesi esiin.</h3>
+      <p style="color:var(--ink-2);margin:0">Bricolage Grotesque display · kerma ja linssin oranssi.</p>
+      <div class="swatches"><div class="sw" style="background:#fffcf8">#fffcf8</div><div class="sw" style="background:#fff3e8">#fff3e8</div><div class="sw" style="background:#121213;color:#fff">#121213</div><div class="sw" style="background:#c2410c;color:#fff">#c2410c</div></div>
+      <div class="card"><div class="choice"><span class="ind box"></span><span class="t">Kohde-esittely</span><span class="p">250 €</span><span class="d">Aloitusmaksu / video + 0–300 € näyttöjen mukaan</span></div></div>
+      <div class="card"><span class="t">Daniel esiintyy videoissa</span> <small style="color:var(--ink-2)">+50 € / video</small>
+        <div class="stepper"><b>−</b><output>2</output><b>+</b><small>/ 3 videota · enintään videomäärä</small></div></div>
+      <div class="row"><span class="btn primary focus-demo">Fokus näkyy aina</span></div>
+    </section>
+    <section class="theme" data-theme="hades">
+      <span class="eyebrow" style="color:#c7b6ff">Hades Design · ahjo</span>
+      <h3 class="display">Verkkosivut, jotka <em>myyvät.</em></h3>
+      <p style="color:var(--ink-2);margin:0">Fraunces display kursiivikorostuksin · obsidiaani ja ember.</p>
+      <div class="swatches"><div class="sw" style="background:#09080d;color:#ece8f2">#09080d</div><div class="sw" style="background:#100e16;color:#ece8f2">#100e16</div><div class="sw" style="background:#ece8f2;color:#09080d">#ece8f2</div><div class="sw" style="background:#ff7a3d;color:#1c0c05">#ff7a3d</div></div>
+      <div class="card sel" style="margin-top:20px"><span class="badge">Suosittu</span><div class="choice"><span class="ind"></span><span class="t">Monisivuiset</span><span class="p">1 000 €</span><span class="d">Omat sivut palveluille ja sisällöille.</span></div><span class="state">✓ Valittu</span></div>
+      <div class="card"><div class="choice"><span class="ind"></span><span class="t">Yksisivuiset</span><span class="p">800 €</span><span class="d">Kaikki olennainen yhdellä sivulla.</span></div></div>
+      <div class="notice warn"><i>!</i><span>Ylläpidon hinta on nyt 70 €/kk, koska valitsit verkkokaupan.</span></div>
+    </section>
+  </div>
+
+  <h2 class="sec">4 · Hintayhteenveto ja alennus (testitapaus P-B01)</h2>
+  <div class="summary-demo">
+    <div class="brandstack">
+      <div class="brandpanel" data-surface="hades" style="background:radial-gradient(90% 50% at 50% 120%, rgb(255 106 43 / .25), transparent 60%), var(--canvas)">
+        <h5>1 Verkkosivut</h5>
+        <div class="mini">
+          <div class="card"><div class="choice"><span class="ind"></span><span class="t">Yksisivuiset</span><span class="p">800 €</span></div></div>
+          <div class="card sel"><span class="badge">Suosittu</span><div class="choice"><span class="ind"></span><span class="t">Monisivuiset</span><span class="p">1 000 €</span></div></div>
+          <div class="card sel"><div class="choice"><span class="ind box"></span><span class="t">Verkkokauppa</span><span class="p">+500 €</span></div></div>
+          <div class="card"><div class="choice"><span class="ind box"></span><span class="t">Ajanvaraus</span><span class="p">+400 €</span></div></div>
+        </div>
+      </div>
+      <div class="brandpanel" data-surface="okkuva" style="background:radial-gradient(circle at 95% 0%, rgb(255 165 58 / .25), transparent 30%), var(--canvas)">
+        <h5>3 Digimarkkinointi</h5>
+        <div class="mini">
+          <div class="card"><div class="choice"><span class="ind"></span><span class="t">1 video</span><span class="p">200 €</span></div></div>
+          <div class="card sel"><div class="choice"><span class="ind"></span><span class="t">3 videota</span><span class="p">550 €</span><span class="d"><span class="save">Säästät 50 €</span></span></div></div>
+        </div>
+      </div>
+    </div>
+    <aside class="panel">
+      <h4>Pakettisi <small>Kunnon boosti</small></h4>
+      <div class="grp">Verkkosivut · Hades Design</div>
+      <div class="line">Monisivuiset verkkosivut <b>1 000 €</b></div>
+      <div class="line">Verkkokauppa ja hallintapaneeli <b>500 €</b></div>
+      <div class="grp">Digimarkkinointi · Okkuva</div>
+      <div class="line">UGC-videot, 3 videota <b>550 €</b></div>
+      <hr>
+      <div class="line">Normaalihinta <b>2 050 €</b></div>
+      <div class="line disc">Kunnon boosti −20 % <b>−410 €</b></div>
+      <div class="total"><span>Kertaluonteinen yhteensä</span><strong>1 640 €</strong></div>
+      <div class="vat">+ alv · <span style="color:var(--success);font-weight:700">Säästät 410 €</span></div>
+      <div class="monthly">
+        <div class="line">Ylläpito: sivut ja verkkokauppa <b>70 €/kk</b></div>
+        <div class="line">Korttimaksujen integraatio <b>0 €/kk</b></div>
+        <div class="line">Suomalaiset verkkopankkimaksut <b>25 €/kk</b></div>
+        <div class="line" style="color:var(--ink);font-weight:700">Kuukausittain – ei alennusta <b>95 €/kk + alv</b></div>
+      </div>
+      <div class="meeting">Palaveri 90 min · maksuton · Microsoft Teams</div>
+      <span class="btn primary block">Jatka yhteenvetoon →</span>
+    </aside>
+  </div>
+
+  <h2 class="sec">5 · Palaverin ajankohta (vaihe 4)</h2>
+  <div class="cal">
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><strong>Joulukuu 2026</strong><span style="color:var(--ink-3)">‹ &nbsp; ›</span></div>
+      <div class="grid7">
+        <span class="h">ma</span><span class="h">ti</span><span class="h">ke</span><span class="h">to</span><span class="h">pe</span><span class="h">la</span><span class="h">su</span>
+        <span></span><span class="x">1</span><span class="x">2</span><span class="x">3</span><span class="x">4</span><span class="x">5</span><span class="x su">6</span>
+        <span class="x">7</span><span class="x">8</span><span class="x">9</span><span class="x">10</span><span class="x">11</span><span class="x">12</span><span class="x su">13</span>
+        <span class="t">14</span><span class="a">15</span><span class="s">16</span><span class="a">17</span><span class="a">18</span><span class="a">19</span><span class="x su">20</span>
+        <span class="a">21</span><span class="a">22</span><span class="a">23</span><span class="a">24</span><span class="a">25</span><span class="a">26</span><span class="x su">27</span>
+        <span class="a">28</span><span class="a">29</span><span class="a">30</span><span class="a">31</span>
+      </div>
+      <p style="font-size:12.5px;color:var(--ink-2)">Arkipyhät (24.–26.12.) valittavissa · sunnuntait estetty · tänään 14.12.</p>
+    </div>
+    <div>
+      <strong>Aloitusaika</strong> <span class="chip">Kesto 90 min · Teams · maksuton</span>
+      <div class="slots" style="margin-top:12px"><span>8.00–9.30</span><span>9.00–10.30</span><span class="s">10.00–11.30</span><span>11.00–12.30</span><span>12.00–13.30</span><span>13.00–14.30</span><span>14.00–15.30</span><span>15.00–16.30</span><span>16.00–17.30</span><span>17.00–18.30</span><span>18.00–19.30</span></div>
+      <div class="picked">Pyytämäsi aika: keskiviikko 16.12.2026 klo 10.00–11.30 (Suomen aikaa)<small>Ei vielä vahvistettu – Daniel vahvistaa ajan erikseen Teams-kutsulla.</small></div>
+    </div>
+  </div>
+
+  <h2 class="sec">6 · Keskeiset kontrastit (WCAG 2.2 AA)</h2>
+  <table class="contrast">
+    <tr><th>Pari</th><th>Suhde</th><th>Käyttö</th></tr>
+    <tr><td><span class="chipcol" style="background:#121213"></span>#121213 painikkeen tummimmalla kohdalla <span class="chipcol" style="background:#f86b2c"></span>#f86b2c</td><td>6,36 : 1</td><td>Ensisijainen painike kaikissa teemoissa</td></tr>
+    <tr><td><span class="chipcol" style="background:#b63c0b"></span>#b63c0b / paperi #f5f0e8</td><td>5,09 : 1</td><td>Duo: korostusteksti, valittu reunus</td></tr>
+    <tr><td><span class="chipcol" style="background:#c2410c"></span>#c2410c / kerma #fffcf8</td><td>5,06 : 1</td><td>Okkuva: korostusteksti</td></tr>
+    <tr><td><span class="chipcol" style="background:#6e6a63"></span>#6e6a63 / kerma (korjattu #79766f → 4,43)</td><td>5,26 : 1</td><td>Okkuva: tertiäärinen teksti</td></tr>
+    <tr><td><span class="chipcol" style="background:#ff7a3d"></span>#ff7a3d / obsidiaani #100e16</td><td>7,39 : 1</td><td>Hades: korostusteksti</td></tr>
+    <tr><td><span class="chipcol" style="background:#1d6b3f"></span>#1d6b3f / kerma · <span class="chipcol" style="background:#7fe0b0"></span>#7fe0b0 / obsidiaani</td><td>6,36 · 12,03 : 1</td><td>Alennus ja onnistuminen</td></tr>
+    <tr><td><span class="chipcol" style="background:#8a8178"></span>#8a8178 / paperi · <span class="chipcol" style="background:#6c6480"></span>#6c6480 / #100e16</td><td>3,37 · 3,44 : 1</td><td>Valintaindikaattorien ja kenttien reunat (≥ 3 : 1)</td></tr>
+  </table>
+</main>
+<footer class="board"><div class="wrap">Okkuva × Hades Design · Phase 2 -suunnittelunäyte · Kaikki hinnat + alv · Ei julkaistavaksi.</div></footer>
+</body>
+</html>

@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="2892" viewBox="0 0 1440 2892" role="img" aria-label="Wireframe 03a Okkuva – Palvelukonfiguraattori (vaihe 3), Desktop 1440 px">
+<title>Okkuva × Hades Design – wireframe 03a Okkuva – Palvelukonfiguraattori (vaihe 3) (Desktop 1440 px)</title>
+<rect width="1440" height="2892" fill="#eef2f7"/>
+<rect width="1440" height="56" fill="#1b2a44"/>
+<text x="24" y="35" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#ffffff">Okkuva × Hades Design · Phase 2 wireframe · 03a Okkuva – Palvelukonfiguraattori (vaihe 3)</text>
+<text x="1416" y="35" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="14" fill="#c9d5e8" text-anchor="end">Desktop 1440 px · teema: okkuva · luonnos 14.12.2026</text>
+<g transform="translate(0, 56)">
+<clipPath id="page"><rect x="0" y="0" width="1440" height="2480" rx="0"/></clipPath>
+<g clip-path="url(#page)">
+<rect x="0" y="0" width="1440" height="2480" fill="#fffaf3"/>
+<rect x="100" y="26" width="104" height="36" rx="6" fill="#fff3e8" stroke="#cbbfb1" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="106" y1="32" x2="198" y2="56" stroke="#cbbfb1" stroke-width="1"/>
+<line x1="198" y1="32" x2="106" y2="56" stroke="#cbbfb1" stroke-width="1"/>
+<rect x="125.4" y="38.333333333333336" width="53.2" height="15" rx="3" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="152" y="47.333333333333336" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="10" font-weight="400" fill="#58544f" text-anchor="middle">[OKKUVA]</text>
+<text x="216" y="51" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#8c877f" text-anchor="start">×</text>
+<rect x="238" y="29" width="30" height="30" rx="7" fill="#141318" stroke="none" stroke-width="1"/>
+<text x="253" y="50" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#ece8f2" text-anchor="middle">H</text>
+<text x="276" y="50" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#1d1b1a" text-anchor="start">HADES DESIGN</text>
+<line x1="118" y1="104" x2="1048" y2="104" stroke="#cbbfb1" stroke-width="2"/>
+<line x1="118" y1="104" x2="738" y2="104" stroke="#c2410c" stroke-width="3"/>
+<circle cx="118" cy="104" r="16" fill="#c2410c" stroke="#c2410c" stroke-width="2"/>
+<text x="118" y="109" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">✓</text>
+<text x="144" y="101" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#58544f" text-anchor="start">1 Palvelu: Digimarkkinointi</text>
+<text x="144" y="119" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="12" font-weight="400" text-decoration="underline" fill="#c2410c" text-anchor="start">vaihda</text>
+<circle cx="428" cy="104" r="16" fill="#c2410c" stroke="#c2410c" stroke-width="2"/>
+<text x="428" y="109" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">✓</text>
+<text x="454" y="101" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#58544f" text-anchor="start">2 Tutustu</text>
+<circle cx="738" cy="104" r="16" fill="#ffffff" stroke="#c2410c" stroke-width="3"/>
+<text x="738" y="109" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#c2410c" text-anchor="middle">3</text>
+<text x="764" y="101" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#1d1b1a" text-anchor="start">3 Kokoa paketti</text>
+<text x="764" y="119" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="11" font-weight="400" fill="#8c877f" text-anchor="start">nykyinen vaihe</text>
+<circle cx="1048" cy="104" r="16" fill="#ffffff" stroke="#cbbfb1" stroke-width="2"/>
+<text x="1048" y="109" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#8c877f" text-anchor="middle">4</text>
+<text x="1074" y="101" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#58544f" text-anchor="start">4 Varaa palaveri</text>
+<text x="100" y="178" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#c2410c" text-anchor="start">← Digimarkkinointi</text>
+<text x="100" y="250" font-family="'Bricolage Grotesque', 'Arial Black', 'Segoe UI', sans-serif" font-size="44" font-weight="800" fill="#1d1b1a" text-anchor="start">Kokoa digimarkkinointipaketti</text>
+<text x="100" y="284" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#58544f" text-anchor="start">Valitse yksi tai molemmat palvelut – hinta päivittyy heti. Kaikki hinnat + alv.</text>
+<circle cx="78" cy="240" r="12" fill="#1f6feb" stroke="#ffffff" stroke-width="2"/>
+<text x="78" y="244.5" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<text x="100" y="350" font-family="'Bricolage Grotesque', 'Arial Black', 'Segoe UI', sans-serif" font-size="26" font-weight="800" fill="#1d1b1a" text-anchor="start">1  UGC-markkinointi</text>
+<text x="100" y="378" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="14.5" font-weight="400" fill="#58544f" text-anchor="start">Lyhyet mainosvideot omiin kanaviisi. Oletuksena yrityksesi edustaja esiintyy videoilla.</text>
+<rect x="100" y="400" width="185" height="150" rx="18" fill="#ffffff" stroke="#cbbfb1" stroke-width="1"/>
+<circle cx="126" cy="428" r="10" fill="#ffffff" stroke="#8c877f" stroke-width="2"/>
+<text x="146" y="434" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#1d1b1a" text-anchor="start">Ei videoita</text>
+<rect x="305" y="400" width="185" height="150" rx="18" fill="#ffffff" stroke="#cbbfb1" stroke-width="1"/>
+<circle cx="331" cy="428" r="10" fill="#ffffff" stroke="#8c877f" stroke-width="2"/>
+<text x="351" y="434" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#1d1b1a" text-anchor="start">1 video</text>
+<text x="474" y="434" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#1d1b1a" text-anchor="end">200 €</text>
+<text x="351" y="458" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#58544f" text-anchor="start">200 € / video</text>
+<rect x="510" y="400" width="185" height="150" rx="18" fill="#fff0e3" stroke="#c2410c" stroke-width="2.5"/>
+<circle cx="536" cy="428" r="10" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
+<circle cx="536" cy="428" r="5" fill="#c2410c" stroke="none" stroke-width="1"/>
+<text x="556" y="434" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#1d1b1a" text-anchor="start">3 videota</text>
+<text x="679" y="434" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#1d1b1a" text-anchor="end">550 €</text>
+<text x="556" y="458" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#c2410c" text-anchor="start">Säästät 50 €</text>
+<text x="556" y="478" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#58544f" text-anchor="start">183,33 € / video</text>
+<text x="679" y="538" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#c2410c" text-anchor="end">✓ Valittu</text>
+<rect x="715" y="400" width="185" height="150" rx="18" fill="#ffffff" stroke="#cbbfb1" stroke-width="1"/>
+<circle cx="741" cy="428" r="10" fill="#ffffff" stroke="#8c877f" stroke-width="2"/>
+<text x="761" y="434" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#1d1b1a" text-anchor="start">5 videota</text>
+<text x="884" y="434" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#1d1b1a" text-anchor="end">800 €</text>
+<text x="761" y="458" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#c2410c" text-anchor="start">Säästät 200 €</text>
+<text x="761" y="478" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#58544f" text-anchor="start">160 € / video</text>
+<text x="100" y="580" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#58544f" text-anchor="start">Tarvitsetko muun määrän? Kerro siitä palaverissa.</text>
+<circle cx="78" cy="420" r="12" fill="#1f6feb" stroke="#ffffff" stroke-width="2"/>
+<text x="78" y="424.5" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<text x="100" y="630" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="17" font-weight="750" fill="#1d1b1a" text-anchor="start">Lisäpalvelut UGC-videoihin</text>
+<rect x="100" y="648" width="800" height="64" rx="14" fill="#ffffff" stroke="#cbbfb1" stroke-width="1"/>
+<text x="118" y="675" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="15" font-weight="650" fill="#1d1b1a" text-anchor="start">Daniel esiintyy videoissa</text>
+<text x="118" y="695" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#58544f" text-anchor="start">+50 € / video</text>
+<rect x="530" y="660" width="40" height="40" rx="20" fill="#ffffff" stroke="#8c877f" stroke-width="1"/>
+<text x="550" y="686" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#1d1b1a" text-anchor="middle">−</text>
+<rect x="580" y="660" width="56" height="40" rx="10" fill="#ffffff" stroke="#8c877f" stroke-width="1"/>
+<text x="608" y="686" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#1d1b1a" text-anchor="middle">2</text>
+<rect x="646" y="660" width="40" height="40" rx="20" fill="#ffffff" stroke="#8c877f" stroke-width="1"/>
+<text x="666" y="686" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#1d1b1a" text-anchor="middle">+</text>
+<text x="698" y="678" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#58544f" text-anchor="start">/ 3</text>
+<text x="698" y="694" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8c877f" text-anchor="start">enintään videomäärä</text>
+<text x="884" y="686" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#1d1b1a" text-anchor="end">100 €</text>
+<rect x="100" y="724" width="800" height="64" rx="14" fill="#ffffff" stroke="#cbbfb1" stroke-width="1"/>
+<text x="118" y="751" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="15" font-weight="650" fill="#1d1b1a" text-anchor="start">Mainosoikeudet 6 kk</text>
+<text x="118" y="771" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#58544f" text-anchor="start">+100 € / video</text>
+<rect x="530" y="736" width="40" height="40" rx="20" fill="#ffffff" stroke="#8c877f" stroke-width="1"/>
+<text x="550" y="762" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#1d1b1a" text-anchor="middle">−</text>
+<rect x="580" y="736" width="56" height="40" rx="10" fill="#ffffff" stroke="#8c877f" stroke-width="1"/>
+<text x="608" y="762" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#1d1b1a" text-anchor="middle">1</text>
+<rect x="646" y="736" width="40" height="40" rx="20" fill="#ffffff" stroke="#8c877f" stroke-width="1"/>
+<text x="666" y="762" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#1d1b1a" text-anchor="middle">+</text>
+<text x="698" y="754" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#58544f" text-anchor="start">/ 3</text>
+<text x="698" y="770" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8c877f" text-anchor="start">enintään videomäärä</text>
+<text x="884" y="762" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#1d1b1a" text-anchor="end">100 €</text>
+<circle cx="78" cy="670" r="12" fill="#1f6feb" stroke="#ffffff" stroke-width="2"/>
+<text x="78" y="674.5" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<text x="100" y="860" font-family="'Bricolage Grotesque', 'Arial Black', 'Segoe UI', sans-serif" font-size="26" font-weight="800" fill="#1d1b1a" text-anchor="start">2  Kaupallinen yhteistyö</text>
+<text x="100" y="888" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="14.5" font-weight="400" fill="#58544f" text-anchor="start">Video julkaistaan Danielin Instagram-, Facebook- ja TikTok-tileillä. Voit valita molemmat. Useampi</text>
+<text x="100" y="909" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="14.5" font-weight="400" fill="#58544f" text-anchor="start">video samaa tyyppiä? Kerro palaverissa.</text>
+<rect x="100" y="930" width="390" height="240" rx="18" fill="#fff0e3" stroke="#c2410c" stroke-width="2.5"/>
+<rect x="116" y="948" width="20" height="20" rx="5" fill="#c2410c" stroke="#c2410c" stroke-width="2"/>
+<path d="M120.5 958 l5 5 l7.6 -9.6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="146" y="964" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#1d1b1a" text-anchor="start">Yrityshaastattelu</text>
+<text x="474" y="964" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#1d1b1a" text-anchor="end">250 €</text>
+<text x="146" y="988" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#58544f" text-anchor="start">Aloitusmaksu / video + mahdollinen lisälaskutus</text>
+<text x="146" y="1006" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#58544f" text-anchor="start">0–300 €.</text>
+<text x="474" y="1158" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#c2410c" text-anchor="end">✓ Valittu</text>
+<rect x="146" y="1032" width="330" height="56" rx="12" fill="#ffffff" stroke="#cbbfb1" stroke-width="1"/>
+<rect x="160" y="1050" width="18" height="18" rx="5" fill="#c2410c" stroke="#c2410c" stroke-width="2"/>
+<path d="M164.5 1059 l4.5 4.5 l6.84 -8.64" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="188" y="1056" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13" font-weight="650" fill="#1d1b1a" text-anchor="start">Rinnakkaisjulkaisu- ja</text>
+<text x="188" y="1074" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13" font-weight="650" fill="#1d1b1a" text-anchor="start">mainosoikeudet 6 kk  +100 €</text>
+<rect x="510" y="930" width="390" height="240" rx="18" fill="#ffffff" stroke="#cbbfb1" stroke-width="1"/>
+<rect x="526" y="948" width="20" height="20" rx="5" fill="#ffffff" stroke="#8c877f" stroke-width="2"/>
+<text x="556" y="964" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#1d1b1a" text-anchor="start">Kohde-esittely</text>
+<text x="884" y="964" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#1d1b1a" text-anchor="end">250 €</text>
+<text x="556" y="988" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#58544f" text-anchor="start">Aloitusmaksu / video + mahdollinen lisälaskutus</text>
+<text x="556" y="1006" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#58544f" text-anchor="start">0–300 €.</text>
+<circle cx="78" cy="950" r="12" fill="#1f6feb" stroke="#ffffff" stroke-width="2"/>
+<text x="78" y="954.5" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+<rect x="100" y="1200" width="800" height="330" rx="22" fill="#ffffff" stroke="#cbbfb1" stroke-width="1"/>
+<text x="124" y="1238" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="17" font-weight="750" fill="#1d1b1a" text-anchor="start">Näin näyttöpohjainen lisälaskutus muodostuu ▾</text>
+<rect x="124" y="1258" width="360" height="40" rx="0" fill="#fcefe2" stroke="#cbbfb1" stroke-width="1"/>
+<text x="140" y="1284" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1d1b1a" text-anchor="start">Näyttökerrat / video</text>
+<text x="470" y="1284" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1d1b1a" text-anchor="end">Lisä</text>
+<rect x="124" y="1298" width="360" height="40" rx="0" fill="#ffffff" stroke="#cbbfb1" stroke-width="1"/>
+<text x="140" y="1324" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d1b1a" text-anchor="start">Alle 20 000</text>
+<text x="470" y="1324" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1d1b1a" text-anchor="end">0 €</text>
+<rect x="124" y="1338" width="360" height="40" rx="0" fill="#fff0e3" stroke="#cbbfb1" stroke-width="1"/>
+<text x="140" y="1364" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d1b1a" text-anchor="start">20 000–49 999</text>
+<text x="470" y="1364" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1d1b1a" text-anchor="end">100 €</text>
+<rect x="124" y="1378" width="360" height="40" rx="0" fill="#ffffff" stroke="#cbbfb1" stroke-width="1"/>
+<text x="140" y="1404" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d1b1a" text-anchor="start">50 000–69 999</text>
+<text x="470" y="1404" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1d1b1a" text-anchor="end">200 €</text>
+<rect x="124" y="1418" width="360" height="40" rx="0" fill="#ffffff" stroke="#cbbfb1" stroke-width="1"/>
+<text x="140" y="1444" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d1b1a" text-anchor="start">≥ 70 000</text>
+<text x="470" y="1444" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1d1b1a" text-anchor="end">300 €</text>
+<text x="124" y="1480" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#58544f" text-anchor="start">IG + FB orgaaniset näyttökerrat 7 pv. TikTok ei vaikuta.</text>
+<text x="124" y="1500" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#58544f" text-anchor="start">Daniel toimittaa tilastot kuvakaappauksina.</text>
+<text x="510" y="1284" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#1d1b1a" text-anchor="start">Esimerkkilaskuri – ei ennuste</text>
+<text x="510" y="1310" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13.5" font-weight="650" fill="#1d1b1a" text-anchor="start">Näyttökerrat</text>
+<rect x="510" y="1320" width="200" height="46" rx="10" fill="#ffffff" stroke="#8c877f" stroke-width="1"/>
+<text x="524" y="1348" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#58544f" text-anchor="start">35 000</text>
+<line x1="510" y1="1396" x2="876" y2="1396" stroke="#cbbfb1" stroke-width="4"/>
+<line x1="510" y1="1396" x2="640" y2="1396" stroke="#c2410c" stroke-width="4"/>
+<circle cx="640" cy="1396" r="9" fill="#c2410c" stroke="#fff" stroke-width="2"/>
+<rect x="510" y="1420" width="366" height="50" rx="12" fill="#fff0e3" stroke="none" stroke-width="1"/>
+<text x="526" y="1451" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#1d1b1a" text-anchor="start">Lisälaskutus olisi 100 € + alv</text>
+<text x="510" y="1494" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#58544f" text-anchor="start">Ei muuta valintojasi eikä yhteenvedon hintaa.</text>
+<circle cx="78" cy="1220" r="12" fill="#1f6feb" stroke="#ffffff" stroke-width="2"/>
+<text x="78" y="1224.5" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+<text x="100" y="1580" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="18" font-weight="750" fill="#1d1b1a" text-anchor="start">Työnäytteitä valitsemiisi palveluihin</text>
+<rect x="100" y="1600" width="185" height="329" rx="16" fill="#2a2730" stroke="#cbbfb1" stroke-width="1"/>
+<text x="192.5" y="1744.5" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="11" font-weight="400" fill="#c3bdcd" text-anchor="middle">[poster 9:16]</text>
+<circle cx="192.5" cy="1776.5" r="18" fill="rgba(255,255,255,.92)" stroke="none" stroke-width="1"/>
+<path d="M186.5 1766.5 l14 10 l-14 10 z" fill="#141212"/>
+<text x="110" y="1915" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#ffffff" text-anchor="start">1.16 · 8 Mt</text>
+<text x="100" y="1949" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="12" font-weight="650" fill="#1d1b1a" text-anchor="start">Pulla Puoti</text>
+<rect x="100" y="1957" width="178.60000000000002" height="22" rx="11" fill="#fcefe2" stroke="none" stroke-width="1"/>
+<text x="189.3" y="1971.3333333333333" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#58544f" text-anchor="middle">Työnäyte · Danielin oma video</text>
+<rect x="305" y="1600" width="185" height="329" rx="16" fill="#2a2730" stroke="#cbbfb1" stroke-width="1"/>
+<text x="397.5" y="1744.5" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="11" font-weight="400" fill="#c3bdcd" text-anchor="middle">[poster 9:16]</text>
+<circle cx="397.5" cy="1776.5" r="18" fill="rgba(255,255,255,.92)" stroke="none" stroke-width="1"/>
+<path d="M391.5 1766.5 l14 10 l-14 10 z" fill="#141212"/>
+<text x="315" y="1915" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#ffffff" text-anchor="start">1.16 · 8 Mt</text>
+<text x="305" y="1949" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="12" font-weight="650" fill="#1d1b1a" text-anchor="start">Paateri</text>
+<rect x="305" y="1957" width="135.4" height="22" rx="11" fill="#fcefe2" stroke="none" stroke-width="1"/>
+<text x="372.7" y="1971.3333333333333" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#58544f" text-anchor="middle">Työnäyte · Asiakastyö</text>
+<rect x="510" y="1600" width="185" height="329" rx="16" fill="#2a2730" stroke="#cbbfb1" stroke-width="1"/>
+<text x="602.5" y="1744.5" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="11" font-weight="400" fill="#c3bdcd" text-anchor="middle">[poster 9:16]</text>
+<circle cx="602.5" cy="1776.5" r="18" fill="rgba(255,255,255,.92)" stroke="none" stroke-width="1"/>
+<path d="M596.5 1766.5 l14 10 l-14 10 z" fill="#141212"/>
+<text x="520" y="1915" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#ffffff" text-anchor="start">1.16 · 8 Mt</text>
+<text x="510" y="1949" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="12" font-weight="650" fill="#1d1b1a" text-anchor="start">Herkkupaja</text>
+<rect x="510" y="1957" width="146.2" height="22" rx="11" fill="#fcefe2" stroke="none" stroke-width="1"/>
+<text x="583.1" y="1971.3333333333333" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#58544f" text-anchor="middle">Työnäyte · Danielin oma</text>
+<rect x="715" y="1600" width="185" height="329" rx="16" fill="#2a2730" stroke="#cbbfb1" stroke-width="1"/>
+<text x="807.5" y="1744.5" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="11" font-weight="400" fill="#c3bdcd" text-anchor="middle">[poster 9:16]</text>
+<circle cx="807.5" cy="1776.5" r="18" fill="rgba(255,255,255,.92)" stroke="none" stroke-width="1"/>
+<path d="M801.5 1766.5 l14 10 l-14 10 z" fill="#141212"/>
+<text x="725" y="1915" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#ffffff" text-anchor="start">1.16 · 8 Mt</text>
+<text x="715" y="1949" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="12" font-weight="650" fill="#1d1b1a" text-anchor="start">Turtiaisen kioski</text>
+<rect x="715" y="1957" width="135.4" height="22" rx="11" fill="#fcefe2" stroke="none" stroke-width="1"/>
+<text x="782.7" y="1971.3333333333333" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#58544f" text-anchor="middle">Työnäyte · Asiakastyö</text>
+<circle cx="78" cy="1600" r="12" fill="#1f6feb" stroke="#ffffff" stroke-width="2"/>
+<text x="78" y="1604.5" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">6</text>
+<rect x="100" y="2000" width="800" height="160" rx="22" fill="#ffffff" stroke="#cbbfb1" stroke-width="1"/>
+<rect x="100" y="2000" width="180" height="160" rx="22" fill="#141318" stroke="none" stroke-width="1"/>
+<text x="190" y="2088" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#ece8f2" text-anchor="middle">H × O</text>
+<text x="304" y="2048" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="19" font-weight="750" fill="#1d1b1a" text-anchor="start">Tarvitsetko myös verkkosivut?</text>
+<text x="304" y="2076" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#58544f" text-anchor="start">Kunnon boostina saat −20 % kaikista kertaluonteisista hinnoista. Valintasi</text>
+<text x="304" y="2096" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#58544f" text-anchor="start">säilyvät.</text>
+<rect x="304" y="2102" width="250" height="42" rx="21" fill="none" stroke="#58544f" stroke-width="1.5"/>
+<text x="429" y="2127.6666666666665" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#1d1b1a" text-anchor="middle">Siirry Kunnon boostiin →</text>
+<circle cx="78" cy="2020" r="12" fill="#1f6feb" stroke="#ffffff" stroke-width="2"/>
+<text x="78" y="2024.5" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">7</text>
+<rect x="100" y="2210" width="180" height="52" rx="26" fill="none" stroke="#58544f" stroke-width="1.5"/>
+<text x="190" y="2241" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#1d1b1a" text-anchor="middle">← Takaisin</text>
+<text x="300" y="2242" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13" font-weight="400" text-decoration="underline" fill="#c2410c" text-anchor="start">Tyhjennä valinnat</text>
+<rect x="620" y="2210" width="280" height="52" rx="26" fill="#f58a3a" stroke="none" stroke-width="1"/>
+<text x="760" y="2241" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="15" font-weight="650" fill="#141212" text-anchor="middle">Jatka yhteenvetoon →</text>
+<circle cx="598" cy="2236" r="12" fill="#1f6feb" stroke="#ffffff" stroke-width="2"/>
+<text x="598" y="2240.5" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">9</text>
+<rect x="940" y="330" width="400" height="546" rx="24" fill="#ffffff" stroke="#cbbfb1" stroke-width="1"/>
+<text x="964" y="368" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="19" font-weight="750" fill="#1d1b1a" text-anchor="start">Pakettisi</text>
+<text x="1316" y="368" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#58544f" text-anchor="end">Digimarkkinointi</text>
+<text x="964" y="402" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#8c877f" text-anchor="start">UGC-MARKKINOINTI</text>
+<text x="964" y="424" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#58544f" text-anchor="start">UGC-videot, 3 videota</text>
+<text x="1316" y="424" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#1d1b1a" text-anchor="end">550 €</text>
+<text x="964" y="450" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#58544f" text-anchor="start">Daniel esiintyy · 2 videota</text>
+<text x="1316" y="450" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#1d1b1a" text-anchor="end">100 €</text>
+<text x="964" y="476" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#58544f" text-anchor="start">Mainosoikeudet 6 kk · 1 video</text>
+<text x="1316" y="476" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#1d1b1a" text-anchor="end">100 €</text>
+<text x="964" y="502" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#8c877f" text-anchor="start">KAUPALLINEN YHTEISTYÖ</text>
+<text x="964" y="524" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#58544f" text-anchor="start">Yrityshaastattelu · aloitusmaksu</text>
+<text x="1316" y="524" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#1d1b1a" text-anchor="end">250 €</text>
+<text x="964" y="550" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#58544f" text-anchor="start">Rinnakkaisjulkaisu- ja mainosoik.</text>
+<text x="1316" y="550" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#1d1b1a" text-anchor="end">100 €</text>
+<line x1="964" y1="568" x2="1316" y2="568" stroke="#cbbfb1" stroke-width="1"/>
+<text x="964" y="590" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="14" font-weight="650" fill="#1d1b1a" text-anchor="start">Kertaluonteinen yhteensä</text>
+<text x="1316" y="620" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="28" font-weight="800" fill="#1d1b1a" text-anchor="end">1 100 €</text>
+<text x="1316" y="640" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#58544f" text-anchor="end">+ alv</text>
+<rect x="954" y="666" width="372" height="74" rx="14" fill="none" stroke="#cbbfb1" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="968" y="688" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13" font-weight="650" fill="#1d1b1a" text-anchor="start">Mahdollinen myöhempi lisälaskutus</text>
+<text x="968" y="708" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#58544f" text-anchor="start">0–300 € + alv / video (Yrityshaastattelu). Määräytyy</text>
+<text x="968" y="725" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#58544f" text-anchor="start">IG + FB -näyttökerroista 7 pv jälkeen.</text>
+<text x="964" y="792" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#58544f" text-anchor="start">Palaveri 30 min · maksuton</text>
+<rect x="964" y="808" width="352" height="48" rx="24" fill="#f58a3a" stroke="none" stroke-width="1"/>
+<text x="1140" y="837" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="15" font-weight="650" fill="#141212" text-anchor="middle">Jatka yhteenvetoon →</text>
+<text x="1140" y="318" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#1f6feb" text-anchor="middle">↕ tarttuva (sticky) paneeli</text>
+<circle cx="1352" cy="350" r="12" fill="#1f6feb" stroke="#ffffff" stroke-width="2"/>
+<text x="1352" y="354.5" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">8</text>
+<line x1="0" y1="2320" x2="1440" y2="2320" stroke="#cbbfb1" stroke-width="1"/>
+<text x="100" y="2356" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#58544f" text-anchor="start">Okkuva · Y-tunnus 3457728-9 · okkuvalle@gmail.com</text>
+<text x="100" y="2380" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#58544f" text-anchor="start">Hades Design · Y-tunnus 3578899-3 · hadesdesign.fi</text>
+<text x="1340" y="2356" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#c2410c" text-anchor="end">Tietosuojaseloste   ·   Muu yhteydenotto (räätälöity videotuotanto, videosarjan sponsorointi)</text>
+<text x="1340" y="2380" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#8c877f" text-anchor="end">Kaikki hinnat + alv</text>
+</g>
+</g>
+<rect x="40" y="2556" width="1360" height="316" rx="12" fill="#ffffff" stroke="#c9d5e8"/>
+<text x="60" y="2588" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#1b2a44">Merkinnät</text>
+<circle cx="70" cy="2609" r="11" fill="#1f6feb"/><text x="70" y="2613.5" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="90" y="2614" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13" fill="#24324a">H1 + ohjerivi &quot;hinta päivittyy heti, hinnat + alv&quot;. Etenemispalkissa vaihe 3.</text>
+<circle cx="70" cy="2636" r="11" fill="#1f6feb"/><text x="70" y="2640.5" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="90" y="2641" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13" fill="#24324a">UGC-määrä toisensa poissulkevina kortteina, myös &quot;Ei videoita&quot;. Videokohtainen hinta ja säästö korostettuna (R-O13). Ei esivalintaa.</text>
+<circle cx="70" cy="2663" r="11" fill="#1f6feb"/><text x="70" y="2667.5" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="90" y="2668" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13" fill="#24324a">Lisäpalvelut määrävalitsimilla, enintään valittu videomäärä; rajalla &quot;+&quot; estetty ja syy näkyvissä. Rajaus ilmoitetaan (ks. 06).</text>
+<circle cx="70" cy="2690" r="11" fill="#1f6feb"/><text x="70" y="2694.5" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<text x="90" y="2695" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13" fill="#24324a">Kaupallinen yhteistyö: molemmat videotyypit valittavissa (checkbox). Oikeudet +100 €/video näkyvät vain valitulla kortilla.</text>
+<circle cx="70" cy="2717" r="11" fill="#1f6feb"/><text x="70" y="2721.5" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<text x="90" y="2722" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13" fill="#24324a">Avattava selitys + esimerkkilaskuri: ei muuta valintoja eikä hintaa.</text>
+<circle cx="70" cy="2744" r="11" fill="#1f6feb"/><text x="70" y="2748.5" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+<text x="90" y="2749" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13" fill="#24324a">Referenssit valittujen palveluiden mukaan; paneeli piilotetaan, jos osumia ei ole.</text>
+<circle cx="70" cy="2771" r="11" fill="#1f6feb"/><text x="70" y="2775.5" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">7</text>
+<text x="90" y="2776" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13" fill="#24324a">Ristiinmyynti Kunnon boostiin – valinnat säilyvät; siirto vain painikkeesta.</text>
+<circle cx="70" cy="2798" r="11" fill="#1f6feb"/><text x="70" y="2802.5" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">8</text>
+<text x="90" y="2803" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13" fill="#24324a">Tarttuva hintayhteenveto: rivit ryhmittäin, kertaluonteinen yhteensä, myöhempi lisälaskutus erikseen katkoviivalaatikossa, palaverin kesto, ensisijainen toiminto. aria-live (viive 600</text>
+<text x="90" y="2822" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13" fill="#24324a">ms).</text>
+<circle cx="70" cy="2844" r="11" fill="#1f6feb"/><text x="70" y="2848.5" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">9</text>
+<text x="90" y="2849" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13" fill="#24324a">&quot;Jatka yhteenvetoon&quot; on aina käytettävissä; puutteet näytetään virheyhteenvetona.</text>
+</svg>

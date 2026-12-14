@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="898" height="1200" viewBox="0 0 898 1200" role="img" aria-label="Wireframe 05 Onnistumisnäkymä, Mobiili 390 px">
+<title>Okkuva × Hades Design – wireframe 05 Onnistumisnäkymä (Mobiili 390 px)</title>
+<rect width="898" height="1200" fill="#eef2f7"/>
+<rect width="898" height="72" fill="#1b2a44"/>
+<text x="24" y="30" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#ffffff">Okkuva × Hades Design · Phase 2 wireframe · 05 Onnistumisnäkymä</text>
+<text x="24" y="56" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="14" fill="#c9d5e8" text-anchor="start">Mobiili 390 px · teema: duo · luonnos 14.12.2026</text>
+<g transform="translate(24, 96)">
+<rect x="-8" y="-8" width="406" height="1096" rx="28" fill="#1b2a44"/><clipPath id="page"><rect x="0" y="0" width="390" height="1080" rx="20"/></clipPath>
+<g clip-path="url(#page)">
+<rect x="0" y="0" width="390" height="1080" fill="#f3efe8"/>
+<rect x="16" y="16" width="83.2" height="28.8" rx="6" fill="#fff3e8" stroke="#cbbfb1" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="22" y1="22" x2="93.2" y2="38.8" stroke="#cbbfb1" stroke-width="1"/>
+<line x1="93.2" y1="22" x2="22" y2="38.8" stroke="#cbbfb1" stroke-width="1"/>
+<rect x="35.32" y="26.066666666666663" width="44.56" height="13" rx="3" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="57.6" y="33.06666666666666" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="8" font-weight="400" fill="#58544f" text-anchor="middle">[OKKUVA]</text>
+<text x="108.80000000000001" y="36" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#8b8691" text-anchor="start">×</text>
+<rect x="126.4" y="18.4" width="24" height="24" rx="7" fill="#141318" stroke="none" stroke-width="1"/>
+<text x="138.4" y="35.2" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="12.8" font-weight="700" fill="#ece8f2" text-anchor="middle">H</text>
+<text x="156.8" y="35.2" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="11.200000000000001" font-weight="700" fill="#24212a" text-anchor="start">HADES DESIGN</text>
+<text x="16" y="78" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#24212a" text-anchor="start">Vaihe 4/4 · Valmis</text>
+<rect x="246" y="69" width="24" height="6" rx="3" fill="#b63c0b" stroke="none" stroke-width="1"/>
+<rect x="276" y="69" width="24" height="6" rx="3" fill="#b63c0b" stroke="none" stroke-width="1"/>
+<rect x="306" y="69" width="24" height="6" rx="3" fill="#b63c0b" stroke="none" stroke-width="1"/>
+<rect x="336" y="69" width="24" height="6" rx="3" fill="#b63c0b" stroke="none" stroke-width="1"/>
+<circle cx="195" cy="160" r="34" fill="#e3f2e8" stroke="#1d6b3f" stroke-width="3"/>
+<text x="195" y="173" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="34" font-weight="800" fill="#1d6b3f" text-anchor="middle">✓</text>
+<text x="195" y="240" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="24" font-weight="800" fill="#24212a" text-anchor="middle">Kiitos! Palaveripyyntösi on</text>
+<text x="195" y="270" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="24" font-weight="800" fill="#24212a" text-anchor="middle">vastaanotettu.</text>
+<rect x="16" y="300" width="358" height="140" rx="16" fill="#fbeadc" stroke="#b63c0b" stroke-width="1"/>
+<rect x="32" y="314" width="200.20000000000002" height="23" rx="11.5" fill="#ffffff" stroke="#b63c0b" stroke-width="1"/>
+<text x="132.10000000000002" y="329.1666666666667" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#b63c0b" text-anchor="middle">Pyydetty aika – ei vahvistettu</text>
+<text x="32" y="368" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="20" font-weight="800" fill="#24212a" text-anchor="start">ke 16.12.2026</text>
+<text x="32" y="396" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#24212a" text-anchor="start">klo 10.00–11.30 (Suomen aikaa)</text>
+<text x="32" y="422" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#5b5661" text-anchor="start">90 min · Microsoft Teams</text>
+<text x="16" y="490" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="18" font-weight="750" fill="#24212a" text-anchor="start">Mitä seuraavaksi?</text>
+<text x="16" y="522" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="14.5" font-weight="400" fill="#24212a" text-anchor="start">1  Vahvistus pyynnön vastaanottamisesta on</text>
+<text x="16" y="543" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="14.5" font-weight="400" fill="#24212a" text-anchor="start">lähetetty sähköpostiisi.</text>
+<text x="16" y="580" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="14.5" font-weight="400" fill="#24212a" text-anchor="start">2  Daniel tarkistaa ajan ja lähettää</text>
+<text x="16" y="601" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="14.5" font-weight="400" fill="#24212a" text-anchor="start">Teams-kutsun.</text>
+<text x="16" y="638" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="14.5" font-weight="400" fill="#24212a" text-anchor="start">3  Jos aika ei sovi, Daniel ehdottaa uutta.</text>
+<text x="16" y="710" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#5b5661" text-anchor="start">Pyyntötunniste: OKH-261214-7F3KQ</text>
+<rect x="16" y="750" width="358" height="54" rx="27" fill="#f58a3a" stroke="none" stroke-width="1"/>
+<text x="195" y="782.3333333333334" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="16" font-weight="650" fill="#141212" text-anchor="middle">Palaa etusivulle</text>
+<circle cx="372" cy="260" r="12" fill="#1f6feb" stroke="#ffffff" stroke-width="2"/>
+<text x="372" y="264.5" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<line x1="0" y1="860" x2="390" y2="860" stroke="#bdb5aa" stroke-width="1"/>
+<text x="16" y="890" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#5b5661" text-anchor="start">Okkuva · Y-tunnus 3457728-9</text>
+<text x="16" y="910" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#5b5661" text-anchor="start">okkuvalle@gmail.com</text>
+<text x="16" y="934" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#5b5661" text-anchor="start">Hades Design · Y-tunnus 3578899-3 · hadesdesign.fi</text>
+<text x="16" y="964" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13" font-weight="400" text-decoration="underline" fill="#b63c0b" text-anchor="start">Tietosuojaseloste</text>
+<text x="16" y="988" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13" font-weight="400" text-decoration="underline" fill="#b63c0b" text-anchor="start">Muu yhteydenotto (videotuotanto, sponsorointi)</text>
+<text x="16" y="1012" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#8b8691" text-anchor="start">Kaikki hinnat + alv</text>
+</g>
+</g>
+<rect x="458" y="96" width="420" height="119" rx="12" fill="#ffffff" stroke="#c9d5e8"/>
+<text x="478" y="128" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#1b2a44">Merkinnät</text>
+<circle cx="488" cy="149" r="11" fill="#1f6feb"/><text x="488" y="153.5" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="508" y="154" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13" fill="#24324a">Sama sisältö pinottuna: kiitos, pyydetty aika (ei</text>
+<text x="508" y="173" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13" fill="#24324a">vahvistettu), seuraavat askeleet, tunniste, paluu</text>
+<text x="508" y="192" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13" fill="#24324a">etusivulle.</text>
+</svg>

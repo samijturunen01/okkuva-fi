@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1519" viewBox="0 0 1440 1519" role="img" aria-label="Wireframe 05 Onnistumisnäkymä, Desktop 1440 px">
+<title>Okkuva × Hades Design – wireframe 05 Onnistumisnäkymä (Desktop 1440 px)</title>
+<rect width="1440" height="1519" fill="#eef2f7"/>
+<rect width="1440" height="56" fill="#1b2a44"/>
+<text x="24" y="35" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#ffffff">Okkuva × Hades Design · Phase 2 wireframe · 05 Onnistumisnäkymä</text>
+<text x="1416" y="35" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="14" fill="#c9d5e8" text-anchor="end">Desktop 1440 px · teema: duo · luonnos 14.12.2026</text>
+<g transform="translate(0, 56)">
+<clipPath id="page"><rect x="0" y="0" width="1440" height="1180" rx="0"/></clipPath>
+<g clip-path="url(#page)">
+<rect x="0" y="0" width="1440" height="1180" fill="#f3efe8"/>
+<rect x="100" y="26" width="104" height="36" rx="6" fill="#fff3e8" stroke="#cbbfb1" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="106" y1="32" x2="198" y2="56" stroke="#cbbfb1" stroke-width="1"/>
+<line x1="198" y1="32" x2="106" y2="56" stroke="#cbbfb1" stroke-width="1"/>
+<rect x="125.4" y="38.333333333333336" width="53.2" height="15" rx="3" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="152" y="47.333333333333336" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="10" font-weight="400" fill="#58544f" text-anchor="middle">[OKKUVA]</text>
+<text x="216" y="51" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#8b8691" text-anchor="start">×</text>
+<rect x="238" y="29" width="30" height="30" rx="7" fill="#141318" stroke="none" stroke-width="1"/>
+<text x="253" y="50" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#ece8f2" text-anchor="middle">H</text>
+<text x="276" y="50" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#24212a" text-anchor="start">HADES DESIGN</text>
+<line x1="118" y1="104" x2="1048" y2="104" stroke="#bdb5aa" stroke-width="2"/>
+<line x1="118" y1="104" x2="1048" y2="104" stroke="#b63c0b" stroke-width="3"/>
+<circle cx="118" cy="104" r="16" fill="#b63c0b" stroke="#b63c0b" stroke-width="2"/>
+<text x="118" y="109" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">✓</text>
+<text x="144" y="101" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#5b5661" text-anchor="start">1 Palvelu: Kunnon boosti</text>
+<text x="144" y="119" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="12" font-weight="400" text-decoration="underline" fill="#b63c0b" text-anchor="start">vaihda</text>
+<circle cx="428" cy="104" r="16" fill="#b63c0b" stroke="#b63c0b" stroke-width="2"/>
+<text x="428" y="109" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">✓</text>
+<text x="454" y="101" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#5b5661" text-anchor="start">2 Tutustu</text>
+<circle cx="738" cy="104" r="16" fill="#b63c0b" stroke="#b63c0b" stroke-width="2"/>
+<text x="738" y="109" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">✓</text>
+<text x="764" y="101" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#5b5661" text-anchor="start">3 Kokoa paketti</text>
+<circle cx="1048" cy="104" r="16" fill="#b63c0b" stroke="#b63c0b" stroke-width="2"/>
+<text x="1048" y="109" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">✓</text>
+<text x="1074" y="101" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#5b5661" text-anchor="start">4 Varaa palaveri</text>
+<circle cx="78" cy="104" r="12" fill="#1f6feb" stroke="#ffffff" stroke-width="2"/>
+<text x="78" y="108.5" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<rect x="360" y="180" width="720" height="880" rx="32" fill="#ffffff" stroke="#bdb5aa" stroke-width="1"/>
+<circle cx="720" cy="260" r="44" fill="#e3f2e8" stroke="#1d6b3f" stroke-width="3"/>
+<text x="720" y="276" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="44" font-weight="800" fill="#1d6b3f" text-anchor="middle">✓</text>
+<text x="720" y="360" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="32" font-weight="800" fill="#24212a" text-anchor="middle">Kiitos! Palaveripyyntösi on vastaanotettu.</text>
+<circle cx="338" cy="350" r="12" fill="#1f6feb" stroke="#ffffff" stroke-width="2"/>
+<text x="338" y="354.5" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<rect x="400" y="392" width="640" height="130" rx="18" fill="#fbeadc" stroke="#b63c0b" stroke-width="1"/>
+<rect x="424" y="410" width="261.76" height="24" rx="12" fill="#ffffff" stroke="#b63c0b" stroke-width="1"/>
+<text x="554.88" y="426" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#b63c0b" text-anchor="middle">Pyytämäsi aika – ei vielä vahvistettu</text>
+<text x="424" y="470" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#24212a" text-anchor="start">keskiviikko 16.12.2026 klo 10.00–11.30</text>
+<text x="424" y="500" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b5661" text-anchor="start">Suomen aikaa · 90 min · Microsoft Teams · maksuton</text>
+<circle cx="378" cy="420" r="12" fill="#1f6feb" stroke="#ffffff" stroke-width="2"/>
+<text x="378" y="424.5" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<text x="400" y="570" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="20" font-weight="750" fill="#24212a" text-anchor="start">Mitä seuraavaksi?</text>
+<text x="400" y="606" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#24212a" text-anchor="start">1  Lähetimme vahvistuksen pyynnön vastaanottamisesta sähköpostiisi.</text>
+<text x="400" y="640" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#24212a" text-anchor="start">2  Daniel tarkistaa ajan ja lähettää sinulle Microsoft Teams -kutsun.</text>
+<text x="400" y="674" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#24212a" text-anchor="start">3  Jos aika ei sovi, Daniel ehdottaa uutta aikaa.</text>
+<circle cx="378" cy="600" r="12" fill="#1f6feb" stroke="#ffffff" stroke-width="2"/>
+<text x="378" y="604.5" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+<text x="400" y="736" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#5b5661" text-anchor="start">Pyyntötunniste: OKH-261214-7F3KQ</text>
+<circle cx="378" cy="732" r="12" fill="#1f6feb" stroke="#ffffff" stroke-width="2"/>
+<text x="378" y="736.5" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+<rect x="400" y="760" width="640" height="64" rx="12" fill="#fcf0da" stroke="#8a5300" stroke-width="1"/>
+<circle cx="424" cy="784" r="11" fill="#8a5300" stroke="none" stroke-width="1"/>
+<text x="424" y="789" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13" font-weight="800" fill="#ffffff" text-anchor="middle">!</text>
+<text x="446" y="789" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#24212a" text-anchor="start">Variantti: Vahvistusviestin lähetys epäonnistui. Pyyntösi on silti</text>
+<text x="446" y="808" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#24212a" text-anchor="start">vastaanotettu – Daniel on yhteydessä sinuun.</text>
+<circle cx="378" cy="772" r="12" fill="#1f6feb" stroke="#ffffff" stroke-width="2"/>
+<text x="378" y="776.5" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">6</text>
+<rect x="560" y="900" width="320" height="56" rx="28" fill="#f58a3a" stroke="none" stroke-width="1"/>
+<text x="720" y="933" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="15" font-weight="650" fill="#141212" text-anchor="middle">Palaa etusivulle</text>
+<circle cx="538" cy="928" r="12" fill="#1f6feb" stroke="#ffffff" stroke-width="2"/>
+<text x="538" y="932.5" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">7</text>
+<line x1="0" y1="1080" x2="1440" y2="1080" stroke="#bdb5aa" stroke-width="1"/>
+<text x="100" y="1116" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#5b5661" text-anchor="start">Okkuva · Y-tunnus 3457728-9 · okkuvalle@gmail.com</text>
+<text x="100" y="1140" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#5b5661" text-anchor="start">Hades Design · Y-tunnus 3578899-3 · hadesdesign.fi</text>
+<text x="1340" y="1116" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#b63c0b" text-anchor="end">Tietosuojaseloste   ·   Muu yhteydenotto (räätälöity videotuotanto, videosarjan sponsorointi)</text>
+<text x="1340" y="1140" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#8b8691" text-anchor="end">Kaikki hinnat + alv</text>
+</g>
+</g>
+<rect x="40" y="1256" width="1360" height="243" rx="12" fill="#ffffff" stroke="#c9d5e8"/>
+<text x="60" y="1288" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#1b2a44">Merkinnät</text>
+<circle cx="70" cy="1309" r="11" fill="#1f6feb"/><text x="70" y="1313.5" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="90" y="1314" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13" fill="#24324a">Kaikki neljä vaihetta valmiina.</text>
+<circle cx="70" cy="1336" r="11" fill="#1f6feb"/><text x="70" y="1340.5" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="90" y="1341" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13" fill="#24324a">Kiitos palaveripyynnöstä – ei &quot;varaus vahvistettu&quot;.</text>
+<circle cx="70" cy="1363" r="11" fill="#1f6feb"/><text x="70" y="1367.5" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="90" y="1368" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13" fill="#24324a">Pyydetty aika selvästi merkittynä &quot;ei vielä vahvistettu&quot;.</text>
+<circle cx="70" cy="1390" r="11" fill="#1f6feb"/><text x="70" y="1394.5" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<text x="90" y="1395" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13" fill="#24324a">Mitä seuraavaksi: vahvistussähköposti, Daniel lähettää Teams-kutsun manuaalisesti, uusi aika tarvittaessa.</text>
+<circle cx="70" cy="1417" r="11" fill="#1f6feb"/><text x="70" y="1421.5" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<text x="90" y="1422" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13" fill="#24324a">Pyyntötunniste (ei henkilötietoja).</text>
+<circle cx="70" cy="1444" r="11" fill="#1f6feb"/><text x="70" y="1448.5" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+<text x="90" y="1449" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13" fill="#24324a">Varianttina: vahvistusviestin lähetys epäonnistui – pyyntö silti vastaanotettu.</text>
+<circle cx="70" cy="1471" r="11" fill="#1f6feb"/><text x="70" y="1475.5" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">7</text>
+<text x="90" y="1476" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13" fill="#24324a">Paluu etusivulle. Ei ristiinmyyntiä eikä uusia valintoja tässä näkymässä.</text>
+</svg>
