@@ -1,0 +1,67 @@
+/*
+ * Liike (§8, TP-04): CSS-siirtymät ja View Transitions. Reduced motion keskitetysti: kestot nollaan,
+ * ei liukumia, ei skaalauksia, ei luurangon shimmeriä.
+ */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-1: 0ms;
+    --dur-2: 0ms;
+    --dur-3: 0ms;
+    --dur-4: 0ms;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* Sivun sisääntulo vaiheesta toiseen: 24 px liuku + häivytys suunnan mukaan (320 ms). */
+@keyframes page-in-forward {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+
+@keyframes page-in-back {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.page-enter {
+  animation: page-in-forward var(--dur-3) var(--ease-out) both;
+}
+
+.page-enter[data-direction='back'] {
+  animation-name: page-in-back;
+}
+
+/* View Transition: valitun palvelukortin pinta laajenee palvelusivun yläosaksi (560 ms). */
+::view-transition-group(*) {
+  animation-duration: var(--dur-4);
+  animation-timing-function: var(--ease-out);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--dur-3);
+}

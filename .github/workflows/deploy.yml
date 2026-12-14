@@ -1,0 +1,62 @@
+# Julkaisu GitHub Pagesiin (DEPLOYMENT.md §3). POIS PÄÄLTÄ, kunnes omistajat antavat erillisen
+# kirjallisen julkaisuluvan (IMPLEMENTATION_PLAN 3.16, K): vars.DEPLOY_ENABLED pysyy 'false'.
+# Tuotantojulkaisu vaatii lisäksi production-ympäristön hyväksyjän.
+name: Deploy
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: ${{ vars.DEPLOY_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SITE_MODE: ${{ vars.SITE_MODE }}
+      SITE_URL: ${{ vars.SITE_URL }}
+      BASE_PATH: ${{ vars.BASE_PATH }}
+      FORM_ENDPOINT: ${{ vars.FORM_ENDPOINT }}
+      TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
+      MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build:core -- --check
+      - run: npm run build
+      - run: npm run check
+      - run: npm run check:references
+      - run: npm run check:secrets
+      - run: npm run verify:deploy
+      - run: npx playwright install --with-deps chromium || npx playwright install chromium
+      - run: npm run test:e2e -- --project=desktop-chromium --project=mobile-chromium
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

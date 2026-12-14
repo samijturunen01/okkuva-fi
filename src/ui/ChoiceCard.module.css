@@ -1,0 +1,189 @@
+.card {
+  position: relative;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--border), var(--shadow-card);
+  transition:
+    box-shadow var(--dur-2) var(--ease-out),
+    background-color var(--dur-2) var(--ease-out),
+    transform var(--dur-2) var(--ease-out);
+}
+
+.hasBadge {
+  margin-top: 12px;
+}
+
+.main {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  column-gap: var(--sp-3);
+  row-gap: var(--sp-1);
+  align-items: start;
+  padding: var(--sp-4) var(--sp-4) var(--sp-5);
+  cursor: pointer;
+  border-radius: inherit;
+  min-height: 64px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (min-width: 768px) {
+  .main {
+    padding: var(--sp-4) var(--sp-5) var(--sp-5);
+  }
+}
+
+.compact .main {
+  padding-bottom: var(--sp-4);
+}
+
+.input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  pointer-events: none;
+}
+
+.indicator {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px var(--border-strong);
+  color: var(--surface);
+  transition:
+    background-color var(--dur-1) var(--ease-out),
+    box-shadow var(--dur-1) var(--ease-out);
+}
+
+.box {
+  border-radius: 6px;
+}
+
+.check {
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity var(--dur-1) var(--ease-out),
+    transform var(--dur-1) var(--ease-out);
+}
+
+.title {
+  font-weight: 650;
+  font-size: var(--fs-h3);
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.compact .title {
+  font-size: 1rem;
+}
+
+.price {
+  font-weight: 650;
+  font-size: var(--fs-price);
+  white-space: nowrap;
+  color: var(--ink);
+  text-align: right;
+  padding-top: 2px;
+}
+
+.vat {
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.desc {
+  grid-column: 2 / 4;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  font-size: var(--fs-small);
+  color: var(--ink-2);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.state {
+  position: absolute;
+  right: var(--sp-4);
+  bottom: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--accent-text);
+}
+
+.badge {
+  position: absolute;
+  top: -12px;
+  left: var(--sp-4);
+  z-index: 1;
+  padding: 1px 10px;
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1.5px var(--accent-text);
+  color: var(--accent-text);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.nested {
+  padding: 0 var(--sp-4) var(--sp-4);
+  animation: nested-in var(--dur-2) var(--ease-out) both;
+}
+
+@media (min-width: 768px) {
+  .nested {
+    padding: 0 var(--sp-5) var(--sp-5) calc(var(--sp-5) + 24px + var(--sp-3));
+  }
+}
+
+@keyframes nested-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+/* Valittu */
+.card[data-checked] {
+  background: var(--selected-bg);
+  box-shadow: inset 0 0 0 2px var(--selected-border), var(--shadow-card);
+}
+
+.card[data-checked] .indicator {
+  background: var(--selected-border);
+  box-shadow: inset 0 0 0 2px var(--selected-border);
+}
+
+.card[data-checked] .check {
+  opacity: 1;
+  transform: none;
+}
+
+/* Fokus koko kortin ympärillä */
+.card:has(.input:focus-visible) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .card:not([data-checked]):hover {
+    box-shadow: inset 0 0 0 1px var(--border-strong), var(--shadow-card);
+    transform: translateY(-2px);
+  }
+}
+
+.input:disabled + .indicator {
+  opacity: 0.5;
+}

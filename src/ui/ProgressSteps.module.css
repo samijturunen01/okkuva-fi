@@ -1,0 +1,150 @@
+.nav {
+  width: 100%;
+}
+
+.list {
+  display: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  gap: var(--sp-2);
+}
+
+@media (min-width: 768px) {
+  .list {
+    display: flex;
+  }
+
+  .compact {
+    display: none !important;
+  }
+}
+
+.item {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+}
+
+.item + .item::before {
+  content: '';
+  position: absolute;
+  top: 22px;
+  left: calc(-1 * var(--sp-2));
+  width: var(--sp-2);
+  height: 2px;
+  background: var(--border);
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 44px;
+  padding: var(--sp-1) var(--sp-2) var(--sp-1) var(--sp-1);
+  border-radius: var(--r-pill);
+  color: var(--ink-2);
+  text-decoration: none;
+  font-size: var(--fs-small);
+}
+
+a.link:hover .label {
+  text-decoration: underline;
+}
+
+.dot {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--border-strong);
+  font-weight: 700;
+  font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.text {
+  display: grid;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.label {
+  font-weight: 650;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.detail {
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.item[data-status='done'] .dot {
+  background: var(--accent-text);
+  box-shadow: none;
+  color: var(--canvas);
+}
+
+.item[data-status='done'] .link {
+  color: var(--ink);
+}
+
+.item[data-status='current'] .link {
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1.5px var(--selected-border);
+}
+
+.item[data-status='current'] .dot {
+  background: var(--action-bg);
+  color: var(--action-ink);
+  box-shadow: none;
+}
+
+.item[data-status='upcoming'] .dot {
+  box-shadow: inset 0 0 0 1px var(--border);
+  color: var(--ink-3);
+}
+
+.compact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin: 0;
+  font-size: var(--fs-small);
+  color: var(--ink-2);
+}
+
+.compact strong {
+  color: var(--ink);
+}
+
+.dots {
+  display: flex;
+  gap: 6px;
+}
+
+.dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border);
+}
+
+.dots i[data-status='done'] {
+  background: var(--accent-text);
+}
+
+.dots i[data-status='current'] {
+  width: 22px;
+  border-radius: 4px;
+  background: var(--action-bg);
+}

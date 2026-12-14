@@ -1,0 +1,119 @@
+/* Typografia (§3): yksi H1 sivulla, otsikoissa balance, leipätekstissä tavutus. */
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  color: var(--ink);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+h1 {
+  font-size: var(--fs-h1);
+  line-height: 1.08;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: var(--fs-h2);
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-size: var(--fs-h3);
+  line-height: 1.25;
+  font-weight: 650;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+  hyphens: auto;
+}
+
+/* Brändikohtainen otsikkohierarkia (§3.3) */
+[data-theme='okkuva'] :is(h1, h2),
+[data-surface='okkuva'] :is(h1, h2) {
+  font-family: var(--f-okkuva);
+  font-weight: 750;
+  letter-spacing: -0.025em;
+}
+
+[data-theme='hades'] :is(h1, h2),
+[data-surface='hades'] :is(h1, h2) {
+  font-family: var(--f-hades);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-optical-sizing: auto;
+}
+
+[data-theme='hades'] :is(h1, h2) em,
+[data-surface='hades'] :is(h1, h2) em {
+  color: var(--accent-text);
+  font-style: italic;
+}
+
+/* Okkuva-otsikkoon duo-pinnalla (esim. Kunnon boosti) */
+.display-okkuva {
+  font-family: var(--f-okkuva);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.display-hades {
+  font-family: var(--f-hades);
+  font-weight: 600;
+  font-style: italic;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin: 0;
+  font-size: var(--fs-xs);
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--eyebrow);
+}
+
+.lead {
+  font-size: var(--fs-lead);
+  line-height: 1.55;
+  color: var(--ink-2);
+  max-width: 62ch;
+}
+
+.small {
+  font-size: var(--fs-small);
+  line-height: 1.5;
+}
+
+.muted {
+  color: var(--ink-2);
+}
+
+.prose {
+  max-width: 70ch;
+}
+
+.prose > * + * {
+  margin-top: var(--sp-4);
+}
+
+.prose :is(h2, h3) {
+  margin-top: var(--sp-6);
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.25em;
+  margin: 0;
+}
+
+.prose li + li {
+  margin-top: var(--sp-1);
+}

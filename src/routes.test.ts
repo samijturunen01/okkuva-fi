@@ -1,0 +1,71 @@
+import { describe, expect, it } from 'vitest'
+import { readFileSync } from 'node:fs'
+import { LEGACY_REDIRECTS, routes } from './routes'
+import { isIndexable, matchRoute, normalizePath, pageRoutes, routesForMode, stepRoute, stripBase, validateRoutes, ancestorsOf } from './core/routing/registry'
+
+describe('reittirekisteri', () => {
+  it('on kelvollinen', () => {
+    expect(validateRoutes(routes, LEGACY_REDIRECTS)).toEqual([])
+  })
+  it('URL-rakenne TP-08', () => {
+    expect(pageRoutes(routes).map((r) => r.path)).toEqual([
+      '/',
+      '/digimarkkinointi',
+      '/verkkosivut',
+      '/kunnon-boosti',
+      '/digimarkkinointi/valitse',
+      '/digimarkkinointi/yhteenveto',
+      '/verkkosivut/valitse',
+      '/verkkosivut/yhteenveto',
+      '/kunnon-boosti/valitse',
+      '/kunnon-boosti/yhteenveto',
+      '/kiitos',
+      '/yhteydenotto',
+      '/tietosuojaseloste',
+      '/_design',
+    ])
+  })
+  it('indeksoitavat = 6 sivua (SEO_ANALYTICS §6)', () => {
+    expect(pageRoutes(routes).filter(isIndexable).map((r) => r.path)).toEqual(['/', '/digimarkkinointi', '/verkkosivut', '/kunnon-boosti', '/yhteydenotto', '/tietosuojaseloste'])
+  })
+  it('teemat ja vaiheet', () => {
+    for (const path of ['okkuva', 'hades', 'boost'] as const) {
+      for (const step of [2, 3, 4] as const) expect(stepRoute(routes, path, step)).toBeDefined()
+    }
+    expect(matchRoute(routes, '/verkkosivut/valitse')?.theme).toBe('hades')
+    expect(matchRoute(routes, '/kunnon-boosti/yhteenveto')?.guard).toBe('validSelection')
+    expect(matchRoute(routes, '/kiitos')?.guard).toBe('receipt')
+  })
+  it('_design vain esikatselussa', () => {
+    expect(routesForMode(routes, 'production').some((r) => r.path === '/_design')).toBe(false)
+    expect(routesForMode(routes, 'preview').some((r) => r.path === '/_design')).toBe(true)
+  })
+  it('apufunktiot', () => {
+    expect(normalizePath('/digimarkkinointi/?x=1#a')).toBe('/digimarkkinointi')
+    expect(normalizePath('')).toBe('/')
+    expect(stripBase('/okkuva-fi/verkkosivut', '/okkuva-fi/')).toBe('/verkkosivut')
+    expect(stripBase('/okkuva-fi', '/okkuva-fi/')).toBe('/')
+    expect(matchRoute(routes, '/Digimarkkinointi')).toBeNull()
+    expect(ancestorsOf(routes, matchRoute(routes, '/verkkosivut/valitse')!).map((r) => r.path)).toEqual(['/', '/verkkosivut'])
+  })
+  it('validointi löytää virheet', () => {
+    const bad = validateRoutes(
+      [
+        { id: 'a', path: '/', title: 'x', description: 'lyhyt', theme: 'duo', analyticsName: 'a' },
+        { id: 'a', path: '/Iso', title: '', description: '', theme: 'duo', analyticsName: '' },
+      ],
+      [{ from: '/', to: '/puuttuu', label: 'x' }],
+    )
+    expect(bad.length).toBeGreaterThan(5)
+  })
+  it('ohjauskohteet eivät ole ohjauksia', () => {
+    const from = new Set(LEGACY_REDIRECTS.map((r) => r.from))
+    for (const r of LEGACY_REDIRECTS) expect(from.has(r.to)).toBe(false)
+  })
+  it('rekisteri on puhdas: ei build-vakioita eikä selain-API:a (Starter registry-purity)', () => {
+    for (const file of ['src/routes.ts', 'src/core/routing/registry.ts', 'src/core/seo/jsonld.ts']) {
+      const src = readFileSync(file, 'utf8')
+      expect(src, file).not.toMatch(/__SITE_|import\.meta\.env|\bwindow\.|\bdocument\.|from '\.\.?\/.*runtime'/)
+    }
+  })
+})

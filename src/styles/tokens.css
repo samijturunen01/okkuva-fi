@@ -1,0 +1,129 @@
+/*
+ * DESIGN TOKENIT – primitiivit (DESIGN_SYSTEM.md §2.1) sekä tila, typografia ja liike (§3–§8).
+ * Komponentit käyttävät vain semanttisia tokeneita (themes.css); heksa-arvot ovat vain tässä
+ * tiedostossa ja themes.css:ssä (testi: src/styles/tokens.test.ts).
+ */
+:root {
+  /* Kerma (Okkuva) */
+  --c-cream-50: #fffcf8;
+  --c-cream-100: #fff8f1;
+  --c-cream-200: #fff3e8;
+  /* Paperi (yhteinen) */
+  --c-paper-100: #f5f0e8;
+  --c-paper-200: #ece5da;
+  --c-paper-300: #d9d0c3;
+  /* Muste (Okkuva) */
+  --c-ink-900: #121213;
+  --c-ink-700: #4b4a48;
+  --c-ink-500: #6e6a63;
+  /* Muste (yhteinen) */
+  --c-graphite-900: #17151a;
+  --c-graphite-700: #4a4650;
+  --c-graphite-500: #6b6570;
+  /* Obsidiaani (Hades) */
+  --c-obsidian-950: #060509;
+  --c-obsidian-900: #09080d;
+  --c-obsidian-850: #100e16;
+  --c-obsidian-800: #17141f;
+  --c-obsidian-700: #2a2633;
+  --c-obsidian-500: #6c6480;
+  /* Sumu (Hades-teksti) */
+  --c-mist-100: #ece8f2;
+  --c-mist-300: #bdb6ca;
+  --c-mist-500: #958da4;
+  /* Oranssi */
+  --c-amber-400: #ffa53a;
+  --c-orange-500: #f86b2c;
+  --c-orange-700: #c2410c;
+  --c-orange-750: #b63c0b;
+  /* Ember ja reunavalo (Hades) – vain tummalla */
+  --c-ember-400: #ff7a3d;
+  --c-ember-300: #ffb36b;
+  --c-ember-ink: #1c0c05;
+  --c-rim-400: #a58bff;
+  --c-rim-300: #c7b6ff;
+  /* Koriste – ei tekstin taustana */
+  --c-red-deep: #e8352a;
+  /* Tilat */
+  --c-success-light: #1d6b3f;
+  --c-danger-light: #b42318;
+  --c-warning-light: #8a5300;
+  --c-success-dark: #7fe0b0;
+  --c-danger-dark: #ff8f8f;
+  --c-warning-dark: #ffcf70;
+  --c-success-bg-light: #e6f4ec;
+  --c-danger-bg-light: #fdecea;
+  --c-warning-bg-light: #fdf3e1;
+  --c-success-bg-dark: #10261c;
+  --c-danger-bg-dark: #2a1214;
+  --c-warning-bg-dark: #2a2010;
+  --c-white: #ffffff;
+
+  /* Toimintaväri – sama kaikissa teemoissa (TP-13): tumma teksti, kontrasti ≥ 6,36:1 */
+  --action-bg: linear-gradient(135deg, var(--c-amber-400), var(--c-orange-500));
+  --action-ink: var(--c-ink-900);
+
+  /* Fontit (TP-12) */
+  --f-ui: 'Hanken Grotesk Variable', 'Hanken Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --f-okkuva: 'Bricolage Grotesque Variable', 'Hanken Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --f-hades: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+
+  /* Typografia-asteikko (§3.2) */
+  --fs-display: clamp(2.5rem, 1.6rem + 4vw, 5rem);
+  --fs-h1: clamp(2rem, 1.5rem + 2.2vw, 3.25rem);
+  --fs-h2: clamp(1.5rem, 1.25rem + 1.1vw, 2.25rem);
+  --fs-h3: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);
+  --fs-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-xs: 0.8125rem;
+  --fs-price-xl: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+  --fs-price: 1.0625rem;
+
+  /* Välistys 4 px -pohjalla (§4) */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+  --sp-9: 96px;
+  --sp-10: 128px;
+
+  /* Ruudukko */
+  --content-max: 1240px;
+  --gutter: 16px;
+
+  /* Kerrokset */
+  --z-sticky: 10;
+  --z-pricebar: 30;
+  --z-sheet: 40;
+  --z-dialog: 50;
+  --z-toast: 60;
+
+  /* Liike (§8) */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-1: 120ms;
+  --dur-2: 200ms;
+  --dur-3: 320ms;
+  --dur-4: 560ms;
+
+  /* Mobiilin hintapalkki */
+  --pricebar-h: 64px;
+  --r-pill: 999px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --gutter: 32px;
+    --fs-body: 1.0625rem;
+  }
+}
