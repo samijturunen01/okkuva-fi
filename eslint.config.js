@@ -75,7 +75,7 @@ export default tseslint.config(
     rules: {
       'no-restricted-imports': [
         'error',
-        { patterns: [{ group: ['../*/**', '!../references/**', '!../../**'], message: 'Featuret eivät tuo toisiaan suoraan (yhteiset osat ui/:hin, poikkeus features/references).' }] },
+        { patterns: [{ group: ['../*/**', '!../references/**', '!../shared/**', '!../booking/**', '!../../**'], message: 'Featuret eivät tuo toisiaan suoraan (yhteiset osat ui/:hin tai features/shared/:iin; poikkeus features/references).' }] },
       ],
     },
   },

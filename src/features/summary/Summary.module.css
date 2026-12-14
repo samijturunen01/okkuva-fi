@@ -1,0 +1,270 @@
+.page {
+  padding-top: var(--sp-4);
+}
+
+.head {
+  display: grid;
+  justify-items: start;
+  gap: var(--sp-3);
+  padding-block: var(--sp-3) var(--sp-6);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 44px;
+  font-size: var(--fs-small);
+  font-weight: 650;
+  color: var(--ink-2);
+  text-decoration: none;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  margin-top: var(--sp-3);
+}
+
+.layout {
+  display: grid;
+  gap: var(--sp-6);
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: minmax(0, 7fr) minmax(300px, 5fr);
+    gap: 40px;
+    align-items: start;
+  }
+}
+
+.form {
+  display: grid;
+  gap: var(--sp-5);
+  min-width: 0;
+}
+
+.card {
+  display: grid;
+  gap: var(--sp-4);
+  padding: clamp(18px, 3vw, 32px);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--border), var(--shadow-card);
+}
+
+.cardTitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-2) var(--sp-3);
+  font-family: var(--f-ui) !important;
+  font-size: var(--fs-h3) !important;
+  font-weight: 750 !important;
+  font-style: normal !important;
+  letter-spacing: 0 !important;
+  scroll-margin-top: var(--sp-5);
+}
+
+.pathName {
+  font-size: var(--fs-xs);
+  font-weight: 650;
+  color: var(--ink-2);
+}
+
+.selections > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-2) var(--sp-4);
+  cursor: pointer;
+  list-style: none;
+  margin-bottom: var(--sp-4);
+}
+
+.selections > summary::-webkit-details-marker {
+  display: none;
+}
+
+.summaryTotal {
+  color: var(--ink-2);
+  font-size: var(--fs-small);
+}
+
+.summaryTotal strong {
+  color: var(--ink);
+  font-size: 1.25rem;
+}
+
+@media (min-width: 1024px) {
+  .summaryTotal {
+    display: none;
+  }
+}
+
+.editLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  justify-self: start;
+  min-height: 44px;
+  font-weight: 650;
+}
+
+.booking {
+  display: grid;
+  gap: var(--sp-5);
+}
+
+
+.bookingSide {
+  min-width: 0;
+}
+
+.fields {
+  display: grid;
+  gap: var(--sp-4);
+}
+
+@media (min-width: 600px) {
+  .fields {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .wide {
+    grid-column: 1 / -1;
+  }
+}
+
+.honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.assurances {
+  display: grid;
+  gap: var(--sp-3);
+  padding: var(--sp-5);
+  border-radius: var(--r-lg);
+  background: var(--surface-alt);
+}
+
+.assurances ul {
+  display: grid;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.assurances li {
+  display: flex;
+  gap: var(--sp-2);
+  align-items: flex-start;
+  font-weight: 600;
+}
+
+.assurances svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--success);
+}
+
+.submitArea {
+  display: grid;
+  gap: var(--sp-3);
+}
+
+.slow {
+  text-align: center;
+  font-size: var(--fs-small);
+  color: var(--ink-2);
+}
+
+.quotaLabel {
+  display: block;
+  margin-top: var(--sp-2);
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.quotaText {
+  width: 100%;
+  margin-top: var(--sp-1);
+  padding: var(--sp-3);
+  border: 0;
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+  font: inherit;
+  font-size: var(--fs-small);
+}
+
+.aside {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .aside {
+    display: block;
+    position: sticky;
+    top: var(--sp-5);
+  }
+}
+
+.recap {
+  display: grid;
+  gap: var(--sp-2);
+  padding: var(--sp-5);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--border), var(--shadow-raised);
+}
+
+.recapTitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-weight: 750;
+  font-size: 1.125rem;
+}
+
+.recapTitle span {
+  font-size: var(--fs-xs);
+  font-weight: 650;
+  color: var(--ink-2);
+}
+
+.recapTotal {
+  color: var(--ink-2);
+}
+
+.recapTotal strong {
+  color: var(--ink);
+  font-size: var(--fs-price-xl);
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.recapDiscount {
+  color: var(--discount);
+  font-weight: 700;
+}
+
+.recapSlot {
+  display: flex;
+  gap: var(--sp-2);
+  align-items: flex-start;
+  font-weight: 650;
+}
+
+.recapSlot svg {
+  flex: none;
+  margin-top: 3px;
+}

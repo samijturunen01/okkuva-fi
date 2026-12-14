@@ -1,0 +1,7 @@
+.page {
+  padding-block: var(--sp-5);
+}
+
+.page :global(.prose) h2 {
+  font-size: var(--fs-h3);
+}

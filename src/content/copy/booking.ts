@@ -1,0 +1,25 @@
+/** Palaverin ajankohdan tekstit (BOOKING_REQUEST.md §4). */
+export const bookingCopy = {
+  title: 'Valitse palaverin ajankohta',
+  prevMonth: 'Edellinen kuukausi',
+  nextMonth: 'Seuraava kuukausi',
+  weekdays: [
+    ['ma', 'maanantai'],
+    ['ti', 'tiistai'],
+    ['ke', 'keskiviikko'],
+    ['to', 'torstai'],
+    ['pe', 'perjantai'],
+    ['la', 'lauantai'],
+    ['su', 'sunnuntai'],
+  ] as const,
+  notSelectable: 'ei valittavissa',
+  today: 'tänään',
+  timesLegend: 'Aloitusaika',
+  pickDayFirst: 'Valitse ensin päivä.',
+  duration: (min: number) => `Kesto ${min} min · Microsoft Teams · maksuton`,
+  picked: (slot: string) => `Pyytämäsi aika: ${slot}`,
+  noneYet: 'Et ole vielä valinnut aikaa.',
+  timezone: 'Ajat ovat Suomen aikaa. Aika ei ole vielä vahvistettu – Daniel vahvistaa sen erikseen Teams-kutsulla.',
+  otherTimezone: 'Laitteesi on eri aikavyöhykkeellä.',
+  gridHelp: 'Liiku nuolinäppäimillä, valitse Enterillä. Page Up ja Page Down vaihtavat kuukautta.',
+}

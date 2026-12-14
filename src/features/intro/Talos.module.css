@@ -1,0 +1,370 @@
+.talos {
+  position: relative;
+  display: grid;
+  gap: var(--sp-4);
+  padding: clamp(22px, 4vw, 48px);
+  border-radius: var(--r-lg);
+  background:
+    radial-gradient(70% 30% at 50% 108%, rgb(255 106 43 / 0.24), transparent 70%),
+    var(--surface);
+  box-shadow: inset 0 0 0 1px var(--c-rim-400), var(--shadow-card);
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--c-rim-300);
+}
+
+.heading {
+  font-size: clamp(1.9rem, 1.2rem + 2.4vw, 3rem) !important;
+  line-height: 1.12;
+  max-width: 24ch;
+}
+
+.heading em {
+  color: var(--accent-text);
+}
+
+.lead {
+  max-width: 70ch;
+  color: var(--ink-2);
+  font-size: var(--fs-lead);
+}
+
+.example {
+  margin: 0;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 44px;
+  margin: var(--sp-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 1024px) {
+  .steps {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 1.3fr);
+    gap: 40px;
+    align-items: stretch;
+  }
+}
+
+.step {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--sp-3);
+  padding: 20px;
+  border-radius: 20px;
+  background: var(--surface-alt);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+.result {
+  box-shadow: inset 0 0 0 1.5px var(--accent-text);
+}
+
+.step + .step::before {
+  content: '↓';
+  position: absolute;
+  left: 50%;
+  top: -36px;
+  translate: -50% 0;
+  color: var(--accent-text);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+@media (min-width: 1024px) {
+  .step + .step::before {
+    content: '→';
+    left: -32px;
+    top: 50%;
+    translate: 0 -50%;
+  }
+}
+
+.stepTitle {
+  display: flex;
+  gap: var(--sp-3);
+  align-items: flex-start;
+  font-family: var(--f-ui) !important;
+  font-size: 1.0625rem !important;
+  font-weight: 700 !important;
+  font-style: normal !important;
+  letter-spacing: 0 !important;
+}
+
+.num {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent-text);
+  color: var(--c-ember-ink);
+  font-size: var(--fs-xs);
+}
+
+.note {
+  font-size: var(--fs-small);
+  color: var(--ink-2);
+}
+
+/* Neutraali julkaisukortti – ei Facebookin käyttöliittymän eikä logon jäljitelmä (TP-38). */
+.post {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--c-paper-100);
+  color: var(--c-graphite-900);
+}
+
+.who {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.who i {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--c-paper-300);
+}
+
+.who span {
+  display: grid;
+  line-height: 1.3;
+}
+
+.who small {
+  color: var(--c-graphite-700);
+  font-size: 12px;
+}
+
+.postText {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.facts {
+  display: grid;
+  gap: var(--sp-2);
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.target {
+  justify-self: start;
+  padding: 2px 10px;
+  border-radius: var(--r-pill);
+  box-shadow: inset 0 0 0 1.5px var(--accent-text);
+  color: var(--accent-text);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+
+.factList {
+  display: grid;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.factList li {
+  display: grid;
+  grid-template-columns: 52px 1fr auto;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--surface-alt);
+  font-size: var(--fs-small);
+}
+
+.day {
+  font-weight: 650;
+}
+
+.tag,
+.tagChanged {
+  padding: 2px 8px;
+  border-radius: var(--r-pill);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.tag {
+  background: var(--surface);
+  color: var(--ink-2);
+}
+
+.tagChanged {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+/* Vaalea sivustokehys (asiakkaan sivuston aukioloaikaosio) */
+.site {
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--c-cream-50);
+  color: var(--c-graphite-900);
+  box-shadow: 0 0 0 1px var(--c-paper-300);
+}
+
+.siteBar {
+  margin: 0;
+  padding: 5px 12px;
+  background: var(--c-paper-200);
+  color: var(--c-graphite-700);
+  font-size: 12px;
+}
+
+.siteBody {
+  padding: 14px 18px 18px;
+}
+
+.siteHeading {
+  margin-bottom: var(--sp-2);
+  font-weight: 750;
+  font-size: 1.125rem;
+}
+
+.hours {
+  width: 100%;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.hours thead th {
+  padding: 4px 6px;
+  text-align: left;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--c-graphite-700);
+}
+
+.nowHead {
+  color: var(--c-success-light) !important;
+}
+
+.hours tbody th {
+  padding: 6px;
+  text-align: left;
+}
+
+.hours td {
+  padding: 6px;
+}
+
+.old {
+  color: var(--c-graphite-500);
+}
+
+.hours tr[data-changed] .old span {
+  text-decoration: line-through;
+}
+
+.hours tr[data-changed] .new {
+  border-radius: 8px;
+  background: var(--c-success-bg-light);
+  box-shadow: inset 0 0 0 1.5px var(--c-success-light);
+  font-weight: 800;
+}
+
+.updated {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 3px 12px;
+  border-radius: var(--r-pill);
+  background: var(--c-success-bg-light);
+  color: var(--c-success-light);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.scope {
+  margin-top: var(--sp-5);
+  display: grid;
+  gap: var(--sp-3);
+}
+
+.subTitle {
+  font-family: var(--f-ui) !important;
+  font-size: 1.0625rem !important;
+  font-weight: 700 !important;
+  font-style: normal !important;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chips li {
+  padding: 4px 12px;
+  border-radius: var(--r-pill);
+  background: var(--surface-alt);
+  color: var(--ink-2);
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+
+.scopeNote {
+  max-width: 90ch;
+  color: var(--ink-2);
+  font-size: var(--fs-small);
+}
+
+.benefits {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--sp-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.benefits li {
+  display: flex;
+  gap: var(--sp-2);
+  align-items: flex-start;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: var(--surface-alt);
+  font-weight: 650;
+}
+
+.benefits svg {
+  flex: none;
+  color: var(--accent-text);
+}
+
+.care {
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: var(--selected-bg);
+  box-shadow: inset 0 0 0 1.5px var(--selected-border);
+  font-weight: 700;
+}

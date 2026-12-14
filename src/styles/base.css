@@ -135,12 +135,14 @@ table {
 }
 
 /* Mobiilin kiinteä palkki: sisällön alle varataan tila (WCAG 2.4.11). */
-html.has-pricebar body {
-  padding-bottom: calc(var(--pricebar-h) + env(safe-area-inset-bottom));
-}
+@media (max-width: 1023px) {
+  html.has-pricebar body {
+    padding-bottom: calc(var(--pricebar-h) + env(safe-area-inset-bottom));
+  }
 
-html.has-pricebar {
-  scroll-padding-bottom: calc(var(--pricebar-h) + env(safe-area-inset-bottom) + var(--sp-4));
+  html.has-pricebar {
+    scroll-padding-bottom: calc(var(--pricebar-h) + env(safe-area-inset-bottom) + var(--sp-4));
+  }
 }
 
 /* Ilman JavaScriptiä vain natiivit tilat. */

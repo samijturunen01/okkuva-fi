@@ -1,0 +1,68 @@
+.page {
+  padding-block: var(--sp-6);
+}
+
+.card {
+  display: grid;
+  justify-items: start;
+  gap: var(--sp-4);
+  max-width: 720px;
+  margin-inline: auto;
+  padding: clamp(24px, 4vw, 48px);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--border), var(--shadow-raised);
+}
+
+.check {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--success-bg);
+  color: var(--success);
+  box-shadow: inset 0 0 0 2px var(--success);
+}
+
+.title {
+  font-size: var(--fs-h1);
+}
+
+.slot {
+  display: grid;
+  gap: var(--sp-1);
+  width: 100%;
+  padding: var(--sp-4) var(--sp-5);
+  border-radius: var(--r-md);
+  background: var(--selected-bg);
+  box-shadow: inset 0 0 0 1.5px var(--selected-border);
+}
+
+.slotTitle {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.slotValue {
+  font-size: 1.25rem;
+  font-weight: 750;
+}
+
+.nextTitle {
+  font-size: var(--fs-h3);
+}
+
+.next {
+  display: grid;
+  gap: var(--sp-2);
+  margin: 0;
+  padding-left: 1.4em;
+}
+
+.requestId {
+  color: var(--ink-2);
+}
