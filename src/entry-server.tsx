@@ -13,6 +13,8 @@ import { buildHead, contentSecurityPolicy, renderHeadTags } from './core/seo/hea
 import { isIndexable, notFoundRoute, pageRoutes, type AppRouteDef } from './core/routing/registry'
 import { BASE_PATH, FORM_ENDPOINT, MEDIA_BASE_URL, ROUTES, SITE_MODE, SITE_URL } from './core/runtime'
 import { LEGACY_REDIRECTS } from './routes'
+import { REFERENCES } from './content/references/references'
+import { visible } from './content/references/filters'
 
 export const build = { mode: SITE_MODE, siteUrl: SITE_URL, basePath: BASE_PATH }
 export { site, isIndexable, notFoundRoute, pageRoutes, LEGACY_REDIRECTS }
@@ -43,3 +45,10 @@ export function headFor(route: AppRouteDef): { html: string; theme: string; robo
 }
 
 export const csp = contentSecurityPolicy({ siteUrl: SITE_URL, formEndpoint: FORM_ENDPOINT, mediaBaseUrl: MEDIA_BASE_URL })
+
+/** Tämän buildin näkyvien referenssien mediat (tuotanto: vain julkaistut, R2/R10) – build.mjs kopioi vain nämä. */
+export const mediaKeys: Array<{ key: string; kind: 'image' | 'video' }> = visible(REFERENCES, SITE_MODE).flatMap((r) => [
+  ...(r.media.images ?? []).map((i) => ({ key: i.key, kind: 'image' as const })),
+  ...(r.media.video ? [{ key: r.media.video.key, kind: 'video' as const }] : []),
+])
+export const mediaBaseUrl = MEDIA_BASE_URL

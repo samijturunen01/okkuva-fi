@@ -1,0 +1,168 @@
+{
+  "videos": {
+    "herkkupaja": {
+      "posterWidths": [
+        270,
+        360,
+        540,
+        720
+      ],
+      "bytes": {
+        "preview": 96511,
+        "full540": 6272729,
+        "full720": 10544409,
+        "poster360": 40766
+      }
+    },
+    "karjalainen-kansanmusiikki": {
+      "posterWidths": [
+        270,
+        360,
+        540,
+        720
+      ],
+      "bytes": {
+        "preview": 217220,
+        "full540": 3522846,
+        "full720": 5667976,
+        "poster360": 35030
+      }
+    },
+    "kekrijuhla": {
+      "posterWidths": [
+        270,
+        360,
+        540,
+        720
+      ],
+      "bytes": {
+        "preview": 153448,
+        "full540": 5873524,
+        "full720": 9672463,
+        "poster360": 13476
+      }
+    },
+    "kioski-70-luku": {
+      "posterWidths": [
+        270,
+        360,
+        540,
+        720
+      ],
+      "bytes": {
+        "preview": 103868,
+        "full540": 4677349,
+        "full720": 7831044,
+        "poster360": 42968
+      }
+    },
+    "liekinheitin-kirkossa": {
+      "posterWidths": [
+        270,
+        360,
+        540,
+        720
+      ],
+      "bytes": {
+        "preview": 143667,
+        "full540": 5378164,
+        "full720": 8903375,
+        "poster360": 31388
+      }
+    },
+    "paateri-koli": {
+      "posterWidths": [
+        270,
+        360,
+        540,
+        720
+      ],
+      "bytes": {
+        "preview": 130481,
+        "full540": 6036706,
+        "full720": 10396102,
+        "poster360": 40122
+      }
+    },
+    "pulla-puoti": {
+      "posterWidths": [
+        270,
+        360,
+        540,
+        720
+      ],
+      "bytes": {
+        "preview": 142476,
+        "full540": 7500396,
+        "full720": 12202142,
+        "poster360": 47420
+      }
+    },
+    "pulla-puoti-2": {
+      "posterWidths": [
+        270,
+        360,
+        540,
+        720
+      ],
+      "bytes": {
+        "preview": 85629,
+        "full540": 8910285,
+        "full720": 14360945,
+        "poster360": 48324
+      }
+    },
+    "turtiaisen-kioski": {
+      "posterWidths": [
+        270,
+        360,
+        540,
+        720
+      ],
+      "bytes": {
+        "preview": 85780,
+        "full540": 8609668,
+        "full720": 13920346,
+        "poster360": 51158
+      }
+    }
+  },
+  "images": {
+    "kuljetus-jumppanen/desktop": {
+      "width": 2880,
+      "height": 1800,
+      "widths": [
+        640,
+        960,
+        1440
+      ]
+    },
+    "kuljetus-jumppanen/mobile": {
+      "width": 1170,
+      "height": 2532,
+      "widths": [
+        240,
+        390,
+        585
+      ]
+    },
+    "pielisen-lumo/desktop": {
+      "width": 2880,
+      "height": 1800,
+      "widths": [
+        640,
+        960,
+        1440
+      ]
+    },
+    "pielisen-lumo/mobile": {
+      "width": 1170,
+      "height": 2532,
+      "widths": [
+        240,
+        390,
+        585
+      ]
+    }
+  }
+}

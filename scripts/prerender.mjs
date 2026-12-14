@@ -9,7 +9,7 @@
  * Jokainen sivu saa oman <head>-osan, teeman (<html data-theme>) ja CSP-metan. Lisäksi robots.txt,
  * .nojekyll sekä tuotannossa sitemap.xml ja CNAME.
  */
-import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
+import { copyFile, mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 
 const MARKERS = ['<!--head:start-->', '<!--head:end-->', '<!--app-->', '<!--csp-->', '<html lang="fi">']
@@ -98,5 +98,20 @@ export async function prerender({ entry, distDir, log = console.log }) {
     )
   }
   await write(path.join(distDir, '.nojekyll'), '')
-  log(`Prerenderöity ${pages.length} reittiä + 404.html + ${LEGACY_REDIRECTS.length} ohjaussivua (${build.mode}) → ${build.siteUrl}`)
+
+  // Mediat: vain tämän buildin näkyvien referenssien tiedostot (tuotannossa vahvistamattomia ei kopioida).
+  let copied = 0
+  if (!entry.mediaBaseUrl) {
+    for (const { key, kind } of entry.mediaKeys) {
+      const [dir, prefix] = kind === 'video' ? [key, ''] : key.split('/')
+      const from = path.join(process.cwd(), 'media', dir)
+      const files = await readdir(from).catch(() => [])
+      for (const file of files.filter((f) => (kind === 'video' ? true : f.startsWith(`${prefix}-`)))) {
+        await mkdir(path.join(distDir, 'media', dir), { recursive: true })
+        await copyFile(path.join(from, file), path.join(distDir, 'media', dir, file))
+        copied++
+      }
+    }
+  }
+  log(`Prerenderöity ${pages.length} reittiä + 404.html + ${LEGACY_REDIRECTS.length} ohjaussivua, ${copied} mediatiedostoa (${build.mode}) → ${build.siteUrl}`)
 }

@@ -1,0 +1,310 @@
+.showcase {
+  display: grid;
+  gap: var(--sp-6);
+  padding-block: var(--sp-8) 0;
+}
+
+.showcase[data-surface] {
+  background: transparent;
+}
+
+.showcaseHead {
+  display: grid;
+  gap: var(--sp-3);
+}
+
+.group {
+  display: grid;
+  gap: var(--sp-4);
+}
+
+.groupTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  font-size: var(--fs-small);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.groupTitle::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* Mobiilissa vaakavieritettävä rivi (näkyvä vihje: seuraava kortti pilkistää), desktopilla ruudukko. */
+.row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(78%, 1fr);
+  gap: var(--sp-4);
+  margin: 0 calc(-1 * var(--gutter));
+  padding: var(--sp-1) var(--gutter) var(--sp-4);
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: thin;
+}
+
+.row > li {
+  scroll-snap-align: start;
+  min-width: 0;
+}
+
+.videoItem {
+  min-width: 0;
+}
+
+@media (min-width: 600px) {
+  .row {
+    grid-auto-columns: minmax(44%, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .row {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(auto-fill, minmax(232px, 1fr));
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .row:has(.siteItem) {
+    grid-template-columns: repeat(auto-fill, minmax(460px, 1fr));
+  }
+}
+
+/* Videokortti */
+.videoCard {
+  display: grid;
+  gap: var(--sp-3);
+  height: 100%;
+  padding: var(--sp-3);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--border), var(--shadow-card);
+}
+
+.phone {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: calc(var(--r-lg) - 6px);
+  background: var(--c-obsidian-800);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.08),
+    0 10px 24px rgb(0 0 0 / 0.18);
+}
+
+.poster,
+.preview {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.preview {
+  opacity: 0;
+  transition: opacity var(--dur-2) var(--ease-out);
+}
+
+.preview[data-active] {
+  opacity: 1;
+}
+
+.videoBody,
+.siteBody {
+  display: grid;
+  align-content: start;
+  gap: var(--sp-2);
+}
+
+.refTitle {
+  font-family: var(--f-ui) !important;
+  font-size: 1.0625rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+}
+
+.refDesc {
+  font-size: var(--fs-small);
+  color: var(--ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.play {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  justify-self: start;
+  min-height: 44px;
+  margin-top: var(--sp-1);
+  padding: 0 var(--sp-4) 0 var(--sp-1);
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--surface-alt);
+  color: var(--ink);
+  font-weight: 650;
+  font-size: var(--fs-small);
+  transition: background-color var(--dur-2) var(--ease-out);
+}
+
+.playIcon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--action-bg);
+  color: var(--action-ink);
+  padding-left: 2px;
+}
+
+.playMeta {
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+@media (hover: hover) {
+  .play:hover {
+    background: var(--selected-bg);
+  }
+}
+
+:global(.ref-labels) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-2);
+}
+
+/* Verkkosivureferenssi */
+.siteCard {
+  display: grid;
+  gap: var(--sp-4);
+  height: 100%;
+  padding: var(--sp-4);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--border), var(--shadow-card);
+}
+
+.browser {
+  position: relative;
+  border-radius: 12px;
+  overflow: visible;
+  background: var(--c-obsidian-800);
+  box-shadow: 0 0 0 1px var(--c-obsidian-700);
+  margin-bottom: var(--sp-3);
+}
+
+.browserBar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 12px 12px 0 0;
+  background: var(--c-obsidian-700);
+  color: var(--c-mist-300);
+  font-size: 11px;
+}
+
+.browserBar i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--c-obsidian-500);
+}
+
+.browserBar span {
+  margin-left: var(--sp-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.shot {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 0 0 12px 12px;
+}
+
+.mobileShot {
+  position: absolute;
+  right: 4%;
+  bottom: -14px;
+  width: 24%;
+  max-width: 128px;
+  aspect-ratio: 9 / 19.5;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 14px;
+  border: 3px solid var(--c-obsidian-900);
+  box-shadow: 0 12px 28px rgb(0 0 0 / 0.35);
+}
+
+.siteLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  justify-self: start;
+  min-height: 44px;
+  font-weight: 650;
+}
+
+/* Videodialogi */
+.dialogBody {
+  display: grid;
+  gap: var(--sp-4);
+}
+
+@media (min-width: 768px) {
+  .dialogBody {
+    grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.fullVideo {
+  width: 100%;
+  max-height: 78dvh;
+  aspect-ratio: 9 / 16;
+  border-radius: var(--r-md);
+  background: var(--c-obsidian-950);
+}
+
+.dialogInfo {
+  display: grid;
+  gap: var(--sp-3);
+  color: var(--ink-2);
+}
+
+.textButton {
+  justify-self: start;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-text);
+  font-weight: 650;
+  text-decoration: underline;
+}
+
+.transcript {
+  white-space: pre-line;
+  color: var(--ink);
+}
