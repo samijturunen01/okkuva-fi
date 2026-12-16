@@ -15,6 +15,7 @@ export const E2E_ENV = {
   SITE_MODE: 'preview',
   OUT_DIR: 'dist-e2e',
   SITE_URL: `http://127.0.0.1:${PORT}/`,
+  BASE_PATH: '/',
   FORM_ENDPOINT: E2E_ENDPOINT,
   TURNSTILE_SITE_KEY: TURNSTILE_TEST_SITE_KEY,
 }

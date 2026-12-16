@@ -171,7 +171,8 @@ test('E2E-F18 etusivu: ei .mp4-pyyntöjä latauksessa; "Toista video" lataa täy
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
   await page.waitForLoadState('networkidle')
-  await page.mouse.wheel(0, 4000)
+  // window.scrollBy: mouse.wheel ei toimi mobiili-WebKitissä.
+  await page.evaluate(() => window.scrollBy(0, 4000))
   await page.waitForTimeout(500)
   expect(mp4).toEqual([])
   const play = page.getByRole('button', { name: /Toista video/ }).first()
