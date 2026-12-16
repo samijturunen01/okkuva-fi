@@ -39,3 +39,45 @@
   src: url('../../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-opsz-italic.woff2') format('woff2-variations');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+
+/*
+ * Mittasovitetut varafontit (Lighthouse CLS 0,58 → web-fontin vaihtuminen siirsi etusivun kortteja).
+ * Mitattu selaimessa (canvas measureText, 8 otsikkonäytettä, 64 px):
+ *  - Bricolage 750–800 / Hanken Grotesk = leveys 1,012–1,023 → size-adjust 101,6 %; Hanken on jo
+ *    esiladattu, joten varafontti on käytettävissä heti kaikilla alustoilla.
+ *  - Fraunces 600 / Georgia 400 = 1,027 (pysty) ja 0,970 (kursiivi). Ilman Georgiaa (Android)
+ *    pinossa seuraavana Hanken-pohjainen varafontti.
+ * ascent/descent-override = web-fontin mitta / size-adjust (Next.js/capsize-käytäntö).
+ */
+@font-face {
+  font-family: 'Bricolage Fallback';
+  font-weight: 100 900;
+  src: url('../../node_modules/@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2') format('woff2-variations');
+  size-adjust: 101.6%;
+  ascent-override: 92.3%;
+  descent-override: 26.1%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Fraunces Fallback';
+  font-style: normal;
+  font-weight: 100 900;
+  src: local('Georgia');
+  size-adjust: 102.7%;
+  ascent-override: 95.8%;
+  descent-override: 24.3%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Fraunces Fallback';
+  font-style: italic;
+  font-weight: 100 900;
+  src: local('Georgia Italic'), local('Georgia-Italic');
+  size-adjust: 97%;
+  ascent-override: 101.5%;
+  descent-override: 25.8%;
+  line-gap-override: 0%;
+}

@@ -69,3 +69,17 @@ describe('reittirekisteri', () => {
     }
   })
 })
+
+describe('sivujen lähdetiedostot (prerenderin reittikohtainen CSS)', () => {
+  it('PAGE_FILES kattaa jokaisen sivun ja vastaa pages.ts:n import-polkuja', async () => {
+    const { existsSync } = await import('node:fs')
+    const { PAGE_FILES } = await import('./app/pages')
+    const source = readFileSync('src/app/pages.ts', 'utf8')
+    for (const route of routes) {
+      const file = PAGE_FILES[route.id]
+      expect(file, route.id).toBeTruthy()
+      expect(existsSync(file), file).toBe(true)
+      expect(source, file).toContain(`import('../${file.slice('src/'.length).replace(/\.tsx$/, '')}')`)
+    }
+  })
+})

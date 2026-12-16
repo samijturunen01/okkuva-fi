@@ -9,7 +9,7 @@
  * Jokainen sivu saa oman <head>-osan, teeman (<html data-theme>) ja CSP-metan. Lisäksi robots.txt,
  * .nojekyll sekä tuotannossa sitemap.xml ja CNAME.
  */
-import { copyFile, mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
+import { copyFile, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 
 const MARKERS = ['<!--head:start-->', '<!--head:end-->', '<!--app-->', '<!--csp-->', '<html lang="fi">']
@@ -43,7 +43,7 @@ export function redirectPage({ to, label, siteUrl, basePath, production }) {
 }
 
 export async function prerender({ entry, distDir, log = console.log }) {
-  const { render, headFor, routes, site, build, pageRoutes, notFoundRoute, isIndexable, NOT_FOUND_PATH, LEGACY_REDIRECTS, csp } = entry
+  const { render, headFor, routes, site, build, pageRoutes, notFoundRoute, isIndexable, NOT_FOUND_PATH, LEGACY_REDIRECTS, csp, pageFiles } = entry
   const template = await readFile(path.join(distDir, 'index.html'), 'utf8')
   for (const marker of MARKERS) {
     if (!template.includes(marker)) throw new Error(`index.html: merkintä ${marker} puuttuu`)
@@ -60,6 +60,31 @@ export async function prerender({ entry, distDir, log = console.log }) {
     .map((file) => `<link rel="preload" href="${build.basePath}assets/${file}" as="font" type="font/woff2" crossorigin />`)
   const cspTag = `<meta http-equiv="Content-Security-Policy" content="${escapeXml(csp)}" />`
 
+  // Reitin oma CSS ja JS-chunk suoraan HTML:ään (ei tyylitöntä ensipiirtoa, ei CLS:ää). Viten manifest:
+  // sivun lähdetiedosto → css + staattiset importit rekursiivisesti. Templaatissa jo olevat ohitetaan.
+  const manifestFile = path.join(distDir, '.vite', 'manifest.json')
+  const manifest = JSON.parse(await readFile(manifestFile, 'utf8').catch(() => '{}'))
+  const routeAssets = (routeId) => {
+    const css = new Set()
+    const js = new Set()
+    const visit = (key, top) => {
+      const chunk = manifest[key]
+      if (!chunk) return
+      if (!top && js.has(chunk.file)) return
+      js.add(chunk.file)
+      for (const c of chunk.css ?? []) css.add(c)
+      for (const i of chunk.imports ?? []) visit(i, false)
+    }
+    const file = pageFiles?.[routeId]
+    if (file) visit(file, true)
+    if (file && !manifest[file]) log(`varoitus: ${file} puuttuu Viten manifestista`)
+    const already = (f) => template.includes(`/${f}"`)
+    return [
+      ...[...css].filter((f) => !already(f)).map((f) => `<link rel="stylesheet" crossorigin href="${build.basePath}${f}">`),
+      ...[...js].filter((f) => !already(f)).map((f) => `<link rel="modulepreload" crossorigin href="${build.basePath}${f}">`),
+    ].join('\n    ')
+  }
+
   const pageHtml = async (route, location) => {
     const body = await render(location)
     const head = headFor(route)
@@ -68,6 +93,7 @@ export async function prerender({ entry, distDir, log = console.log }) {
       .replace('<!--csp-->', () => cspTag)
       .replace(/<!--head:start-->[\s\S]*?<!--head:end-->/, () => [...fontPreloads, head.html].join('\n    '))
       .replace('<!--app-->', () => body)
+      .replace('</head>', () => `  ${routeAssets(route.id)}\n  </head>`)
   }
 
   const pages = pageRoutes(routes)
@@ -98,6 +124,7 @@ export async function prerender({ entry, distDir, log = console.log }) {
     )
   }
   await write(path.join(distDir, '.nojekyll'), '')
+  await rm(path.join(distDir, '.vite'), { recursive: true, force: true })
 
   // Mediat: vain tämän buildin näkyvien referenssien tiedostot (tuotannossa vahvistamattomia ei kopioida).
   let copied = 0

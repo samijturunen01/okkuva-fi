@@ -21,6 +21,8 @@ export default defineConfig(({ command, mode }) => {
       target: 'es2022',
       outDir: build.outDir,
       assetsInlineLimit: 0,
+      // Prerender lukee manifestista reittikohtaiset CSS- ja JS-tiedostot (poistetaan dististä).
+      manifest: true,
     },
     server: { host: '127.0.0.1' },
     preview: { host: '127.0.0.1' },

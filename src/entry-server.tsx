@@ -8,7 +8,7 @@ import { prerenderToNodeStream } from 'react-dom/static'
 import { StaticRouter } from 'react-router'
 import { site } from '../site.config'
 import { App } from './app/App'
-import { PAGES } from './app/pages'
+import { PAGE_FILES, PAGES } from './app/pages'
 import { buildHead, contentSecurityPolicy, renderHeadTags } from './core/seo/head'
 import { isIndexable, notFoundRoute, pageRoutes, type AppRouteDef } from './core/routing/registry'
 import { BASE_PATH, FORM_ENDPOINT, MEDIA_BASE_URL, ROUTES, SITE_MODE, SITE_URL } from './core/runtime'
@@ -19,6 +19,7 @@ import { visible } from './content/references/filters'
 export const build = { mode: SITE_MODE, siteUrl: SITE_URL, basePath: BASE_PATH }
 export { site, isIndexable, notFoundRoute, pageRoutes, LEGACY_REDIRECTS }
 export const routes = ROUTES
+export const pageFiles = PAGE_FILES
 
 /** Polku, jota mikään reitti ei vastaa – 404.html. */
 export const NOT_FOUND_PATH = '/__ei-loydy__'
