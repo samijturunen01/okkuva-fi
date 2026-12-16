@@ -112,3 +112,30 @@ test('vaiheessa 4 ei kiinteää alapalkkia (virtuaalinäppäimistö)', async ({ 
   const fixed = await page.evaluate(() => [...document.querySelectorAll('body *')].filter((e) => getComputedStyle(e).position === 'fixed' && e.getBoundingClientRect().bottom > 0 && (e as HTMLElement).offsetHeight > 0).map((e) => e.className))
   expect(fixed).toEqual([])
 })
+
+test('valintakorttien otsikko ei valu hinnan päälle (pitkät yhdyssanat) 360–1920 px', async ({ page }) => {
+  const overlaps: string[] = []
+  for (const width of WIDTHS) {
+    await page.setViewportSize({ width, height: 900 })
+    for (const path of ['/kunnon-boosti/valitse', '/verkkosivut/valitse?v=1&sivut=moni&kauppa=1', '/digimarkkinointi/valitse?v=1&ugc=3']) {
+      await page.goto(path)
+      await page.waitForLoadState('networkidle')
+      const found = await page.evaluate(() =>
+        [...document.querySelectorAll('label')]
+          .filter((l) => {
+            const t = l.querySelector('[class*="_title_"]')
+            const p = l.querySelector('[class*="_price_"]')
+            if (!t || !p) return false
+            // Ylivuotava teksti jää laatikon ulkopuolelle: tarkistetaan sekä ylivuoto että laatikoiden päällekkäisyys.
+            if ((t as HTMLElement).scrollWidth > (t as HTMLElement).clientWidth + 1) return true
+            const a = t.getBoundingClientRect()
+            const b = p.getBoundingClientRect()
+            return a.right > b.left + 1 && a.left < b.right - 1 && a.bottom > b.top + 1 && a.top < b.bottom - 1
+          })
+          .map((l) => (l.textContent ?? '').slice(0, 40)),
+      )
+      overlaps.push(...found.map((f) => `${path} @ ${width}: ${f}`))
+    }
+  }
+  expect(overlaps).toEqual([])
+})
