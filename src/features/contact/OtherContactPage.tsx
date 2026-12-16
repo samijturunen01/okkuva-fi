@@ -1,3 +1,4 @@
+import { track } from '../../core/analytics'
 import { useMemo, useRef, useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
 import type { PageProps } from '../../app/pages'
@@ -63,6 +64,7 @@ export default function OtherContactPage({ route }: PageProps) {
       hp,
     })
     if (outcome.type === 'ok') {
+      track('contact_success', { topic: checked.value.topic })
       setPreview(outcome.preview)
       setStatus({ kind: 'done' })
       setValues(EMPTY)

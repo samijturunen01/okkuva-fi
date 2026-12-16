@@ -1,3 +1,4 @@
+import { track } from '../../core/analytics'
 import { lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import type { Reference } from '../../content/references/types'
 import { Icon } from '../../ui/Icon'
@@ -91,7 +92,10 @@ export function VideoCard({ reference, context, eager = false }: { reference: Re
         <ReferenceLabels reference={reference} context={context} />
         <h3 className={styles.refTitle}>{reference.title}</h3>
         <p className={styles.refDesc}>{reference.description}</p>
-        <button type="button" className={styles.play} onClick={() => setOpen(true)} aria-haspopup="dialog">
+        <button type="button" className={styles.play} onClick={() => {
+            track('reference_play', { category: context ?? reference.categories[0], type: 'video' })
+            setOpen(true)
+          }} aria-haspopup="dialog">
           <span className={styles.playIcon} aria-hidden="true">
             <Icon name="play" size={16} />
           </span>

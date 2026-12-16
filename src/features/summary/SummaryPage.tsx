@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type FormEvent } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import type { PageProps } from '../../app/pages'
-import { formatSlotLong, formatSlotShort, validateSlot, type Slot } from '../../domain/booking/booking'
+import { formatSlotLong, formatSlotShort, validateSlot, weekday, type Slot } from '../../domain/booking/booking'
 import { CATALOG_VERSION } from '../../domain/catalog/catalog'
 import type { PathId } from '../../domain/catalog/types'
 import { formatEuros } from '../../domain/pricing/money'
@@ -11,6 +11,7 @@ import { FIELD_LIMITS, validateContact, type BookingContact } from '../../domain
 import { CTA_BOOK, PATH_NAMES, PATH_SLUGS } from '../../content/copy/common'
 import { fieldError, summaryCopy as t } from '../../content/copy/summary'
 import { bookingCopy } from '../../content/copy/booking'
+import { track, valueBand } from '../../core/analytics'
 import { getTransport } from '../../core/forms'
 import { newSubmissionId, SLOW_MS, type SubmitOutcome } from '../../core/forms/transport'
 import { focusElement } from '../../core/a11y/focus'
@@ -109,10 +110,13 @@ export default function SummaryPage({ route }: PageProps) {
   const setTime = (time: string) => {
     if (!slot?.date) return
     dispatch({ type: 'setSlot', slot: { date: slot.date, time } })
+    // Ei päivämäärää analytiikkaan (SEO_ANALYTICS §8.4): vain viikonpäivä 1–6 ja tunti.
+    track('slot_select', { weekday: weekday(slot.date) || 7, hour: Number(time.slice(0, 2)) })
   }
 
   const handleOutcome = (outcome: SubmitOutcome, sentSlot: Slot) => {
     if (outcome.type === 'ok') {
+      track('booking_success', { path, bundle: path === 'boost', duration: minutes, confirmation: outcome.confirmation, value_band: valueBand(breakdown.oneTime.totalCents) })
       if (store) {
         writeReceipt(store, { requestId: outcome.requestId, path, slot: sentSlot, durationMin: minutes, confirmation: outcome.confirmation, createdAt: now(), preview: outcome.preview })
       }
@@ -122,6 +126,7 @@ export default function SummaryPage({ route }: PageProps) {
       navigate('/kiitos')
       return
     }
+    track('booking_error', { code: outcome.type === 'uncertain' ? 'UNCERTAIN' : outcome.code })
     if (outcome.type === 'uncertain') {
       setStatus({ kind: 'uncertain' })
       return
@@ -187,6 +192,7 @@ export default function SummaryPage({ route }: PageProps) {
       hp,
     }
     setStatus({ kind: 'sending', slow: false })
+    track('booking_submit', { path })
     const slowTimer = window.setTimeout(() => setStatus((s) => (s.kind === 'sending' ? { kind: 'sending', slow: true } : s)), SLOW_MS)
     try {
       handleOutcome(await getTransport().submit(body), slot)

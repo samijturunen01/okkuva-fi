@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { Link, useLocation } from 'react-router'
 import { site } from '../../site.config'
 import { Main } from '../core/a11y/landmarks'
+import { PageViewTracker } from '../core/analytics/PageViewTracker'
 import type { AppRouteDef } from '../core/routing/registry'
 import { isPreview } from '../core/runtime'
 import { PATH_NAMES, PATH_SLUGS, STEP_LABELS, footer } from '../content/copy/common'
@@ -91,6 +92,7 @@ export function Layout({ route, children }: { route: AppRouteDef; children: Reac
   const { pathname } = useLocation()
   return (
     <div className={styles.shell}>
+      <PageViewTracker route={route} />
       <SiteHeader route={route} />
       <Main className={styles.main} key={pathname}>
         {children}

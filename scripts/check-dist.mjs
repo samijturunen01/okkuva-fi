@@ -7,7 +7,8 @@
  * indeksoitavilla · rikkinäiset sisäiset linkit, kuvat tai assetit · <img> ilman alt-tekstiä ·
  * target=_blank ilman noopeneria · virheellinen JSON-LD · robots/canonical väärin tilaan nähden ·
  * ohjaussivujen kohteet · sitemap/robots/CNAME/.nojekyll/404 · CSP-meta puuttuu · tuotannossa
- * paikkamerkkejä ("[KUVA:", "Oikeudet vahvistamatta", "Esikatselu") · useampi fetchpriority="high".
+ * paikkamerkkejä ("[KUVA:", "Oikeudet vahvistamatta", "Esikatselu") · useampi fetchpriority="high" ·
+ * og:image puuttuu tai ei ole 1200 × 630 PNG.
  *
  *   node scripts/check-dist.mjs [--dir dist]
  */
@@ -57,6 +58,7 @@ export function checkDist({ dir, mode, basePath, siteUrl, cname }) {
   const titles = new Map()
   const descriptions = new Map()
   let indexable = 0
+  const ogChecked = new Set()
 
   for (const file of files) {
     const html = readFileSync(path.join(dir, file), 'utf8')
@@ -136,6 +138,20 @@ export function checkDist({ dir, mode, basePath, siteUrl, cname }) {
       if (src.startsWith('/') && !resolves(local(src) ?? src)) errors.push(`${where}: kuva puuttuu ${src}`)
     }
     if (all(body, /fetchpriority="high"/g).length > 1) errors.push(`${where}: useampi fetchpriority="high"-kuva`)
+    const ogImage = attr(html.match(/<meta[^>]*property="og:image"[^>]*>/)?.[0] ?? '', 'content')
+    if (ogImage) {
+      if (!ogImage.startsWith(siteUrl)) errors.push(`${where}: og:image ${ogImage} ei ole osoitteessa ${siteUrl}`)
+      else {
+        const rel = ogImage.slice(siteUrl.length).replace(/^\/+/, '')
+        if (!existsExact(rel)) errors.push(`${where}: og:image puuttuu ${rel}`)
+        else if (!ogChecked.has(rel)) {
+          ogChecked.add(rel)
+          const png = readFileSync(path.join(dir, rel))
+          const ok = png.subarray(1, 4).toString('latin1') === 'PNG' && png.readUInt32BE(16) === 1200 && png.readUInt32BE(20) === 630
+          if (!ok) errors.push(`${rel}: OG-kuvan on oltava 1200 × 630 PNG`)
+        }
+      }
+    }
     for (const tag of all(html, /<(?:link|script)\s[^>]*(?:href|src)="\/[^"]*"[^>]*>/g)) {
       const ref = attr(tag, 'href') ?? attr(tag, 'src') ?? ''
       const p = local(ref)

@@ -164,3 +164,19 @@ Uusi julkinen repositorio (työnimi `okkuva-fi`) tilille `samijturunen01`, paika
 – Perustelu: OP-31; R-G12/OP-07 (ei keksittyjä asiakasprojekteja); kuvauksen faktapohja TALOSin dokumentaatiosta @ `ab00626` ([UX_FLOW.md](UX_FLOW.md) §3.2.1): aukioloajat ovat TALOSin julkaisulaajuuden R1 `singleton`-toiminto, tiedot luetaan myös kuvista (R1), epävarmat julkaisut ohitetaan, ulkoasua ja markkinointitekstejä ei muuteta, eikä palvelu takaa julkaisua tietyssä ajassa (TALOS-palvelusopimuksen liite §4).
 – Hylätty: oikea asiakasesimerkki – TALOS ei ole tuotannossa (G-TA1), ja nykyiset Hades-referenssisivustot eivät ole Starter-pohjaisia (G-TA4), joten niiden käyttö antaisi väärän kuvan; upotusvertailu – OP-31; video- tai Lottie-animaatio nyt – raskas, eikä vielä tarpeen (animaatio on myöhempi tehtävä).
 – Seuraus: wireframe 02b (desktop + mobiili) ja design board §2 päivitetty; animaatio voidaan toteuttaa myöhemmin ilman rakenteen muutosta ([DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) §6.14).
+
+### Phase 3 -toteutuspäätökset (16.12.2026)
+
+**TP-39 Nopeusraja kirjataan vasta onnistuneen ilmoituksen jälkeen.** Apps Script kirjaa sähköpostikohtaisen jäähyn ja laskurit vasta, kun Okkuvan ilmoitus on lähtenyt (myös silloin, kun asiakasvahvistus epäonnistuu).
+– Perustelu: EMAIL_BACKEND §6.3 – `MAIL_FAILED`-tilanteessa uusinnan on oltava mahdollinen; jos raja kirjattaisiin ennen lähetystä, välitön uusinta saisi `RATE_LIMITED`-vastauksen 120 s ajan.
+– Seuraus: kaksi samanaikaista eri tunnisteella tehtyä pyyntöä samasta osoitteesta voivat molemmat läpäistä jäähyn – hyväksytty, koska Turnstile, globaali 20/h-raja ja idempotenssi rajaavat vaikutuksen.
+
+**TP-40 Koeviesti editorista (`sendTestEmail`).** Apps Script -projektissa on editorista ajettava funktio, joka valtuuttaa scopet ja lähettää molemmat palaveripyyntöpohjat P-B01-esimerkkiaineistolla **vain** osoitteeseen `TO_EMAIL` (otsikossa `[KOEVIESTI]`).
+– Perustelu: tuotannon käyttöönotto tehdään Okkuvan tilillä (TP-26) – Daniel voi tarkistaa viestien ulkoasun lähettämättä mitään asiakkaille ja ilman lomaketta.
+
+**TP-41 OG-kuvat Playwrightin Chromiumilla.** `npm run og` renderöi neljä 1200 × 630 PNG-kuvaa (duo, okkuva, hades, boost) HTML-pohjasta brändifonteilla (fontsource, data-URI) ja logoilla; tulos versionhallintaan `public/og/`. `check-dist` tarkistaa, että jokainen `og:image` on olemassa ja oikeankokoinen.
+– Perustelu: O9 (ei valokuvia eikä tekoälyä); Playwright on jo kehitysriippuvuus – ei uutta työkalua. sharpin SVG-renderöinti ei käytä itse isännöityjä woff2-fontteja.
+
+**TP-42 Analytiikan sallintalista ja tason 1 adapteri.** `track()` (src/core/analytics) puhdistaa ominaisuudet tapahtumakohtaisella sallintalistalla (SEO_ANALYTICS §8.3: avaimet ja luetteloarvot, kokonaisluvut 0–99) – kaikki muu pudotetaan. Tasolla 0 (`provider: 'none'`) mitään ei lähetetä eikä ladata; tasolle 1 lisätään tarjoajan adapteri `ADAPTERS`-tauluun, ja lähetys vaatii tuotantobuildin, adapterin ja suostumuksen (`requireConsent`, oletus true).
+– Perustelu: TP-21, §8.4 (sallintalista estää henkilötiedot rakenteellisesti, ei vain kuvioilla).
+– Seuraus: tarjoajaa ei ole valittu (G-N10); sen valinta ja oikeudellinen arvio ovat omistajien päätöksiä.

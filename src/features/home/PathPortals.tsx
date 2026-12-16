@@ -1,3 +1,4 @@
+import { track } from '../../core/analytics'
 import { Link } from 'react-router'
 import { CATALOG } from '../../domain/catalog/catalog'
 import { formatEuros } from '../../domain/pricing/money'
@@ -134,7 +135,10 @@ function Portal({ id, to, surface, children, visual, price }: PortalProps & { ch
         data-path={id}
         aria-labelledby={titleId}
         aria-describedby={`${titleId}-kuvaus ${titleId}-hinta`}
-        onClick={onClick}
+        onClick={(e) => {
+          track('path_select', { path: id, source: 'home' })
+          onClick(e)
+        }}
         style={{ viewTransitionName: `path-${id}` }}
       >
         <div className={styles.text}>

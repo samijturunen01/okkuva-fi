@@ -66,7 +66,10 @@ export function privacySections({ site, turnstile, analytics }: PrivacyInput): P
     },
     {
       title: '6. Säilytysaika',
-      paragraphs: [site.privacy.retention ?? `${OPEN_MARK} Pyyntöjen säilytysaika sähköpostissa päätetään ennen julkaisua (G-N4).`],
+      paragraphs: [
+        site.privacy.retention ?? `${OPEN_MARK} Pyyntöjen säilytysaika sähköpostissa päätetään ennen julkaisua (G-N4).`,
+        'Väärinkäytösten estämiseksi lähetyksen käsittelijä (Google Apps Script) säilyttää sähköpostiosoitteestasi lasketun tiivisteen (SHA-256) ja lähetysajan enintään 6 tuntia. Itse osoitetta tai muita yhteystietoja ei tallenneta käsittelijään.',
+      ],
     },
     {
       title: '7. Selaimeen tallennettavat tiedot',
