@@ -8,7 +8,7 @@ import { pageRoutes, routesForMode } from '../../src/core/routing/registry'
 import { routes } from '../../src/routes'
 import { fakeTurnstile, fillBooking, FIXED_NOW, mockBackend, ok, openSummary, submitButton } from './fixtures'
 
-const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']
+const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']
 
 async function axe(page: Page, label: string) {
   const result = await new AxeBuilder({ page }).withTags(TAGS).analyze()
@@ -59,6 +59,7 @@ test('axe: yhteenveto – kalenteri valittu, lomakevirheet, kiitossivu', async (
   await axe(page, 'kalenteri ja aika valittu')
   await submitButton(page).click()
   await expect(page).toHaveURL(/\/kiitos$/)
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Kiitos/)
   await axe(page, 'kiitos')
 })
 

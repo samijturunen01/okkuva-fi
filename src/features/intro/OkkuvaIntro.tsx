@@ -86,7 +86,11 @@ export default function OkkuvaIntro({ route }: PageProps) {
         ctaRef={ctaRef}
       />
 
-      <section className={styles.services} aria-label="Palvelut">
+      <section className={styles.services} aria-labelledby="palvelut-otsikko">
+        {/* Otsikkohierarkia h1 → h2 → h3 (Lighthouse heading-order); kortit ovat jo näkyvästi palveluita. */}
+        <h2 id="palvelut-otsikko" className="sr-only">
+          Palvelut
+        </h2>
         <ServiceCard
           id="palvelu-ugc"
           s={t.services.ugc}
@@ -115,7 +119,7 @@ export default function OkkuvaIntro({ route }: PageProps) {
 
       <Section id="vertailu" title={t.comparison.title}>
         {/* Kapealla näytöllä taulukko vierii vaakasuunnassa: alue on kohdistettava, jotta sen voi vierittää näppäimistöllä (WCAG 2.1.1). */}
-        <div className={styles.tableWrap} role="region" aria-label={t.comparison.title} tabIndex={0}>
+        <div className={styles.tableWrap} role="region" aria-label={`${t.comparison.title} – vierivä taulukko`} tabIndex={0}>
           <table className={styles.compare}>
             <thead>
               <tr>

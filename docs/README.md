@@ -1,6 +1,6 @@
 # Dokumentaatio – Okkuva × Hades Design (okkuva.fi)
 
-> Dokumenttikartta · päivitetty Phase 2:ssa 14.12.2026.
+> Dokumenttikartta · päivitetty Phase 3:ssa 16.12.2026.
 
 ## Tietolähteiden hierarkia
 
@@ -24,6 +24,16 @@ Kun dokumentit näyttävät olevan ristiriidassa, ratkaisee tämä järjestys:
 | [CONTENT_AUDIT.md](CONTENT_AUDIT.md) | Sisällöt ja referenssit | ennallaan |
 | [TECHNICAL_REUSE_AUDIT.md](TECHNICAL_REUSE_AUDIT.md) | Starterin ja vanhojen projektien arvio | viittaukset päivitetty |
 | [PHASE_1_REPORT.md](PHASE_1_REPORT.md) | Phase 1 -raportti | ennallaan |
+
+## Phase 3 – Toteutus
+
+| Dokumentti | Sisältö |
+|---|---|
+| [PHASE_3_REPORT.md](PHASE_3_REPORT.md) | **Aloita tästä:** toteutuksen loppuraportti omistajille (osavaiheet, tarkistuspisteet, viat, avoimet asiat, tuotantovalmius) |
+| [TEST_REPORT.md](TEST_REPORT.md) | Testiraportti: portit, sarjat, kattavuus, Lighthouse, mitä ei automatisoitu |
+| [qa/](qa/) | Tarkistuspisteiden kuvakaappaukset (desktop + mobiili) |
+| [../apps-script/README.md](../apps-script/README.md) | Apps Script -backendin käyttöönotto (testi ja tuotanto), Turnstile, savutesti |
+| [../release-checklist.json](../release-checklist.json) | Julkaisukriteerit J1–J15 omistajien kuitattaviksi (`npm run verify:deploy`) |
 
 ## Phase 2 – Architecture & UX/UI Planning
 
