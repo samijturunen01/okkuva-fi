@@ -69,7 +69,8 @@ export async function buildCore(root = process.cwd()) {
     ' */',
     '',
   ].join('\n')
-  return `${header}${body.trimEnd()}\n`
+  // Hash myös ajonaikaisena vakiona: Apps Scriptin terveystarkistus raportoi sen (EMAIL_BACKEND.md §11).
+  return `${header}${body.trimEnd()}\nvar OKKUVA_CORE_HASH = '${await sourceHash(root)}';\n`
 }
 
 if (isMain(import.meta.url)) {

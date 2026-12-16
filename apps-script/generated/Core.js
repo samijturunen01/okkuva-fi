@@ -1441,3 +1441,4 @@ var OkkuvaCore = (function(exports) {
 	exports.weekday = weekday;
 	return exports;
 })({});
+var OKKUVA_CORE_HASH = '0bec8035e0d69ed89957866be2e5a37f748f2a2c17e6663361d99fdb97c4176f';
