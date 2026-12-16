@@ -312,7 +312,7 @@ describe('11.12 Invariantit (generoidut)', () => {
       }
       expect(price(raw, 'hades').monthly.totalCents).toBe(price(raw, 'boost').monthly.totalCents)
     }
-  })
+  }, 60_000) // Kattavuusinstrumentointi hidastaa generoitua ajoa (5 s oletus ei riitä)
   it('kaikki hinnaston kertaluonteiset tuotteet ovat alennuskelpoisia ja kuukausituotteet eivät (OP-26)', () => {
     for (const item of Object.values(CATALOG.items)) expect(item.discountable).toBe(item.kind === 'one-time')
   })

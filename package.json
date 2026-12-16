@@ -24,8 +24,6 @@
     "media": "node scripts/process-media.mjs",
     "og": "node scripts/og-images.mjs",
     "icons": "node scripts/icons.mjs",
-    "speedtest": "node scripts/speedtest.mjs",
-    "shots": "node scripts/review-shots.mjs",
     "validate": "npm run lint && npm run typecheck && npm test && npm run build && npm run check && npm run check:references && npm run check:secrets && npm run test:e2e"
   },
   "dependencies": {

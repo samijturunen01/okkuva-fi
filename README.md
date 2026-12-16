@@ -31,6 +31,14 @@ Tuotantobuild (vain tarkistuksia varten – julkaisu vaatii erillisen luvan, ks.
 ```bash
 SITE_MODE=production OUT_DIR=dist-prod node scripts/build.mjs
 SITE_MODE=production OUT_DIR=dist-prod npm run check
+npm run preview -- --dir dist-prod --port 4352 --base /     # http://127.0.0.1:4352/
+```
+
+PowerShellissa ympäristömuuttujat asetetaan erikseen:
+
+```powershell
+$env:SITE_MODE = 'production'; $env:OUT_DIR = 'dist-prod'; node scripts/build.mjs; npm run check
+Remove-Item Env:SITE_MODE, Env:OUT_DIR
 ```
 
 ## Laatuportit
@@ -45,7 +53,10 @@ SITE_MODE=production OUT_DIR=dist-prod npm run check
 | `npm run check:references` | referenssien julkaisu- ja oikeusportti (R1–R10) |
 | `npm run check:secrets` | salaisuusskanneri (repo + dist) |
 | `npm run test:e2e` | Playwright: E2E, saavutettavuus (axe), responsiivisuus, SEO, tietosuoja |
+| `npm run verify:deploy` | julkaisuportti: repo/haara, tila ↔ osoite, seloste, lomake, Apps Scriptin terveystarkistus, `release-checklist.json` (tuotannossa kaikki kovat kriteerit kuitattava) |
 | `npm run validate` | kaikki yllä järjestyksessä |
+| `npm run og` | OG-jakokuvat (`public/og/`, 1200 × 630) brändifonteilla |
+| Lighthouse | `node C:\VERKKOSIVUT\Starter\scripts\speedtest.mjs --url http://127.0.0.1:4352/ --pages /,/digimarkkinointi --runs 3` (paikallinen tuotantobuild käynnissä) |
 
 ## Hakemistot
 

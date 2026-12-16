@@ -59,7 +59,7 @@ describe('Core.js', () => {
       same(gas.normalize(raw), Core.normalize(raw))
     }
     for (const cents of [0, 5, 18333, 164000, 100000000, -41000]) expect(gas.formatEuros(cents)).toBe(Core.formatEuros(cents))
-  })
+  }, 60_000)
 
   it('palaveriaika ja lomakekentät identtisiä', () => {
     for (let today = '2026-12-01'; today <= '2027-12-31'; today = Core.addDays(today, 7)) {

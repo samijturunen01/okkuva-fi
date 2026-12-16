@@ -1,0 +1,21 @@
+{
+  "$comment": "Julkaisukriteerit (docs/DEPLOYMENT.md §6). Omistaja kuittaa: status 'ok' + by + date, tai 'waived' + by + date + note (kirjallisesti hyväksytty poikkeus). verify-deploy estää tuotantojulkaisun, jos yksikin kova kriteeri on 'open'.",
+  "version": 1,
+  "criteria": [
+    { "id": "J1", "type": "kova", "title": "Rekisterinpitäjä määritelty; bundlen sopimusosapuoli ja laskutusjärjestely ratkaistu tai hyväksytty avoimena", "refs": "G-L1, OP-09", "status": "open", "by": "", "date": "", "note": "" },
+    { "id": "J2", "type": "kova", "title": "Tietosuojaseloste hyväksytty ja julkaistu; säilytysajat päätetty", "refs": "G-L3, G-N4", "status": "open", "by": "", "date": "", "note": "" },
+    { "id": "J3", "type": "kova", "title": "Okkuvan virallinen nimi/yritysmuoto footeriin ja JSON-LD:hen", "refs": "G-L2", "status": "open", "by": "", "date": "", "note": "" },
+    { "id": "J4", "type": "kova", "title": "GitHub Pagesin käyttöehtojen jäännösriski hyväksytty (tai hosting-päätös muutettu)", "refs": "G-N1, DEPLOYMENT §7", "status": "open", "by": "", "date": "", "note": "" },
+    { "id": "J5", "type": "kova", "title": "Palvelukuvausten sisältö hyväksytty (UGC, kaupallinen yhteistyö, lisäpalvelut), mainonnan merkintä", "refs": "G-C2–G-C4, G-L5", "status": "open", "by": "", "date": "", "note": "" },
+    { "id": "J6", "type": "kova", "title": "Danielin IG-, FB- ja TikTok-tilien URL:t", "refs": "G-C1", "status": "open", "by": "", "date": "", "note": "" },
+    { "id": "J7", "type": "kova", "title": "Toimitusvalmius: jokainen konfiguraattorissa myytävä palvelu voidaan toimittaa (TALOS, ajanvaraus, verkkokauppa, maksuintegraatiot)", "refs": "OP-07, G-TA1, G-TA2, G-TA4, G-D1, G-D2", "status": "open", "by": "", "date": "", "note": "" },
+    { "id": "J8", "type": "kova", "title": "\"Suosittu\"-merkinnän peruste kirjattu", "refs": "OP-08, G-N8", "status": "open", "by": "", "date": "", "note": "" },
+    { "id": "J9", "type": "kova", "title": "Danielin Teams-tili kutsuu ulkoisia osallistujia", "refs": "G-E5", "status": "open", "by": "", "date": "", "note": "" },
+    { "id": "J10", "type": "kova", "title": "Okkuvan Google-tili: 2FA, Apps Script valtuutettu ja käyttöönotettu", "refs": "G-N7", "status": "open", "by": "", "date": "", "note": "" },
+    { "id": "J11", "type": "kova", "title": "Turnstile-tuotantowidget ja Cloudflare-pääsy", "refs": "G-T6", "status": "open", "by": "", "date": "", "note": "" },
+    { "id": "J12", "type": "kova", "title": "Okkuvan logo (vektori tai hyväksytty jäljitys)", "refs": "G-A1", "status": "open", "by": "", "date": "", "note": "" },
+    { "id": "J13", "type": "materiaalikohtainen", "title": "Referenssien ja videoiden oikeudet (asiakkaat, esiintyjät, musiikki), tekstitykset", "refs": "G-A2, G-A3, G-R3, G-N5", "status": "open", "by": "", "date": "", "note": "Vahvistamattomat referenssit eivät näy tuotannossa (check-references)." },
+    { "id": "J14", "type": "kova", "title": "TESTING §10–§11 portit vihreinä; Lighthouse-budjetit; axe 0 rikkomusta", "refs": "TESTING", "status": "open", "by": "", "date": "", "note": "" },
+    { "id": "J15", "type": "kova", "title": "Googlen kiintiöt ja GitHub Pagesin rajat tarkistettu uudelleen julkaisuviikolla", "refs": "EMAIL_BACKEND §7, DEPLOYMENT §7", "status": "open", "by": "", "date": "", "note": "" }
+  ]
+}
