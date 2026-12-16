@@ -132,7 +132,7 @@ function Portal({ id, surface, children, visual, price }: PortalProps & { childr
           <div className={styles.priceRow} id={`${titleId}-hinta`}>
             {price}
           </div>
-          <span className={styles.cta} aria-hidden="true">
+          <span className={styles.cta} aria-hidden="true" id={`${titleId}-toiminto`}>
             <span>{home.portals[id].cta}</span>
             <Icon name="arrow-right" size={18} className={styles.ctaArrow} />
           </span>
@@ -145,8 +145,8 @@ function Portal({ id, surface, children, visual, price }: PortalProps & { childr
 
 /**
  * Kortin otsikko on kortin ainoa linkki; sen ::after-pseudoelementti kattaa koko kortin (TP-37:
- * koko kortti yksi linkki ja yksi sarkainpysähdys). Saavutettava nimi = näkyvä otsikko (WCAG 2.5.3),
- * kuvaus ja hinta kuvauksena (aria-describedby).
+ * koko kortti yksi linkki ja yksi sarkainpysähdys). Saavutettava nimi = näkyvä otsikko + näkyvä
+ * toimintavihje "Tutustu …" (WCAG 2.5.3: puheohjaus toimii kummallakin), kuvaus ja hinta kuvauksena.
  */
 function PortalTitle({ id, to, className, children }: { id: PathId; to: string; className: string; children: React.ReactNode }) {
   const onClick = useTransitionLink(to)
@@ -157,6 +157,8 @@ function PortalTitle({ id, to, className, children }: { id: PathId; to: string; 
         to={to}
         className={styles.stretched}
         data-path={id}
+        id={`${titleId}-linkki`}
+        aria-labelledby={`${titleId}-linkki ${titleId}-toiminto`}
         aria-describedby={`${titleId}-kuvaus ${titleId}-hinta`}
         onClick={(e) => {
           track('path_select', { path: id, source: 'home' })
