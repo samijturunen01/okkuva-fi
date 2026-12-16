@@ -313,28 +313,48 @@
   }
 }
 
-/* Hover/fokus (§6.2): nousu 4 px, varjo syvenee, heijastus liukuu, ember voimistuu, nuoli liukuu. */
+/* Hover/fokus (§6.2): nousu 4 px, varjo syvenee, heijastus liukuu, ember voimistuu, nuoli liukuu.
+ * Hover luetaan liikkumattomasta <li>-kääreestä: muuten kortin alareunassa oleva osoitin putoaisi
+ * pois nousseen kortin alta ja kortti värisisi ylös–alas. */
 @media (hover: hover) {
-  .portal:hover {
+  .portalItem:hover .portal {
     transform: translateY(-4px);
     box-shadow: inset 0 0 0 1px var(--border-strong), var(--shadow-raised);
   }
 
-  .portal[data-surface='okkuva']:hover::before {
+  .portalItem:hover .portal[data-surface='okkuva']::before {
     transform: translateX(-3%) translateY(2%);
   }
 
-  .portal[data-surface='hades']:hover::before {
+  .portalItem:hover .portal[data-surface='hades']::before {
     opacity: 1;
     transform: scale(1.06);
   }
 
-  .portal:hover .ctaArrow {
+  .portalItem:hover .ctaArrow {
     transform: translateX(3px);
   }
 }
 
-.portal:focus-visible {
+/* Otsikkolinkki kattaa koko kortin (TP-37) – fokusrengas piirretään kortille. */
+.stretched {
+  color: inherit;
+  text-decoration: none;
+}
+
+.stretched::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+}
+
+.stretched:focus-visible {
+  outline: none;
+}
+
+.portal:has(.stretched:focus-visible) {
   outline: 3px solid var(--focus-ring);
   outline-offset: 4px;
 }
@@ -585,7 +605,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .portal:hover {
+  .portalItem:hover .portal {
     transform: none;
   }
 }

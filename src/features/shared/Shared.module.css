@@ -237,7 +237,8 @@
   width: 100%;
   max-width: 520px;
   accent-color: var(--c-orange-500);
-  min-height: 32px;
+  /* Kosketusalue ≥ 44 px (TESTING §6). */
+  min-height: 44px;
 }
 
 .presets {

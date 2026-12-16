@@ -1,5 +1,8 @@
 .showcase {
   display: grid;
+  /* minmax(0, 1fr) + min-width: 0: vaakasuunnassa vierivä rivi ei saa levittää sivun ruudukkoa (360 px). */
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
   gap: var(--sp-6);
   padding-block: var(--sp-8) 0;
 }
@@ -15,6 +18,8 @@
 
 .group {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
   gap: var(--sp-4);
 }
 
@@ -187,6 +192,12 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--sp-1) var(--sp-2);
+}
+
+/* Pitkä merkintä (asiakas + toimiala) rivittyy kortin sisään kapealla näytöllä. */
+:global(.ref-labels) > * {
+  max-width: 100%;
+  white-space: normal;
 }
 
 /* Verkkosivureferenssi */

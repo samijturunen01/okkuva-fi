@@ -182,6 +182,14 @@
     box-shadow: inset 0 0 0 1px var(--border-strong), var(--shadow-card);
     transform: translateY(-2px);
   }
+
+  /* Osumapinta nousun verran alareunan alle: osoitin ei putoa pois nousseen kortin alta (ei värinää). */
+  .card:not([data-checked]):hover::after {
+    content: '';
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 2px;
+  }
 }
 
 .input:disabled + .indicator {

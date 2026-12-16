@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, type Dispatch, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef, type Dispatch, type ReactNode } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import { CATALOG } from '../domain/catalog/catalog'
 import type { PathId } from '../domain/catalog/types'
@@ -60,13 +60,27 @@ export function ConfiguratorProvider({ children }: { children: ReactNode }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- vain ensimmäinen lataus
   }, [])
 
-  // 2. Tallennus (debounce 150 ms). Ei henkilötietoja.
+  // 2. Tallennus (debounce 150 ms) + välitön tallennus sivulta poistuttaessa (päivitys, ulkoinen linkki),
+  //    jottei viimeinen muutos katoa viiveen aikana. Ei henkilötietoja.
+  const latest = useRef(state)
+  useEffect(() => {
+    latest.current = state
+  }, [state])
   useEffect(() => {
     const store = getStore()
     if (!state.restored || !store) return
     const id = window.setTimeout(() => store.set(STORAGE_KEYS.config, serializeConfig(state.selection, state.slot, Date.now())), 150)
     return () => window.clearTimeout(id)
   }, [state.selection, state.slot, state.restored])
+  useEffect(() => {
+    const flush = () => {
+      const store = getStore()
+      const s = latest.current
+      if (store && s.restored) store.set(STORAGE_KEYS.config, serializeConfig(s.selection, s.slot, Date.now()))
+    }
+    window.addEventListener('pagehide', flush)
+    return () => window.removeEventListener('pagehide', flush)
+  }, [])
 
   // 3. Kumoa vanhenee 10 s jälkeen (TP-27).
   useEffect(() => {

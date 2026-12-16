@@ -90,6 +90,9 @@ export async function fillBooking(page: Page) {
   await page.getByLabel('Puhelinnumero', { exact: true }).fill(CONTACT.phone)
 }
 
+/** Vaiheen 4 "Palveluvalintasi"-kortti (näkyy kaikilla leveyksillä; sivupaneeli vain desktopilla). */
+export const selectionsCard = (page: Page) => page.getByRole('region', { name: /^Palveluvalintasi/ })
+
 export const submitButton = (page: Page) => page.getByRole('button', { name: /Varaa maksuton palaveri/ })
 
 /** Valinnat, aika ja yhteystiedot ovat ennallaan (virheen jälkeen mitään ei menetetä). */
@@ -98,5 +101,5 @@ export async function expectPreserved(page: Page, { slot = true } = {}) {
   await expect(page.getByLabel('Sähköposti', { exact: true })).toHaveValue(CONTACT.email)
   await expect(page.getByLabel('Puhelinnumero', { exact: true })).toHaveValue(CONTACT.phone)
   if (slot) await expect(page.getByRole('radio', { name: '10.00–11.30' })).toBeChecked()
-  await expect(page.getByRole('complementary', { name: 'Yhteenveto' })).toContainText('1 640 €')
+  await expect(selectionsCard(page)).toContainText(/1\s640\s€/)
 }

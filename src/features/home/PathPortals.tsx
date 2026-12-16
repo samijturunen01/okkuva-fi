@@ -119,28 +119,14 @@ function DuoSplit() {
 
 interface PortalProps {
   id: PathId
-  to: string
   surface: 'okkuva' | 'hades' | 'duo'
 }
 
-function Portal({ id, to, surface, children, visual, price }: PortalProps & { children: React.ReactNode; visual: React.ReactNode; price: React.ReactNode }) {
-  const onClick = useTransitionLink(to)
+function Portal({ id, surface, children, visual, price }: PortalProps & { children: React.ReactNode; visual: React.ReactNode; price: React.ReactNode }) {
   const titleId = `portaali-${id}`
   return (
     <li className={styles.portalItem}>
-      <Link
-        to={to}
-        className={styles.portal}
-        data-surface={surface}
-        data-path={id}
-        aria-labelledby={titleId}
-        aria-describedby={`${titleId}-kuvaus ${titleId}-hinta`}
-        onClick={(e) => {
-          track('path_select', { path: id, source: 'home' })
-          onClick(e)
-        }}
-        style={{ viewTransitionName: `path-${id}` }}
-      >
+      <div className={styles.portal} data-surface={surface} style={{ viewTransitionName: `path-${id}` }}>
         <div className={styles.text}>
           {children}
           <div className={styles.priceRow} id={`${titleId}-hinta`}>
@@ -152,23 +138,51 @@ function Portal({ id, to, surface, children, visual, price }: PortalProps & { ch
           </span>
         </div>
         <div className={styles.visual}>{visual}</div>
-      </Link>
+      </div>
     </li>
   )
 }
 
 /**
- * Kolme palvelukokonaisuutta ALLEKKAIN kaikilla leveyksillä (OP-30, R-P1.7, TP-37): täysleveät
- * kortit omilla brändipinnoillaan; ≥ 1024 px teksti 5/12 | visuaali 7/12. Koko kortti on yksi linkki,
- * sisällä ei muita interaktiivisia elementtejä ("Tutustu …" on visuaalinen toimintavihje).
+ * Kortin otsikko on kortin ainoa linkki; sen ::after-pseudoelementti kattaa koko kortin (TP-37:
+ * koko kortti yksi linkki ja yksi sarkainpysähdys). Saavutettava nimi = näkyvä otsikko (WCAG 2.5.3),
+ * kuvaus ja hinta kuvauksena (aria-describedby).
  */
+function PortalTitle({ id, to, className, children }: { id: PathId; to: string; className: string; children: React.ReactNode }) {
+  const onClick = useTransitionLink(to)
+  const titleId = `portaali-${id}`
+  return (
+    <h2 className={className} id={titleId}>
+      <Link
+        to={to}
+        className={styles.stretched}
+        data-path={id}
+        aria-describedby={`${titleId}-kuvaus ${titleId}-hinta`}
+        onClick={(e) => {
+          track('path_select', { path: id, source: 'home' })
+          onClick(e)
+        }}
+      >
+        {children}
+      </Link>
+    </h2>
+  )
+}
+
+/**
+ * Kolme palvelukokonaisuutta ALLEKKAIN kaikilla leveyksillä (OP-30, R-P1.7, TP-37): täysleveät
+ * kortit omilla brändipinnoillaan; ≥ 1024 px teksti 5/12 | visuaali 7/12. Koko kortti on yksi linkki
+ * (otsikkolinkki venytetty kortin kokoiseksi), sisällä ei muita interaktiivisia elementtejä
+ * ("Tutustu …" on visuaalinen toimintavihje).
+ */
+const PORTAL_HREF: Record<PathId, string> = { okkuva: '/digimarkkinointi', hades: '/verkkosivut', boost: '/kunnon-boosti' }
+
 export function PathPortals() {
   const p = home.portals
   return (
     <ul className={styles.portals} aria-label={home.portalsLabel}>
       <Portal
         id="okkuva"
-        to="/digimarkkinointi"
         surface="okkuva"
         visual={<Phones eager />}
         price={
@@ -178,9 +192,9 @@ export function PathPortals() {
         }
       >
         <OkkuvaLogo width={104} alt="" eager />
-        <h2 className={styles.title} id="portaali-okkuva">
+        <PortalTitle id="okkuva" to={PORTAL_HREF.okkuva} className={styles.title}>
           {p.okkuva.title}
-        </h2>
+        </PortalTitle>
         <p className={styles.desc} id="portaali-okkuva-kuvaus">
           <span className="sr-only">{p.okkuva.eyebrow}: </span>
           {p.okkuva.description}
@@ -193,7 +207,6 @@ export function PathPortals() {
       </Portal>
       <Portal
         id="hades"
-        to="/verkkosivut"
         surface="hades"
         visual={<Browser />}
         price={
@@ -203,9 +216,9 @@ export function PathPortals() {
         }
       >
         <HadesLockup size={30} />
-        <h2 className={styles.title} id="portaali-hades">
+        <PortalTitle id="hades" to={PORTAL_HREF.hades} className={styles.title}>
           {p.hades.title}
-        </h2>
+        </PortalTitle>
         <p className={styles.desc} id="portaali-hades-kuvaus">
           <span className="sr-only">{p.hades.eyebrow}: </span>
           {p.hades.description}
@@ -218,15 +231,14 @@ export function PathPortals() {
       </Portal>
       <Portal
         id="boost"
-        to="/kunnon-boosti"
         surface="duo"
         visual={<DuoSplit />}
         price={<span className={styles.discountBadge}>{p.boost.badge}</span>}
       >
         <span className={styles.eyebrow}>{p.boost.eyebrow}</span>
-        <h2 className={`${styles.title} display-okkuva`} id="portaali-boost">
+        <PortalTitle id="boost" to={PORTAL_HREF.boost} className={`${styles.title} display-okkuva`}>
           {p.boost.title}
-        </h2>
+        </PortalTitle>
         <p className={styles.desc} id="portaali-boost-kuvaus">
           {p.boost.description}
         </p>

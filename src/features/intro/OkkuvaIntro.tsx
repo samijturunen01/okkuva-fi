@@ -114,7 +114,8 @@ export default function OkkuvaIntro({ route }: PageProps) {
       </section>
 
       <Section id="vertailu" title={t.comparison.title}>
-        <div className={styles.tableWrap}>
+        {/* Kapealla näytöllä taulukko vierii vaakasuunnassa: alue on kohdistettava, jotta sen voi vierittää näppäimistöllä (WCAG 2.1.1). */}
+        <div className={styles.tableWrap} role="region" aria-label={t.comparison.title} tabIndex={0}>
           <table className={styles.compare}>
             <thead>
               <tr>
