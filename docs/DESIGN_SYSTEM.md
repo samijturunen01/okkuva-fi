@@ -301,7 +301,7 @@ Sijainti: `/verkkosivut` heti johdannon jälkeen ([UX_FLOW.md](UX_FLOW.md) §3.2
 
 1. Yläotsikko "Automaattiset päivitykset Facebookista"; **H2 lukittu pääviesti** "Julkaise Facebookissa kuten ennenkin. *Verkkosivusi päivittyvät automaattisesti.*" (Fraunces, jälkimmäinen virke `--accent-text`).
 2. Johdanto (1–2 virkettä): automaatio ei pelkästään näytä julkaisuja eikä päivitä vain uutisosiota, vaan tunnistaa olennaiset tiedot ja päivittää ne sivuston oikeisiin sisältöosioihin.
-3. Merkki "Havainnollistava esimerkki – ei asiakastapaus".
+3. ~~Merkki "Havainnollistava esimerkki – ei asiakastapaus".~~ Poistettu (OP-36).
 4. **Kolme vaihetta** järjestettynä listana (`<ol>`): desktopilla rinnakkain (leveydet n. 1 : 0,9 : 1,3, nuolet välissä), mobiilissa allekkain (nuoli alas).
    - **1 Julkaiset Facebookissa** – neutraali julkaisukortti (vaalea, ei Facebookin käyttöliittymän eikä logon jäljitelmä): "Yrityksesi · Facebook-julkaisu" + teksti "Palvelemme jatkossa pidempään! Uudet aukioloajat: ma–pe 9–18 ja la 10–16. Sunnuntaisin olemme kiinni." Alla: "Kuten ennenkin – tekstinä tai kuvana, esimerkiksi julisteena tai hinnastokuvana."
    - **2 Älykäs automaatio tunnistaa muuttuneet tiedot** – kohdemerkki "Kohde: Aukioloajat-osio" ja rivit ma–pe 9–18 *muuttunut*, la 10–16 *muuttunut*, su suljettu *ennallaan* (merkki = teksti + väri). Alla: "Tiedot luetaan myös julkaisun kuvista. Epäselvä julkaisu ohitetaan – sivusto pysyy ennallaan."

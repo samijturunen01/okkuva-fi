@@ -1,7 +1,6 @@
 import { CATALOG } from '../../domain/catalog/catalog'
 import { formatEuros } from '../../domain/pricing/money'
 import { talos as t } from '../../content/copy/hades'
-import { Badge } from '../../ui/Badge'
 import { Icon } from '../../ui/Icon'
 import styles from './Talos.module.css'
 
@@ -13,6 +12,11 @@ import styles from './Talos.module.css'
  * Näytetään kokoamissivun ylläpito-osion "Lisätietoja"-dialogissa (OP-32); dialogin otsikko korvaa
  * yläotsikon (inDialog).
  */
+/** Aikavälit ("9–18", "ma–pe") eivät katkea viivan kohdalta (ei rivin loppuun jäävää viivaa, OP-36). */
+function keepRanges(text: string) {
+  return text.split(/(\S+–\S+)/).map((part, i) => (i % 2 ? <span key={i} className={styles.nowrap}>{part}</span> : part))
+}
+
 export function TalosExplainer({ inDialog = false }: { inDialog?: boolean }) {
   const care = `${t.careLine}: ${formatEuros(CATALOG.items['care-site'].unitCents)}/kk + alv, verkkokaupan kanssa ${formatEuros(CATALOG.items['care-shop'].unitCents)}/kk + alv.`
   return (
@@ -22,9 +26,6 @@ export function TalosExplainer({ inDialog = false }: { inDialog?: boolean }) {
         {t.headingFirst} <em>{t.headingSecond}</em>
       </h2>
       <p className={styles.lead}>{t.lead}</p>
-      <p className={styles.example}>
-        <Badge tone="outline">{t.exampleLabel}</Badge>
-      </p>
       <ol className={styles.steps}>
         <li className={styles.step}>
           <h3 className={styles.stepTitle}>
@@ -44,7 +45,7 @@ export function TalosExplainer({ inDialog = false }: { inDialog?: boolean }) {
                 <small>{t.steps.post.meta}</small>
               </span>
             </figcaption>
-            <blockquote className={styles.postText}>{t.steps.post.text}</blockquote>
+            <blockquote className={styles.postText}>{keepRanges(t.steps.post.text)}</blockquote>
           </figure>
           <p className={styles.note}>{t.steps.post.note}</p>
         </li>

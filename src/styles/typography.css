@@ -32,7 +32,8 @@ h3 {
 p {
   margin: 0;
   text-wrap: pretty;
-  hyphens: auto;
+  /* Ei tavutusviivoja (OP-36): sanat eivät katkea rivin vaihtuessa. */
+  hyphens: manual;
 }
 
 /* Brändikohtainen otsikkohierarkia (§3.3) */

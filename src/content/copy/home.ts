@@ -3,7 +3,7 @@
  * hyväksyvät (tarkistuspiste E). Hinnat lasketaan hinnastosta – ei kovakoodattuja hintoja.
  */
 export const home = {
-  title: 'Mitä yrityksesi tarvitsee seuraavaksi?',
+  title: 'Digimarkkinointia ja verkkosivuja edullisesti',
   lead: 'Valitse palvelu, kokoa paketti ja näe hinta heti. Palaveri on maksuton ja sitoumukseton.',
   guide: ['Valitse palvelu', 'Kokoa paketti', 'Varaa palaveri'],
   portalsLabel: 'Palvelut',

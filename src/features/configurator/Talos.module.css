@@ -35,9 +35,6 @@
   font-size: var(--fs-lead);
 }
 
-.example {
-  margin: 0;
-}
 
 .steps {
   display: grid;
@@ -339,7 +336,8 @@
 
 .benefits {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  /* Leveys riittää pisimmälle sanalle ("Sisällönhallintajärjestelmää") – ei valu viereisen laatikon alle (OP-36). */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   gap: var(--sp-3);
   margin: 0;
   padding: 0;
@@ -374,4 +372,8 @@
   padding: var(--sp-2) 0 0;
   background: transparent;
   box-shadow: none;
+}
+
+.nowrap {
+  white-space: nowrap;
 }

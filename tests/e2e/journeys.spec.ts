@@ -111,7 +111,7 @@ test('E2E-H1 Hades: TALOS-viesti ylläpidon lisätiedoissa, maksutavat verkkokau
   const talosButton = page.getByRole('button', { name: 'Lisätietoja automaattisista Facebook-päivityksistä' })
   await talosButton.click()
   const talos = page.getByRole('dialog', { name: 'Automaattiset päivitykset Facebookista' })
-  await expect(talos.getByText('Havainnollistava esimerkki', { exact: false })).toBeVisible()
+  await expect(talos).not.toContainText('Havainnollistava esimerkki')
   await expect(talos).toContainText('Julkaise Facebookissa kuten ennenkin.')
   for (const s of ['ma–pe', '10–17', '9–18', '10–14', '10–16']) await expect(talos).toContainText(s)
   await expect(talos).not.toContainText(/upotus/i)

@@ -27,7 +27,7 @@ export function ViewsCalculator({ id }: { id?: string }) {
     if (performanceFee(n).ok) setLastViews(n)
   }
   const ranges = tierRanges()
-  const rangeText = (min: number, max: number | null) => (max === null ? `vähintään ${fmt(min)}` : `${fmt(min)}–${fmt(max)}`)
+  const rangeText = (min: number, max: number | null) => (max === null ? `vähintään ${fmt(min)}` : `${fmt(min)}\u2060–\u2060${fmt(max)}` /* sananliitin: väli ei katkea viivan kohdalta (OP-36) */)
   return (
     <div className={styles.calculator} id={base}>
       <p className={styles.calcTitle}>{t.title}</p>

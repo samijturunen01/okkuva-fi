@@ -36,7 +36,6 @@ export const talos = {
   headingSecond: 'Verkkosivusi päivittyvät automaattisesti.',
   lead:
     'Automaatio ei pelkästään näytä julkaisujasi tai päivitä uutisosiota. Se tunnistaa julkaisusta olennaiset tiedot ja päivittää ne verkkosivustosi oikeisiin sisältöosioihin – esimerkiksi aukioloaikoihin, tapahtumiin ja hinnastoon.',
-  exampleLabel: 'Havainnollistava esimerkki – ei asiakastapaus',
   steps: {
     post: {
       title: 'Julkaiset Facebookissa',

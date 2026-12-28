@@ -108,7 +108,7 @@ Backend korvataan `page.route(FORM_ENDPOINT)`-vastaajalla, joka validoi pyynnön
 9. `/kiitos`: pyydetty aika "ei vielä vahvistettu", maininta vahvistusviestistä ja Danielin Teams-kutsusta, pyyntötunniste; sessionStoragessa kuitti, valinnat tyhjät; "Palaa etusivulle" → `/`.
 
 **E2E-H1 – Hades Design (verkkosivut)**
-1. `/verkkosivut` (kokoamissivu, OP-32) → ylläpito-osion "Lisätietoja automaattisista Facebook-päivityksistä" avaa dialogin, jossa TALOS-pääviesti näkyy sanatarkasti; havainnollistuksessa kolme vaihetta järjestyksessä ja aukioloaikataulukossa sekä Ennen- että Nyt-arvot tekstinä (ma–pe 10–17 → 9–18, la 10–14 → 10–16); merkintä "Havainnollistava esimerkki"; dialogissa ei tekstiä "upotus"; sulkeminen palauttaa fokuksen painikkeeseen.
+1. `/verkkosivut` (kokoamissivu, OP-32) → ylläpito-osion "Lisätietoja automaattisista Facebook-päivityksistä" avaa dialogin, jossa TALOS-pääviesti näkyy sanatarkasti; havainnollistuksessa kolme vaihetta järjestyksessä ja aukioloaikataulukossa sekä Ennen- että Nyt-arvot tekstinä (ma–pe 10–17 → 9–18, la 10–14 → 10–16); ei merkintää "Havainnollistava esimerkki" (OP-36); dialogissa ei tekstiä "upotus"; sulkeminen palauttaa fokuksen painikkeeseen.
 2. Maksutavat eivät näy ennen verkkokauppaa.
 3. Monisivuiset (merkintä "Suosittu", ei esivalittu) → verkkokauppa → maksutavat ilmestyvät, kortti valittuna 0 €/kk → 2 lisäkieltä → verkkopankki.
 4. Ylläpito ennen verkkokauppaa = 30 €/kk; verkkokaupan kanssa 70 €/kk + ilmoitus `CARE_TIER_CHANGED` (aria-live).
