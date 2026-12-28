@@ -1,5 +1,10 @@
 import { useState, type ReactNode } from 'react'
+import { boostInfo as bi } from '../../content/copy/boost'
 import { okkuvaInfo as o } from '../../content/copy/okkuva'
+import { formatEuros } from '../../domain/pricing/money'
+import { price } from '../../domain/pricing/price'
+import { defaultSelection } from '../../domain/selection/defaults'
+import { Badge } from '../../ui/Badge'
 import { Icon } from '../../ui/Icon'
 import { Sheet } from '../../ui/Sheet'
 import styles from './ServiceInfo.module.css'
@@ -24,15 +29,27 @@ export function MoreInfo({ id, label, context, title, children }: { id: string; 
   )
 }
 
-function Ticks({ items }: { items: readonly string[] }) {
+function Ticks({ items, crosses = false }: { items: readonly string[]; crosses?: boolean }) {
   return (
-    <ul className={styles.ticks}>
+    <ul className={crosses ? styles.crosses : styles.ticks}>
       {items.map((x) => (
         <li key={x}>
-          <Icon name="check" size={16} /> {x}
+          <Icon name={crosses ? 'minus' : 'check'} size={16} /> {x}
         </li>
       ))}
     </ul>
+  )
+}
+
+function Steps({ steps }: { steps: ReadonlyArray<readonly [string, string]> }) {
+  return (
+    <ol className={styles.process}>
+      {steps.map(([title, text]) => (
+        <li key={title}>
+          <strong>{title}</strong> <span>{text}</span>
+        </li>
+      ))}
+    </ol>
   )
 }
 
@@ -47,7 +64,7 @@ export function SelectedInfo({ service }: { service: OkkuvaService }) {
         <Icon name="sparkle" size={16} /> {o.selectedTitle}
       </h3>
       <Ticks items={s.gets} />
-      <p className={styles.note}>{s.detailsNote}</p>
+      {'detailsNote' in s && <p className={styles.note}>{s.detailsNote}</p>}
     </div>
   )
 }
@@ -77,7 +94,7 @@ export function OkkuvaMoreInfo({ service }: { service: OkkuvaService }) {
             </dd>
           </div>
         </dl>
-        <p className={styles.note}>{s.detailsNote}</p>
+        {'detailsNote' in s && <p className={styles.note}>{s.detailsNote}</p>}
 
         <h3 className={styles.sheetSubtitle}>{o.comparison.title}</h3>
         {/* Kapealla näytöllä taulukko vierii vaakasuunnassa: alue on kohdistettava (WCAG 2.1.1). */}
@@ -105,13 +122,7 @@ export function OkkuvaMoreInfo({ service }: { service: OkkuvaService }) {
         </div>
 
         <h3 className={styles.sheetSubtitle}>{o.process.title}</h3>
-        <ol className={styles.process}>
-          {o.process.steps.map(([title, text]) => (
-            <li key={title}>
-              <strong>{title}</strong> <span>{text}</span>
-            </li>
-          ))}
-        </ol>
+        <Steps steps={o.process.steps} />
       </div>
     </MoreInfo>
   )
@@ -130,5 +141,71 @@ export function CollabPricingNotes() {
         ))}
       </ul>
     </div>
+  )
+}
+
+/** Testitapaus P-B01 hinnoittelumoottorilla (ei kovakoodattuja summia). */
+function boostExample() {
+  const s = defaultSelection()
+  s.website.type = 'multi-page'
+  s.website.shop = true
+  s.payments = { card: true, bank: true }
+  s.care = true
+  s.ugc.videos = 3
+  return price(s, 'boost')
+}
+
+/** Kunnon boostin "Lisätietoja"-painike ja dialogi: toiminta, esimerkkilaskelma, mihin alennus koskee, kenelle (OP-33). */
+export function BoostMoreInfo() {
+  const b = boostExample()
+  const e = bi.example
+  return (
+    <MoreInfo id="lisatiedot-boost" label={bi.moreButton} title={bi.sheetTitle}>
+      <div className={styles.sheetBody}>
+        <h3 className={styles.sheetSubtitle}>{bi.how.title}</h3>
+        <Steps steps={bi.how.steps} />
+
+        <h3 className={styles.sheetSubtitle}>{e.title}</h3>
+        <div className={styles.example}>
+          <Badge tone="outline">{e.label}</Badge>
+          <p className={styles.note}>{e.caption}</p>
+          <dl className={styles.exampleList}>
+            <div>
+              <dt>{e.normal}</dt>
+              <dd className="tnum">{formatEuros(b.oneTime.subtotalCents)}</dd>
+            </div>
+            <div className={styles.exampleDiscount}>
+              <dt>{e.discount}</dt>
+              <dd className="tnum">{formatEuros(-b.oneTime.discount.amountCents)}</dd>
+            </div>
+            <div className={styles.exampleTotal}>
+              <dt>{e.total}</dt>
+              <dd className="tnum">{formatEuros(b.oneTime.totalCents)} + alv</dd>
+            </div>
+            <div>
+              <dt>{e.monthly}</dt>
+              <dd className="tnum">
+                {formatEuros(b.monthly.totalCents)}/kk + alv <span className={styles.note}>· {e.monthlyNote}</span>
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <div className={styles.twoLists}>
+          <div>
+            <h3 className={styles.sheetSubtitle}>{bi.applies.title}</h3>
+            <Ticks items={bi.applies.items} />
+          </div>
+          <div>
+            <h3 className={styles.sheetSubtitle}>{bi.notApplies.title}</h3>
+            <Ticks items={bi.notApplies.items} crosses />
+          </div>
+        </div>
+
+        <h3 className={styles.sheetSubtitle}>{bi.forWhom.title}</h3>
+        <Ticks items={bi.forWhom.items} />
+        <p className={styles.note}>{bi.meeting}</p>
+      </div>
+    </MoreInfo>
   )
 }

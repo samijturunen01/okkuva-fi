@@ -28,7 +28,7 @@ export const home = {
       description: 'Verkkosivut ja digimarkkinointi yhdessä – yksi kokonaisuus ja yksi maksuton palaveri.',
       badge: '−20 % kaikista kertaluonteisista hinnoista',
       conditions: ['Verkkosivut Hades Designilta', 'Vähintään yksi Okkuvan palvelu', '90 minuutin maksuton palaveri'],
-      cta: 'Tutustu Kunnon boostiin',
+      cta: 'Kokoa Kunnon boosti',
       okkuvaPanel: 'Digimarkkinointi',
       hadesPanel: 'Verkkosivut',
     },

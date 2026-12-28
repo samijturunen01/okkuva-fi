@@ -146,13 +146,23 @@ test('E2E-H1 Hades: TALOS-viesti ylläpidon lisätiedoissa, maksutavat verkkokau
   expect(backend.bodies[0]).toMatchObject({ path: 'hades', client: { oneTimeCents: 170000, monthlyCents: 9500 }, slot: { time: '18:00' } })
 })
 
-test('E2E-B1 Kunnon boosti: esimerkkilaskelma, ehtorivi, P-B01 ja 18.00–19.30', async ({ page }) => {
+test('E2E-B1 Kunnon boosti: esimerkkilaskelma lisätiedoissa, ehtorivi, P-B01 ja 18.00–19.30', async ({ page }) => {
   const backend = await mockBackend(page, [ok()])
-  await page.goto('/kunnon-boosti')
-  const main = page.locator('main')
-  for (const s of ['2 050 €', '410 €', '1 640 €']) await expect(main).toContainText(eur(s))
+  await page.goto('/')
+  await page.locator('a[data-path="boost"]').click()
+  // OP-33: ei esittelysivua – Kunnon boosti -kortti vie suoraan kokoamissivulle.
+  await expect(page).toHaveURL(/\/kunnon-boosti$/)
+  const progress = page.getByRole('navigation', { name: 'Ostopolun vaiheet' })
+  await expect(progress.locator('[aria-current="step"]')).toContainText('Kokoa')
+  await expect(progress).not.toContainText('Tutustu')
+  const more = page.getByRole('button', { name: 'Lisätietoja Kunnon boostista' })
+  await more.click()
+  const info = page.getByRole('dialog', { name: /Kunnon boosti/ })
+  for (const s of ['2 050 €', '410 €', '1 640 €']) await expect(info).toContainText(eur(s))
+  await expect(info).toContainText('Alennus ei koske')
+  await page.keyboard.press('Escape')
+  await expect(more).toBeFocused()
 
-  await page.goto('/kunnon-boosti/valitse')
   const conditions = page.getByRole('list', { name: 'Kunnon boosti -alennuksen ehdot' })
   await expect(conditions).toContainText('Alennus ei vielä voimassa')
   await choose(page.getByRole('radio', { name: /^Monisivuiset verkkosivut/ }))
@@ -184,7 +194,7 @@ test('E2E-X1 ristiinmyynti: Okkuva 3 UGC → Kunnon boosti, säilyneet valinnat,
   await choose(page.getByRole('radio', { name: /^3 videota/ }))
   await expect(priceArea(page)).toContainText(eur('550 €'))
   await page.getByRole('button', { name: /Siirry Kunnon boostiin/ }).click()
-  await expect(page).toHaveURL(/\/kunnon-boosti\/valitse/)
+  await expect(page).toHaveURL(/\/kunnon-boosti(\?|$)/)
   await expect(page.getByText(/Valintasi säilyivät/).first()).toBeVisible()
   await expect(page.getByRole('list', { name: 'Kunnon boosti -alennuksen ehdot' })).toContainText('Valitse verkkosivut')
   await expect(page.getByRole('radio', { name: /^3 videota/ })).toBeChecked()
@@ -197,7 +207,7 @@ test('E2E-X1 ristiinmyynti: Okkuva 3 UGC → Kunnon boosti, säilyneet valinnat,
 })
 
 test('E2E-X1b Hades-polulla lepäävä UGC: ristiinmyynti "säästäisit 450 €" (P-S02)', async ({ page }) => {
-  await page.goto('/kunnon-boosti/valitse?v=1&sivut=moni&kauppa=1&kielet=2&ugc=3')
+  await page.goto('/kunnon-boosti?v=1&sivut=moni&kauppa=1&kielet=2&ugc=3')
   await expect(page.getByRole('radio', { name: /^3 videota/ })).toBeChecked()
   // Sama istunto, toinen polku: UGC jää lepäämään (ei näy Hades-polun hinnassa).
   await page.goto('/verkkosivut')

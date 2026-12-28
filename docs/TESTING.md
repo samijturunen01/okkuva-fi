@@ -116,7 +116,7 @@ Backend korvataan `page.route(FORM_ENDPOINT)`-vastaajalla, joka validoi pyynnön
 6. Lähetys ja kiitos kuten E2E-O1.
 
 **E2E-B1 – Kunnon boosti**
-1. `/kunnon-boosti` → esimerkkilaskelma 2 050 € − 410 € = 1 640 €.
+1. Etusivun Kunnon boosti -kortti → `/kunnon-boosti` (kokoamissivu, OP-33; etenemispalkissa ei "Tutustu"); "Lisätietoja Kunnon boostista" -dialogissa esimerkkilaskelma 2 050 € − 410 € = 1 640 €; Esc palauttaa fokuksen.
 2. Konfiguraattori: monisivuiset + verkkokauppa + 3 UGC + ylläpito + verkkopankki → ehtorivi "−20 % voimassa"; **normaali 2 050 €, alennus −410 €, kertaluonteinen 1 640 € + alv, 95 €/kk + alv** (P-B01).
 3. Yhteenveto: alennusrivi euroina, kuukausimaksut "ei alennusta", 90 min; klo 18.00 → "18.00–19.30".
 4. Lähetys: `path: 'boost'`; kiitos.

@@ -24,16 +24,16 @@ test.beforeEach(async ({ page }) => {
 })
 
 test('E2E-F01 bundlesta poistetaan UGC: alennus pois heti, varoitus, virheyhteenveto, jatko pelkillä verkkosivuilla', async ({ page }) => {
-  await page.goto('/kunnon-boosti/valitse?v=1&sivut=moni&kauppa=1&ugc=3')
+  await page.goto('/kunnon-boosti?v=1&sivut=moni&kauppa=1&ugc=3')
   await expect(priceArea(page)).toContainText(eur('1 640 €'))
   await choose(page.getByRole('radio', { name: /^Ei videoita/ }))
   await expect(priceArea(page)).toContainText(eur('1 500 €'))
-  await expect(page).toHaveURL(/\/kunnon-boosti\/valitse/)
+  await expect(page).toHaveURL(/\/kunnon-boosti(\?|$)/)
   const warning = page.getByRole('status').filter({ hasText: 'Kunnon boosti -alennus ei ole voimassa' })
   await expect(warning).toBeVisible()
   await continueToSummary(page)
   await expect(page.getByRole('alert').filter({ hasText: 'Tarkista seuraavat kohdat' })).toBeFocused()
-  await expect(page).toHaveURL(/\/kunnon-boosti\/valitse/)
+  await expect(page).toHaveURL(/\/kunnon-boosti(\?|$)/)
   await warning.getByRole('button', { name: 'Jatka pelkillä verkkosivuilla' }).click()
   await expect(page).toHaveURL(/\/verkkosivut(\?|$)/)
   await expect(page.getByRole('radio', { name: /^Monisivuiset verkkosivut/ })).toBeChecked()
@@ -43,7 +43,7 @@ test('E2E-F01 bundlesta poistetaan UGC: alennus pois heti, varoitus, virheyhteen
 
 test('E2E-F02 "Poista verkkosivupalvelut" + "Kumoa"; kumoa katoaa 10 s jälkeen', async ({ page }) => {
   await page.clock.install({ time: FIXED_NOW })
-  await page.goto('/kunnon-boosti/valitse?v=1&sivut=moni&kauppa=1&ugc=3')
+  await page.goto('/kunnon-boosti?v=1&sivut=moni&kauppa=1&ugc=3')
   await expect(priceArea(page)).toContainText(eur('1 640 €'))
   await page.getByRole('button', { name: 'Poista verkkosivupalvelut' }).click()
   await expect(page.getByRole('radio', { name: /^Monisivuiset verkkosivut/ })).not.toBeChecked()
@@ -70,7 +70,7 @@ test('E2E-F03 suora linkki yhteenvetoon tyhjällä tilalla → konfiguraattori j
 test('E2E-F04 jaettu linkki virheellisillä arvoilla: pudotus, rajaus 10 kieleen, ilmoitus, ei kaatumista', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))
-  await page.goto('/kunnon-boosti/valitse?v=1&sivut=moni&ugc=2&kielet=99&tuntematon=1')
+  await page.goto('/kunnon-boosti?v=1&sivut=moni&ugc=2&kielet=99&tuntematon=1')
   await expect(page.getByText('Osa linkin valinnoista ei ollut voimassa, ja ne ohitettiin.')).toBeVisible()
   await expect(page.getByRole('radio', { name: /^Ei videoita/ })).toBeChecked()
   await expect(page.getByRole('spinbutton', { name: /Monikielisyys/ })).toHaveValue('10')
@@ -132,7 +132,7 @@ test.describe('E2E-F16 JavaScript pois', () => {
     await page.goto('/verkkosivut')
     await expect(page.locator('main')).toContainText(eur('1 000 €'))
     // Chromiumin skriptien emulointi ei renderöi <noscript>-sisältöä → tarkistetaan prerenderöity HTML.
-    for (const path of ['/digimarkkinointi', '/verkkosivut', '/kunnon-boosti/valitse']) {
+    for (const path of ['/digimarkkinointi', '/verkkosivut', '/kunnon-boosti']) {
       const html = await (await request.get(path)).text()
       const box = /<noscript>([\s\S]*?)<\/noscript>/.exec(html)?.[1] ?? ''
       expect(box, path).toContain('<strong>Palvelukonfiguraattori tarvitsee JavaScriptin.</strong>')

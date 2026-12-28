@@ -22,7 +22,6 @@ export const okkuvaInfo = {
         'Yrityksesi edustaja esiintyy videolla – tai Daniel, jos niin haluat (+50 € / video)',
         'Halutessasi mainosoikeudet 6 kuukaudeksi (+100 € / video)',
       ],
-      detailsNote: 'Videoiden aiheet, pituus, kuvauspaikka ja aikataulu sovitaan palaverissa.',
     },
     collab: {
       title: 'Kaupallinen yhteistyö',

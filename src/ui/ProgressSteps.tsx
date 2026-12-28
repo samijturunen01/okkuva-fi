@@ -13,7 +13,7 @@ export interface ProgressStep {
 
 /**
  * Etenemispalkki (§6.9, TP-30): <nav aria-label="Ostopolun vaiheet">, aria-current="step".
- * Valmiit vaiheet ovat linkkejä. Mobiilissa tiivis muoto "Vaihe 3/4 · Kokoa paketti".
+ * Valmiit vaiheet ovat linkkejä. Mobiilissa tiivis muoto "Vaihe 2/3 · Kokoa".
  */
 export function ProgressSteps({ steps }: { steps: ProgressStep[] }) {
   const currentIndex = steps.findIndex((s) => s.status === 'current')

@@ -21,6 +21,7 @@ export const LEGACY_REDIRECTS: readonly LegacyRedirect[] = [
   // OP-32: kokoamissivu siirtyi polun pääosoitteeseen; kysely (valinnat) säilyy ohjauksessa.
   { from: '/digimarkkinointi/valitse', to: '/digimarkkinointi', label: 'Digimarkkinointi' },
   { from: '/verkkosivut/valitse', to: '/verkkosivut', label: 'Verkkosivut' },
+  { from: '/kunnon-boosti/valitse', to: '/kunnon-boosti', label: 'Kunnon boosti' },
 ]
 
 export const routes: readonly AppRouteDef[] = defineRoutes(
@@ -36,8 +37,8 @@ export const routes: readonly AppRouteDef[] = defineRoutes(
       analyticsName: 'home',
       ogImage: 'og/duo.png',
     },
-    // OP-32: Okkuvalla ja Hadesilla ei ole erillistä esittelysivua – kokoamissivu on polun pääosoite
-    // ja indeksoitava palvelusivu (esittelysivun title, description, jakokuva ja rakenteinen data).
+    // OP-32, OP-33: erillisiä esittelysivuja ei ole – kokoamissivu on polun pääosoite ja indeksoitava
+    // palvelusivu (entisen esittelysivun title, description, jakokuva ja rakenteinen data).
     {
       id: 'okkuva-configure',
       path: '/digimarkkinointi',
@@ -46,7 +47,7 @@ export const routes: readonly AppRouteDef[] = defineRoutes(
         'Kokoa UGC-mainosvideot tai kaupallinen yhteistyö Danielin somekanavilla ja näe hinta heti. Alkaen 200 € + alv. Varaa maksuton palaveri.',
       theme: 'okkuva',
       pathId: 'okkuva',
-      step: 3,
+      step: 2,
       analyticsName: 'okkuva-configure',
       ogImage: 'og/okkuva.png',
       breadcrumbLabel: 'Digimarkkinointi',
@@ -60,37 +61,25 @@ export const routes: readonly AppRouteDef[] = defineRoutes(
         'Kokoa myyntiä tukevat yksi- tai monisivuiset verkkosivut ja näe hinta heti. Ylläpidolla sivut päivittyvät automaattisesti Facebook-julkaisuista.',
       theme: 'hades',
       pathId: 'hades',
-      step: 3,
+      step: 2,
       analyticsName: 'hades-configure',
       ogImage: 'og/hades.png',
       breadcrumbLabel: 'Verkkosivut',
       jsonLd: (ctx) => serviceJsonLd('hades', ctx, site),
     },
     {
-      id: 'boost-intro',
+      id: 'boost-configure',
       path: '/kunnon-boosti',
       title: 'Kunnon boosti: verkkosivut ja digimarkkinointi −20 %',
       description:
-        'Yhdistä Hades Designin verkkosivut ja Okkuvan videot – säästät 20 % kaikista kertaluonteisista hinnoista. Varaa maksuton palaveri.',
+        'Kokoa Hades Designin verkkosivut ja Okkuvan videot yhdeksi paketiksi – säästät 20 % kaikista kertaluonteisista hinnoista. Varaa maksuton palaveri.',
       theme: 'duo',
       pathId: 'boost',
       step: 2,
-      analyticsName: 'boost-intro',
+      analyticsName: 'boost-configure',
       ogImage: 'og/boost.png',
       breadcrumbLabel: 'Kunnon boosti',
       jsonLd: (ctx) => serviceJsonLd('boost', ctx, site),
-    },
-    {
-      id: 'boost-configure',
-      path: '/kunnon-boosti/valitse',
-      title: `Kokoa paketti – Kunnon boosti | ${BRAND}`,
-      description: 'Valitse palvelut ja näe hinta heti – kunnon boosti. Kaikki hinnat + alv.',
-      theme: 'duo',
-      pathId: 'boost',
-      step: 3,
-      analyticsName: 'boost-configure',
-      indexable: false,
-      ogImage: 'og/boost.png',
     },
     ...(
       [
@@ -106,7 +95,7 @@ export const routes: readonly AppRouteDef[] = defineRoutes(
         description: `Tarkista valintasi, valitse palaverin ajankohta ja varaa maksuton palaveri – ${label.toLowerCase()}.`,
         theme,
         pathId,
-        step: 4,
+        step: 3,
         guard: 'validSelection',
         analyticsName: `${pathId}-summary`,
         indexable: false,

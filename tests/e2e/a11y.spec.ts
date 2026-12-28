@@ -34,9 +34,9 @@ test('axe: 404', async ({ page }) => {
 })
 
 test('axe: konfiguraattori valinnoilla ja bundle rikki -varoitus', async ({ page }) => {
-  await page.goto('/kunnon-boosti/valitse?v=1&sivut=moni&kauppa=1&maksut=kortti,pankki&yllapito=1&ugc=3&daniel=1&haastattelu=oikeudet')
+  await page.goto('/kunnon-boosti?v=1&sivut=moni&kauppa=1&maksut=kortti,pankki&yllapito=1&ugc=3&daniel=1&haastattelu=oikeudet')
   await axe(page, 'boost valittu')
-  await page.goto('/kunnon-boosti/valitse?v=1&sivut=moni&ugc=3')
+  await page.goto('/kunnon-boosti?v=1&sivut=moni&ugc=3')
   await page.locator('label', { has: page.getByRole('radio', { name: /^Ei videoita/ }) }).click()
   await expect(page.getByRole('status').filter({ hasText: 'ei ole voimassa' }).first()).toBeVisible()
   await axe(page, 'bundle rikki')
@@ -63,7 +63,7 @@ test('axe: yhteenveto – kalenteri valittu, lomakevirheet, kiitossivu', async (
   await axe(page, 'kiitos')
 })
 
-test('axe: palvelutietojen dialogit (OP-32) auki; Esc sulkee ja fokus palaa', async ({ page }) => {
+test('axe: palvelutietojen dialogit (OP-32, OP-33) auki; Esc sulkee ja fokus palaa', async ({ page }) => {
   await page.goto('/digimarkkinointi?v=1&ugc=3&haastattelu=1')
   await expect(page.locator('#tiedot-ugc')).toBeVisible()
   await expect(page.locator('#tiedot-collab')).toBeVisible()
@@ -84,11 +84,18 @@ test('axe: palvelutietojen dialogit (OP-32) auki; Esc sulkee ja fokus palaa', as
   await axe(page, 'TALOS-dialogi')
   await page.keyboard.press('Escape')
   await expect(talos).toBeFocused()
+  await page.goto('/kunnon-boosti')
+  const boost = page.getByRole('button', { name: 'Lisätietoja Kunnon boostista' })
+  await boost.click()
+  await expect(page.getByRole('dialog', { name: /Kunnon boosti/ })).toBeVisible()
+  await axe(page, 'Kunnon boosti -dialogi')
+  await page.keyboard.press('Escape')
+  await expect(boost).toBeFocused()
 })
 
 test('axe: mobiilin hintaerittely (bottom sheet) auki; Esc sulkee ja fokus palaa', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
-  await page.goto('/kunnon-boosti/valitse?v=1&sivut=moni&kauppa=1&ugc=3')
+  await page.goto('/kunnon-boosti?v=1&sivut=moni&kauppa=1&ugc=3')
   const details = page.getByRole('region', { name: 'Hinta' }).getByRole('button', { name: /Erittely/ })
   await details.click()
   const sheet = page.getByRole('dialog', { name: 'Hintaerittely' })

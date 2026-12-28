@@ -6,7 +6,7 @@ import { expect, test, type Page } from '@playwright/test'
 import { FIXED_NOW } from './fixtures'
 
 const WIDTHS = [360, 390, 430, 768, 1024, 1440, 1920]
-const PAGES = ['/', '/digimarkkinointi', '/verkkosivut', '/kunnon-boosti', '/kunnon-boosti/valitse?v=1&sivut=moni&kauppa=1&ugc=3', '/kunnon-boosti/yhteenveto?v=1&sivut=moni&kauppa=1&ugc=3', '/yhteydenotto', '/tietosuojaseloste']
+const PAGES = ['/', '/digimarkkinointi', '/verkkosivut', '/kunnon-boosti', '/kunnon-boosti?v=1&sivut=moni&kauppa=1&ugc=3', '/kunnon-boosti/yhteenveto?v=1&sivut=moni&kauppa=1&ugc=3', '/yhteydenotto', '/tietosuojaseloste']
 
 test.beforeEach(async ({ page }) => {
   await page.clock.setFixedTime(FIXED_NOW)
@@ -52,7 +52,7 @@ for (const width of WIDTHS) {
 test('kosketuskohteet ≥ 44 × 44 px mobiilissa (ostopolku)', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   const small: string[] = []
-  for (const path of ['/', '/kunnon-boosti/valitse?v=1&sivut=moni&kauppa=1&ugc=3', '/kunnon-boosti/yhteenveto?v=1&sivut=moni&kauppa=1&ugc=3']) {
+  for (const path of ['/', '/kunnon-boosti?v=1&sivut=moni&kauppa=1&ugc=3', '/kunnon-boosti/yhteenveto?v=1&sivut=moni&kauppa=1&ugc=3']) {
     await page.goto(path)
     await page.waitForLoadState('networkidle')
     const found = await page.evaluate(() => {
@@ -77,7 +77,7 @@ test('kosketuskohteet ≥ 44 × 44 px mobiilissa (ostopolku)', async ({ page }) 
 
 test('mobiilin hintapalkki ei peitä viimeistä sisältöä eikä fokusoitua elementtiä (WCAG 2.4.11)', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
-  await page.goto('/kunnon-boosti/valitse?v=1&sivut=moni&kauppa=1&ugc=3')
+  await page.goto('/kunnon-boosti?v=1&sivut=moni&kauppa=1&ugc=3')
   const bar = page.getByRole('region', { name: 'Hinta' })
   await expect(bar).toBeVisible()
   const barTop = await bar.evaluate((e) => e.getBoundingClientRect().top)
@@ -104,9 +104,9 @@ test('mobiilin hintapalkki ei peitä viimeistä sisältöä eikä fokusoitua ele
   expect(hidden).toEqual([])
 })
 
-test('desktop: hintapaneeli tarttuu vain valintojen ajan; työnäytteet ja Kunnon boosti koko levyisinä (OP-32)', async ({ page }) => {
+test('desktop: hintapaneeli tarttuu vain valintojen ajan; työnäytteet (ja Kunnon boosti -kortti) koko levyisinä (OP-32, OP-33)', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
-  for (const path of ['/digimarkkinointi?v=1&ugc=3', '/verkkosivut?v=1&sivut=moni']) {
+  for (const path of ['/digimarkkinointi?v=1&ugc=3', '/verkkosivut?v=1&sivut=moni', '/kunnon-boosti?v=1&sivut=moni&ugc=3']) {
     await page.goto(path)
     await page.waitForLoadState('networkidle')
     const refs = page.locator('#tyonaytteet')
@@ -122,7 +122,7 @@ test('desktop: hintapaneeli tarttuu vain valintojen ajan; työnäytteet ja Kunno
     })
     expect(m.asideBottom!, path).toBeLessThanOrEqual(m.showcaseTop! + 1)
     expect(m.showcaseWidth!, path).toBeGreaterThan(m.containerWidth! * 0.9)
-    expect(m.crossWidth!, path).toBeGreaterThan(m.containerWidth! * 0.9)
+    if (!path.startsWith('/kunnon-boosti')) expect(m.crossWidth!, path).toBeGreaterThan(m.containerWidth! * 0.9)
   }
 })
 
@@ -139,7 +139,7 @@ test('valintakorttien otsikko ei valu hinnan päälle (pitkät yhdyssanat) 360�
   const overlaps: string[] = []
   for (const width of WIDTHS) {
     await page.setViewportSize({ width, height: 900 })
-    for (const path of ['/kunnon-boosti/valitse', '/verkkosivut?v=1&sivut=moni&kauppa=1', '/digimarkkinointi?v=1&ugc=3']) {
+    for (const path of ['/kunnon-boosti', '/verkkosivut?v=1&sivut=moni&kauppa=1', '/digimarkkinointi?v=1&ugc=3']) {
       await page.goto(path)
       await page.waitForLoadState('networkidle')
       const found = await page.evaluate(() =>

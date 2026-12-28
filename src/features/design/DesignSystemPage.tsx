@@ -104,7 +104,6 @@ export default function DesignSystemPage({ route }: PageProps) {
       <ProgressSteps
         steps={[
           { label: 'Palvelu', status: 'done', to: '/', detail: 'Kunnon boosti – vaihda' },
-          { label: 'Tutustu', status: 'done', to: '/kunnon-boosti' },
           { label: 'Kokoa', status: 'current' },
           { label: 'Varaa', status: 'upcoming' },
         ]}

@@ -1,13 +1,12 @@
 /**
- * Kunnon boosti (UX_FLOW.md §3.3, REQUIREMENTS.md §7). LUONNOS (tarkistuspiste E).
+ * Kunnon boosti: kokoamissivun tiedot (OP-33: erillinen esittelysivu poistettu, tiedot
+ * "Lisätietoja"-dialogissa). UX_FLOW.md §3.3, REQUIREMENTS.md §7. LUONNOS (tarkistuspiste E).
  * Esimerkkilaskelma lasketaan hinnoittelumoottorilla testitapauksesta P-B01 – ei kovakoodattu.
  */
-export const boostIntro = {
-  back: 'Kaikki palvelut',
-  eyebrow: 'Okkuva × Hades Design',
-  title: 'Kunnon boosti',
+export const boostInfo = {
   lead: 'Verkkosivut ja digimarkkinointi yhdessä: Hades Designin verkkosivut ja Okkuvan videot yhtenä kokonaisuutena – ja −20 % kaikista kertaluonteisista hinnoista.',
-  cta: 'Kokoa paketti',
+  moreButton: 'Lisätietoja Kunnon boostista',
+  sheetTitle: 'Kunnon boosti – verkkosivut ja digimarkkinointi yhdessä',
   how: {
     title: 'Näin se toimii',
     steps: [
@@ -34,10 +33,6 @@ export const boostIntro = {
     title: 'Alennus ei koske',
     items: ['Kuukausittaista ylläpitoa', 'Verkkopankkimaksujen kuukausimaksua', 'Kaupallisen yhteistyön myöhempää näyttöpohjaista lisälaskutusta', 'Erikseen sovittavia ulkopuolisen palveluntarjoajan kuluja'],
   },
-  panels: {
-    okkuva: { title: 'Okkuva', text: 'UGC-videot ja kaupallinen yhteistyö', link: 'Kokoa pelkkä digimarkkinointi' },
-    hades: { title: 'Hades Design', text: 'Verkkosivut ja automaattiset päivitykset', link: 'Kokoa pelkät verkkosivut' },
-  },
   forWhom: {
     title: 'Kenelle Kunnon boosti sopii',
     items: [
@@ -48,5 +43,4 @@ export const boostIntro = {
   },
   references: { heading: 'Työnäytteitä molemmilta', intro: 'Kunnon boosti -asiakastöitä ei vielä ole – tässä Hades Designin verkkosivuja ja Okkuvan videotyönäytteitä.' },
   meeting: '90 minuutin maksuton palaveri, jossa käydään läpi sekä verkkosivut että markkinointi.',
-  finalCta: 'Kokoa Kunnon boosti',
 } as const

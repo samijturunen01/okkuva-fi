@@ -6,17 +6,17 @@
 type Rule = readonly string[] | 'int' | 'bool'
 
 const PATHS = ['okkuva', 'hades', 'boost'] as const
-const PAGES = ['home', 'boost-intro', 'okkuva-configure', 'hades-configure', 'boost-configure', 'okkuva-summary', 'hades-summary', 'boost-summary', 'success', 'contact', 'privacy', 'design', 'not-found'] as const
+const PAGES = ['home', 'okkuva-configure', 'hades-configure', 'boost-configure', 'okkuva-summary', 'hades-summary', 'boost-summary', 'success', 'contact', 'privacy', 'design', 'not-found'] as const
 const BACKEND_CODES = ['BAD_REQUEST', 'SPAM_SUSPECTED', 'TURNSTILE_FAILED', 'RATE_LIMITED', 'VALIDATION', 'SELECTION_INVALID', 'SLOT_INVALID', 'PRICE_CHANGED', 'CATALOG_VERSION', 'QUOTA_EXCEEDED', 'IN_PROGRESS', 'MAIL_FAILED', 'SERVER_ERROR', 'CAPTCHA_UNAVAILABLE', 'UNCERTAIN'] as const
 
 export const EVENT_SCHEMA = {
   page_view: { page: PAGES, step: 'int' },
   home_view: {},
-  path_select: { path: PATHS, source: ['home', 'intro', 'crosssell', 'direct'] },
+  path_select: { path: PATHS, source: ['home', 'crosssell', 'direct'] },
   step_enter: { path: PATHS, step: 'int' },
   service_toggle: { path: PATHS, service: ['website-type', 'ugc', 'collab-interview', 'collab-destination', 'care'], action: ['add', 'remove', 'change'], value: ['one-page', 'multi-page', '1', '3', '5', 'true', 'false'] },
   addon_change: { path: PATHS, addon: ['booking', 'shop', 'analytics', 'languages', 'pay-card', 'pay-bank', 'ugc-daniel', 'ugc-ad-rights', 'collab-rights'], quantity: 'int' },
-  bundle_switch: { from: ['okkuva', 'hades'], trigger: ['crosssell', 'intro', 'invalid-bundle'] },
+  bundle_switch: { from: ['okkuva', 'hades'], trigger: ['crosssell', 'invalid-bundle'] },
   bundle_discount: { active: 'bool' },
   bundle_invalid_action: { action: ['add-okkuva', 'add-website', 'switch-hades', 'switch-okkuva', 'undo'] },
   slot_select: { weekday: 'int', hour: 'int' },

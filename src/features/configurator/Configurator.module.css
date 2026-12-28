@@ -27,20 +27,6 @@
   }
 }
 
-.guideLine {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-2);
-  font-size: var(--fs-small);
-  font-weight: 650;
-  color: var(--ink-2);
-}
-
-.guideLine svg {
-  flex: none;
-  color: var(--accent-text);
-}
-
 .back {
   display: inline-flex;
   align-items: center;
@@ -230,22 +216,6 @@
 .careLists {
   display: grid;
   gap: var(--sp-1);
-}
-
-.infoLine {
-  display: flex;
-  gap: var(--sp-2);
-  align-items: flex-start;
-  padding: var(--sp-3) var(--sp-4);
-  border-radius: var(--r-sm);
-  background: var(--surface-alt);
-  font-size: var(--fs-small);
-  color: var(--ink);
-}
-
-.infoLine svg {
-  flex: none;
-  margin-top: 2px;
 }
 
 .details {

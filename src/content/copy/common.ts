@@ -9,7 +9,8 @@ export const CTA_BOOK = 'Varaa maksuton palaveri'
 export const RECOMMENDED = 'Suosittu'
 export const VAT = '+ alv'
 
-export const STEP_LABELS = ['Palvelu', 'Tutustu', 'Kokoa', 'Varaa'] as const
+/** Ostopolun vaiheet (OP-32, OP-33: erillisiä esittelysivuja ei ole – kokoamissivu on polun pääosoite). */
+export const STEP_LABELS = ['Palvelu', 'Kokoa', 'Varaa'] as const
 
 export const PATH_NAMES: Readonly<Record<PathId, string>> = {
   okkuva: 'Digimarkkinointi',
@@ -17,24 +18,12 @@ export const PATH_NAMES: Readonly<Record<PathId, string>> = {
   boost: 'Kunnon boosti',
 }
 
+/** Polun pääosoite = kokoamissivu (vaihe 2); yhteenveto on `${slug}/yhteenveto`. */
 export const PATH_SLUGS: Readonly<Record<PathId, string>> = {
   okkuva: '/digimarkkinointi',
   hades: '/verkkosivut',
   boost: '/kunnon-boosti',
 }
-
-/**
- * Kokoamissivun (vaihe 3) osoite. Okkuvalla ja Hadesilla ei ole erillistä esittelysivua (OP-32):
- * kokoamissivu on polun pääosoite. Kunnon boostilla esittely säilyy omana vaiheenaan.
- */
-export const CONFIGURE_PATHS: Readonly<Record<PathId, string>> = {
-  okkuva: '/digimarkkinointi',
-  hades: '/verkkosivut',
-  boost: '/kunnon-boosti/valitse',
-}
-
-/** Onko polulla esittelyvaihe ("Tutustu") ennen kokoamista (OP-32: vain Kunnon boostilla). */
-export const HAS_INTRO: Readonly<Record<PathId, boolean>> = { okkuva: false, hades: false, boost: true }
 
 export const PATH_BRANDS: Readonly<Record<PathId, string>> = {
   okkuva: 'Okkuva',

@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef, type Dispatch, type ReactNode } from 'react'
 import { useLocation, useNavigate } from 'react-router'
-import { CONFIGURE_PATHS } from '../content/copy/common'
+import { PATH_SLUGS } from '../content/copy/common'
 import { CATALOG } from '../domain/catalog/catalog'
 import type { PathId } from '../domain/catalog/types'
 import { encodeSelection } from '../domain/selection/codec'
@@ -49,7 +49,8 @@ export function ConfiguratorProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const store = getStore()!
     const route = matchRoute(ROUTES, location.pathname)
-    const path = route?.pathId && route.step && route.step >= 3 ? route.pathId : null
+    // Valinnat luetaan URL:sta kokoamis- (vaihe 2) ja yhteenvetosivulla (vaihe 3).
+    const path = route?.pathId && route.step && route.step >= 2 ? route.pathId : null
     const restored = restoreState({ path, search: location.search, stored: store.get(STORAGE_KEYS.config), today: helsinkiToday() })
     dispatch({ type: 'restore', selection: restored.selection, slot: restored.slot, notices: restored.notices, open: restored.open })
     if (!readOrigin(store)) {
@@ -139,7 +140,7 @@ export interface PathSwitchState {
   switchedFrom: PathId
   activated: string[]
   parked: string[]
-  trigger: 'crosssell' | 'intro' | 'invalid-bundle'
+  trigger: 'crosssell' | 'invalid-bundle'
 }
 
 /**
@@ -162,7 +163,7 @@ export function usePathSwitch() {
       }
       const q = encodeSelection(state.selection, to)
       const nav: PathSwitchState = { switchedFrom: from, activated: diff.activated.map((i) => i.label), parked: diff.parked.map((i) => i.label), trigger }
-      navigate({ pathname: CONFIGURE_PATHS[to], search: q ? `?${q}` : '' }, { state: nav })
+      navigate({ pathname: PATH_SLUGS[to], search: q ? `?${q}` : '' }, { state: nav })
     },
     [state.selection, store, navigate],
   )

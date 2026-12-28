@@ -81,7 +81,7 @@ export function UgcSection({ selection, dispatch, disabled, notices, number, inv
   const videos = selection.ugc.videos
   const options: UgcVideoCount[] = [0, 1, 3, 5]
   return (
-    <SectionBlock id="osio-ugc" number={number} title={t.sections.ugc.title} help={t.sections.ugc.help} invalid={invalid} errorText={errorText} actions={<OkkuvaMoreInfo service="ugc" />}>
+    <SectionBlock id="osio-ugc" number={number} title={t.sections.ugc.title} invalid={invalid} errorText={errorText} actions={<OkkuvaMoreInfo service="ugc" />}>
       <fieldset className={styles.fieldset} aria-describedby={invalid ? 'osio-ugc-virhe' : undefined}>
         <legend className="sr-only">UGC-videoiden määrä</legend>
         <div className={styles.grid2}>
@@ -124,7 +124,6 @@ export function UgcSection({ selection, dispatch, disabled, notices, number, inv
           })}
         </div>
       </fieldset>
-      <p className={styles.hint}>{t.sections.ugc.other}</p>
       {videos > 0 && <SelectedInfo service="ugc" />}
       {videos > 0 && (
         <div className={styles.subBlock} id="osio-ugc-lisat">
@@ -201,7 +200,6 @@ export function CollabSection({ selection, dispatch, disabled, number }: Section
         </div>
       </fieldset>
       {(selection.collab.interview.selected || selection.collab.destination.selected) && <SelectedInfo service="collab" />}
-      <p className={styles.hint}>{t.sections.collab.more}</p>
       <details className={styles.details} id="lisalaskutus">
         <summary>
           <Icon name="chevron-down" size={18} /> {t.sections.collab.howTitle}
@@ -219,7 +217,7 @@ export function CollabSection({ selection, dispatch, disabled, number }: Section
 export function WebsiteTypeSection({ selection, dispatch, disabled, number, invalid, errorText, surface, actions }: SectionProps & { number?: number; errorText?: string; surface?: 'hades'; actions?: ReactNode }) {
   const type = selection.website.type
   return (
-    <SectionBlock id="osio-sivut" number={number} title={t.sections.website.title} help={t.sections.website.help} invalid={invalid} errorText={errorText} surface={surface} actions={actions}>
+    <SectionBlock id="osio-sivut" number={number} title={t.sections.website.title} invalid={invalid} errorText={errorText} surface={surface} actions={actions}>
       <fieldset className={styles.fieldset} aria-describedby={invalid ? 'osio-sivut-virhe' : undefined}>
         <legend className="sr-only">{t.sections.website.title}</legend>
         <div className={styles.grid2}>
@@ -268,7 +266,7 @@ export function AddonsSection({ selection, dispatch, disabled, notices, number, 
     />
   )
   return (
-    <SectionBlock id="osio-lisat" number={number} title={t.sections.addons.title} help={t.sections.addons.help} surface={surface}>
+    <SectionBlock id="osio-lisat" number={number} title={t.sections.addons.title} surface={surface}>
       <fieldset className={styles.fieldset}>
         <legend className="sr-only">{t.sections.addons.title}</legend>
         <div className={styles.grid2}>
@@ -318,11 +316,11 @@ export function PaymentsBlock({ selection, dispatch, disabled, notices }: Sectio
   )
 }
 
-/** Ylläpito: yksi valintakortti, taso johdetaan verkkokaupasta (N-05), hosting-selite aina näkyvissä. */
+/** Ylläpito: yksi valintakortti, taso johdetaan verkkokaupasta (N-05). Hosting-selite poistettu omistajan pyynnöstä (OP-34). */
 export function CareSection({ selection, dispatch, disabled, notices, number, surface, children }: SectionProps & { number?: number; surface?: 'hades'; children?: ReactNode }) {
   const shop = selection.website.shop
   return (
-    <SectionBlock id="osio-yllapito" number={number} title={t.sections.care.title} help={t.sections.care.help} surface={surface}>
+    <SectionBlock id="osio-yllapito" number={number} title={t.sections.care.title} surface={surface}>
       <ChoiceCard
         type="checkbox"
         name="yllapito"
@@ -349,9 +347,6 @@ export function CareSection({ selection, dispatch, disabled, notices, number, su
         </MoreInfo>
       </div>
       <AreaNotices notices={notices} area="care" dispatch={dispatch} />
-      <p className={styles.infoLine}>
-        <Icon name="info" size={18} /> {t.sections.care.noCare}
-      </p>
       {children}
     </SectionBlock>
   )

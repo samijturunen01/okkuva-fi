@@ -9,10 +9,10 @@ import type { AppRouteDef } from './registry'
 
 const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
 
-/** Ruudunlukijalle ilmoitettava sivun nimi ("Vaihe 3/4: Kokoa paketti – Kunnon boosti"). */
+/** Ruudunlukijalle ilmoitettava sivun nimi ("Vaihe 2/3: Kokoa paketti – …"); vaiheet Palvelu · Kokoa · Varaa (OP-33). */
 export function announcementFor(route: AppRouteDef): string {
   const name = route.title.split(' | ')[0]
-  return route.step && route.step > 1 ? `Vaihe ${route.step}/4: ${name}` : name
+  return route.step && route.step > 1 ? `Vaihe ${route.step}/3: ${name}` : name
 }
 
 /**

@@ -6,7 +6,7 @@ import { encodeSelection, OPEN_TARGETS, type OpenTarget } from '../../domain/sel
 import { formatEuros, spokenEuros } from '../../domain/pricing/money'
 import type { PriceBreakdown } from '../../domain/pricing/price'
 import type { BundleStatus as Bundle, SelectionError } from '../../domain/selection/validate'
-import { boostIntro } from '../../content/copy/boost'
+import { boostInfo } from '../../content/copy/boost'
 import { PATH_NAMES, PATH_SLUGS, noscript } from '../../content/copy/common'
 import { configuratorCopy as t } from '../../content/copy/configurator'
 import { hadesInfo } from '../../content/copy/hades'
@@ -26,12 +26,13 @@ import { Sheet } from '../../ui/Sheet'
 import { ReferenceShowcase } from '../references/ReferenceShowcase'
 import { CrossSell } from '../shared/CrossSell'
 import { PriceBreakdownView } from '../shared/PriceBreakdown'
+import { BoostMoreInfo } from './ServiceInfo'
 import { AreaNotices, AddonsSection, CareSection, CollabSection, PaymentsBlock, UgcSection, WebsiteTypeSection } from './sections'
 import styles from './Configurator.module.css'
 
-/** Polun pääsivun johdanto (OP-32: Okkuvan ja Hadesin kokoamissivu on myös palvelun esittely). */
-const LEAD: Partial<Record<PathId, string>> = { okkuva: okkuvaInfo.lead, hades: hadesInfo.lead }
-const REFERENCES_COPY: Record<PathId, { heading: string; intro: string }> = { okkuva: okkuvaInfo.references, hades: hadesInfo.references, boost: boostIntro.references }
+/** Polun pääsivun johdanto (OP-32, OP-33: kokoamissivu on myös palvelun esittely). */
+const LEAD: Record<PathId, string> = { okkuva: okkuvaInfo.lead, hades: hadesInfo.lead, boost: boostInfo.lead }
+const REFERENCES_COPY: Record<PathId, { heading: string; intro: string }> = { okkuva: okkuvaInfo.references, hades: hadesInfo.references, boost: boostInfo.references }
 
 const OPEN_SECTION: Record<OpenTarget, string> = { sivut: 'osio-sivut', lisat: 'osio-lisat', yllapito: 'osio-yllapito', ugc: 'osio-ugc', yhteistyo: 'osio-yhteistyo' }
 
@@ -267,21 +268,13 @@ export default function ConfiguratorPage({ route }: PageProps) {
         </div>
       </noscript>
       <div className={styles.head}>
-        <Link to={t.backHref[path]} className={styles.back}>
+        <Link to={'/'} className={styles.back}>
           <Icon name="arrow-left" size={16} /> {t.back[path]}
         </Link>
-        {LEAD[path] && <p className="eyebrow">{t.eyebrow[path]}</p>}
+        <p className="eyebrow">{t.eyebrow[path]}</p>
         <h1>{t.title[path]}</h1>
-        {LEAD[path] ? (
-          <>
-            <p className={`lead ${styles.lead}`}>{LEAD[path]}</p>
-            <p className={styles.guideLine}>
-              <Icon name="info" size={16} /> {t.guide}
-            </p>
-          </>
-        ) : (
-          <p className="lead">{t.guide}</p>
-        )}
+        <p className={`lead ${styles.lead}`}>{LEAD[path]}</p>
+        {path === 'boost' && <BoostMoreInfo />}
       </div>
 
       <div className={styles.layout}>
@@ -345,7 +338,7 @@ export default function ConfiguratorPage({ route }: PageProps) {
           )}
 
           <div className={styles.actions}>
-            <Link to={t.backHref[path]} className={styles.backButton}>
+            <Link to={'/'} className={styles.backButton}>
               <Icon name="arrow-left" size={18} /> {t.backButton}
             </Link>
             <Button onClick={proceed} arrow disabled={disabled}>

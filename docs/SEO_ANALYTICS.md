@@ -126,11 +126,11 @@ Esikatselubuild (`SITE_MODE=preview`, github.io-projektiosoite ennen julkaisua):
 |---|---|---|
 | `page_view` | `page` (reitin `analyticsName`, **ei kyselyä**), `step` | reitinvaihto |
 | `home_view` | – | etusivun katselu (A: `landingPath`) |
-| `path_select` | `path`, `source: home \| intro \| crosssell \| direct` | palvelupolun valinta |
-| `step_enter` | `path`, `step: 2 \| 3 \| 4` | eteneminen vaiheisiin 2, 3 ja 4 |
+| `path_select` | `path`, `source: home \| crosssell \| direct` | palvelupolun valinta |
+| `step_enter` | `path`, `step: 2 \| 3` | eteneminen vaiheisiin 2 (kokoa) ja 3 (varaa) – OP-33 |
 | `service_toggle` | `path`, `service: website-type \| ugc \| collab-interview \| collab-destination \| care`, `action: add \| remove \| change`, `value` (luetteloarvo, esim. `multi-page`, `3`) | palvelun valinta (A: lopullinen valinta) |
 | `addon_change` | `path`, `addon: booking \| shop \| analytics \| languages \| pay-card \| pay-bank \| ugc-daniel \| ugc-ad-rights \| collab-rights`, `quantity` | lisäpalvelun valinta |
-| `bundle_switch` | `from: okkuva \| hades`, `trigger: crosssell \| intro \| invalid-bundle` | bundleen siirtyminen (A: `pathSwitches`) |
+| `bundle_switch` | `from: okkuva \| hades`, `trigger: crosssell \| invalid-bundle` | bundleen siirtyminen (A: `pathSwitches`) |
 | `bundle_discount` | `active: true \| false` | bundle-alennuksen aktivoituminen / poistuminen |
 | `bundle_invalid_action` | `action: add-okkuva \| add-website \| switch-hades \| switch-okkuva \| undo` | OP-17-tilanteen ratkaisu |
 | `slot_select` | `weekday` (1–6), `hour` (8–18) – **ei päivämäärää** | ajan valinta |

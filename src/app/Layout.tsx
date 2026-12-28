@@ -5,25 +5,24 @@ import { Main } from '../core/a11y/landmarks'
 import { PageViewTracker } from '../core/analytics/PageViewTracker'
 import type { AppRouteDef } from '../core/routing/registry'
 import { isPreview } from '../core/runtime'
-import { CONFIGURE_PATHS, HAS_INTRO, PATH_NAMES, PATH_SLUGS, STEP_LABELS, footer } from '../content/copy/common'
+import { PATH_NAMES, PATH_SLUGS, STEP_LABELS, footer } from '../content/copy/common'
 import { JointMark } from '../ui/Brand'
 import { ProgressSteps, type ProgressStep } from '../ui/ProgressSteps'
 import styles from './Layout.module.css'
 
 /**
- * Etenemispalkin vaiheet reitin perusteella (TP-30): palkki vaiheissa 2–4 ja kiitossivulla.
- * Okkuvalla ja Hadesilla ei ole esittelyvaihetta (OP-32) → vaiheet Palvelu · Kokoa · Varaa.
+ * Etenemispalkin vaiheet reitin perusteella (TP-30): palkki kokoamis- ja yhteenvetosivulla sekä
+ * kiitossivulla. Vaiheet Palvelu · Kokoa · Varaa (OP-32, OP-33: ei esittelyvaihetta).
  */
 export function stepsFor(route: AppRouteDef, receiptPath?: keyof typeof PATH_SLUGS): ProgressStep[] | null {
   const success = route.id === 'success'
   if (!success && (!route.pathId || !route.step || route.step < 2)) return null
   const pathId = route.pathId ?? receiptPath
-  const current = success ? 5 : (route.step as number)
+  const current = success ? STEP_LABELS.length + 1 : (route.step as number)
   const slug = pathId ? PATH_SLUGS[pathId] : '/'
-  const targets = ['/', slug, pathId ? CONFIGURE_PATHS[pathId] : '/', `${slug}/yhteenveto`]
-  return STEP_LABELS.flatMap((label, i) => {
+  const targets = ['/', slug, `${slug}/yhteenveto`]
+  return STEP_LABELS.map((label, i) => {
     const n = i + 1
-    if (n === 2 && pathId && !HAS_INTRO[pathId]) return []
     const status = n < current ? 'done' : n === current ? 'current' : 'upcoming'
     return {
       label,

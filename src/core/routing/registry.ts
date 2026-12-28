@@ -6,7 +6,8 @@
 import type { PathId } from '../../domain/catalog/types'
 
 export type Theme = 'duo' | 'okkuva' | 'hades'
-export type Step = 1 | 2 | 3 | 4
+/** Ostopolun vaihe: 1 palvelu (etusivu), 2 kokoa, 3 varaa (OP-33). */
+export type Step = 1 | 2 | 3
 
 export interface JsonLdContext {
   url: string
@@ -26,7 +27,7 @@ export interface AppRouteDef {
   theme: Theme
   /** Ostopolun polku. */
   pathId?: PathId
-  /** Ostopolun vaihe 1–4. */
+  /** Ostopolun vaihe 1–3. */
   step?: Step
   /** Vaihesuoja (STATE_MANAGEMENT.md §6.2). */
   guard?: 'validSelection' | 'receipt'

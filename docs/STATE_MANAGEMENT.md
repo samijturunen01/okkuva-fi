@@ -204,7 +204,7 @@ Suojat ajetaan **palautuksen jälkeen** (§7), koska valinnat tulevat sessionSto
 
 ### 6.4 Siirtymät, fokus ja vieritys
 
-- Uusi sivu (`push`): vieritys ylös, fokus H1:een, Starterin `RouteAnnouncer` ilmoittaa sivun nimen ("Vaihe 3/4: Kokoa paketti – Kunnon boosti").
+- Uusi sivu (`push`): vieritys ylös, fokus H1:een, Starterin `RouteAnnouncer` ilmoittaa sivun nimen ("Vaihe 2/3: Kokoa Kunnon boosti"; OP-33).
 - Takaisin/eteenpäin (`pop`): vierityskohta palautetaan (Starterin `scroll-plan`).
 - `avaa`-parametri: vieritys kohdeosioon ja fokus osion otsikkoon.
 - Teema vaihdetaan `document.documentElement.dataset.theme`-arvolla View Transitionin sisällä ([DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) §8).

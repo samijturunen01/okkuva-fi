@@ -258,7 +258,7 @@ Tyhjä tila: "Et ole vielä valinnut palveluita. Valitse vasemmalta – hinta p�
 
 ### 6.9 Etenemispalkki
 
-Neljä vaihetta: 1 Palvelu · 2 Tutustu · 3 Kokoa · 4 Varaa. Valmis vaihe: täytetty ympyrä + valintamerkki, linkki. Nykyinen: korostettu reunus + `aria-current="step"`. Tuleva: ohut reunus, ei linkkiä. Vaiheen 1 kohdalla valitun polun nimi ("Kunnon boosti – vaihda"). Mobiilissa tiivis muoto: "Vaihe 3/4 · Kokoa paketti" + neljän pisteen rivi.
+Kolme vaihetta (OP-32, OP-33): 1 Palvelu · 2 Kokoa · 3 Varaa. Valmis vaihe: täytetty ympyrä + valintamerkki, linkki. Nykyinen: korostettu reunus + `aria-current="step"`. Tuleva: ohut reunus, ei linkkiä. Vaiheen 1 kohdalla valitun polun nimi ("Kunnon boosti – vaihda"). Mobiilissa tiivis muoto: "Vaihe 2/3 · Kokoa" + kolmen pisteen rivi.
 
 ### 6.10 Kalenteri
 

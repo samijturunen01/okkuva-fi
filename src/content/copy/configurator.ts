@@ -5,11 +5,8 @@ import type { PathId } from '../../domain/catalog/types'
 
 export const configuratorCopy = {
   title: { okkuva: 'Kokoa digimarkkinointipaketti', hades: 'Kokoa verkkosivupaketti', boost: 'Kokoa Kunnon boosti' } satisfies Record<PathId, string>,
-  back: { okkuva: 'Kaikki palvelut', hades: 'Kaikki palvelut', boost: 'Kunnon boosti' } satisfies Record<PathId, string>,
-  /** Takaisin-linkin kohde: Okkuvalla ja Hadesilla etusivu (ei esittelysivua, OP-32). */
-  backHref: { okkuva: '/', hades: '/', boost: '/kunnon-boosti' } satisfies Record<PathId, string>,
+  back: { okkuva: 'Kaikki palvelut', hades: 'Kaikki palvelut', boost: 'Kaikki palvelut' } satisfies Record<PathId, string>,
   eyebrow: { okkuva: 'Okkuva · Digimarkkinointi', hades: 'Hades Design · Verkkosivut', boost: 'Okkuva × Hades Design' } satisfies Record<PathId, string>,
-  guide: 'Valitse palvelut – hinta päivittyy heti. Kaikki hinnat + alv.',
   continue: 'Jatka yhteenvetoon',
   backButton: 'Takaisin',
   clear: 'Tyhjennä valinnat',
@@ -18,7 +15,7 @@ export const configuratorCopy = {
   oneTimeShort: 'kertaluonteinen',
   noscriptTitle: 'Palvelukonfiguraattori tarvitsee JavaScriptin.',
   sections: {
-    ugc: { title: 'UGC-markkinointi', help: 'Valitse videomäärä. Oletuksena yrityksesi edustaja esiintyy videoilla.', none: 'Ei videoita', other: 'Muu määrä? Kerro palaverissa.' },
+    ugc: { title: 'UGC-markkinointi', none: 'Ei videoita' },
     ugcAddons: { title: 'UGC-lisäpalvelut', help: 'Valitse, kuinka monessa videossa Daniel esiintyy ja kuinka monelle videolle haluat mainosoikeudet.' },
     collab: {
       title: 'Kaupallinen yhteistyö',
@@ -27,20 +24,17 @@ export const configuratorCopy = {
       destinationText: 'Daniel esittelee kohteesi, esimerkiksi matkailu- tai kulttuurikohteen.',
       perVideo: 'Aloitusmaksu / video',
       rights: 'Rinnakkaisjulkaisu- ja mainosoikeudet 6 kk',
-      more: 'Useampi video samaa tyyppiä? Kerro palaverissa.',
       howTitle: 'Näin lisälaskutus muodostuu',
     },
-    website: { title: 'Verkkosivujen tyyppi', help: 'Valitse yksi. Pakollinen.', remove: 'Poista verkkosivupalvelut' },
-    addons: { title: 'Lisäpalvelut', help: 'Valitse tarvitsemasi – voit valita useita.' },
+    website: { title: 'Verkkosivujen tyyppi', remove: 'Poista verkkosivupalvelut' },
+    addons: { title: 'Lisäpalvelut' },
     languages: { label: 'Monikielisyys – lisäkielet', unit: 'sis. käännökset', max: 'Enintään 10 lisäkieltä' },
     payments: { title: 'Verkkokaupan maksutavat', help: 'Korttimaksut on valittu oletuksena (0 €/kk). Voit valita molemmat.', fees: 'Maksupalveluntarjoajan tapahtumakohtaiset kulut ilmoitetaan erikseen.' },
     care: {
       title: 'Ylläpito',
-      help: 'Valinnainen kuukausipalvelu – suosittelemme sitä, jotta sivusi pysyvät ajan tasalla.',
       card: 'Ylläpito ja automaattiset Facebook-päivitykset',
       cardShop: 'Ylläpito ja automaattiset Facebook-päivitykset – sisältää verkkokaupan',
       recommended: 'Suositeltu',
-      noCare: 'Ilman ylläpitoa hosting sovitaan erikseen, eikä se sisälly laskettuun hintaan. Verkkotunnuksen maksat itse.',
     },
     monthly: { title: 'Kuukausipalvelut', help: 'Kuukausimaksuihin ei koske Kunnon boosti -alennus.' },
     okkuvaPanel: 'Digimarkkinointi · Okkuva',

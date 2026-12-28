@@ -1,6 +1,6 @@
-# UX-kulku – nelivaiheinen ostopolku
+# UX-kulku – ostopolku (kolme vaihetta, OP-33)
 
-> Phase 2 · 14.12.2026 · tila: **ehdotus** · korjattu 14.12.2026 (OP-30 etusivu §2, OP-31 TALOS-esittely §3.2) ja 28.12.2026 (OP-32: Okkuvan ja Hadesin esittelysivut poistettu, §3). Vaatimukset: [REQUIREMENTS.md](REQUIREMENTS.md) §3, §7–§8. Wireframet: [WIREFRAMES.md](WIREFRAMES.md). Tila ja historia: [STATE_MANAGEMENT.md](STATE_MANAGEMENT.md). Komponentit: [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) §6.
+> Phase 2 · 14.12.2026 · tila: **ehdotus** · korjattu 14.12.2026 (OP-30 etusivu §2, OP-31 TALOS-esittely §3.2) ja 28.12.2026 (OP-32, OP-33: kaikki esittelysivut poistettu, §3; vaiheet Palvelu · Kokoa · Varaa). Vaatimukset: [REQUIREMENTS.md](REQUIREMENTS.md) §3, §7–§8. Wireframet: [WIREFRAMES.md](WIREFRAMES.md). Tila ja historia: [STATE_MANAGEMENT.md](STATE_MANAGEMENT.md). Komponentit: [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) §6.
 
 ## 1. Yleiskuva
 
@@ -44,7 +44,7 @@ Ei: navigaatiovalikkoa, ylimääräisiä sisältöosioita, henkilöbrändisisäl
 
 ## 3. Vaihe 2 – Palveluihin tutustuminen
 
-> **OP-32 (28.12.2026):** §3.1 ja §3.2 eivät ole enää omia sivujaan. Okkuvan ja Hadesin polku on Palvelu → Kokoa → Varaa; kokoamissivu on osoitteessa `/digimarkkinointi` / `/verkkosivut` ja sisältää näiden osioiden tiedot valintojen yhteydessä ("Mitä saat" valinnan jälkeen, "Lisätietoja"-dialogit, Hadesin ylläpito-osiossa TALOS-dialogi). Työnäytteet ja Kunnon boosti -kortti ovat kokoamissivulla valintojen alla koko levyisinä. Vain Kunnon boostilla (§3.3) on erillinen esittelyvaihe. Alla oleva teksti säilyy sisällön lähteenä.
+> **OP-32 (28.12.2026):** §3.1 ja §3.2 eivät ole enää omia sivujaan. Okkuvan ja Hadesin polku on Palvelu → Kokoa → Varaa; kokoamissivu on osoitteessa `/digimarkkinointi` / `/verkkosivut` ja sisältää näiden osioiden tiedot valintojen yhteydessä ("Mitä saat" valinnan jälkeen, "Lisätietoja"-dialogit, Hadesin ylläpito-osiossa TALOS-dialogi). Työnäytteet ja Kunnon boosti -kortti ovat kokoamissivulla valintojen alla koko levyisinä. **OP-33:** myös Kunnon boostin esittely (§3.3) on poistettu omana sivunaan – `/kunnon-boosti` on kokoamissivu, ja §3.3:n sisältö on "Lisätietoja Kunnon boostista" -dialogissa. Ostopolku on kolmivaiheinen: Palvelu · Kokoa · Varaa. Alla oleva teksti säilyy sisällön lähteenä.
 
 Kaikissa kolmessa: etenemispalkki (vaihe 2), "← Kaikki palvelut", yksi ensisijainen toiminto "Kokoa paketti" (näkyy johdannossa ja sivun lopussa; mobiilissa lisäksi kiinteä alapalkki, kun johdannon painike on vieritetty pois näkyvistä).
 
