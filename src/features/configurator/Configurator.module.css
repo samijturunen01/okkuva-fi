@@ -4,6 +4,7 @@
 
 .head {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: var(--sp-3);
   padding-block: var(--sp-3) var(--sp-6);
@@ -11,6 +12,19 @@
 
 .lead {
   max-width: 68ch;
+}
+
+/* "Kokoa digimarkkinointipaketti": pitkä yhdyssana ei mahdu 360 px:n näytölle H1-koossa (32 px ≈ 344 px
+   leveä sana, tilaa 328 px) → kapealla pienempi koko ja varalla katkaisu, ei vaakavieritystä. */
+.head h1 {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .head h1 {
+    font-size: 1.75rem;
+  }
 }
 
 .guideLine {
