@@ -4,6 +4,7 @@ import { boostSaving } from '../../domain/pricing/price'
 import { restingItems } from '../../domain/selection/describe'
 import type { Selection } from '../../domain/selection/types'
 import { crossSellCopy as t } from '../../content/copy/pricing'
+import { HadesLockup, OkkuvaLogo } from '../../ui/Brand'
 import { Icon } from '../../ui/Icon'
 import styles from './Shared.module.css'
 
@@ -17,9 +18,14 @@ export function CrossSell({ from, selection, onSwitch, href }: { from: 'okkuva' 
   const content = from === 'okkuva' ? t.okkuva : t.hades
   return (
     <aside className={styles.crossSell} aria-labelledby={`ristiinmyynti-${from}`}>
+      {/* Brändipinnat logoineen (koriste – nimi on jo yläotsikossa "Okkuva × Hades Design"). */}
       <div className={styles.crossSplit} aria-hidden="true">
-        <span data-surface="okkuva" />
-        <span data-surface="hades" />
+        <span data-surface="okkuva">
+          <OkkuvaLogo width={96} alt="" />
+        </span>
+        <span data-surface="hades">
+          <HadesLockup size={26} className={styles.crossHades} />
+        </span>
       </div>
       <div className={styles.crossBody}>
         <p className="eyebrow">Kunnon boosti · Okkuva × Hades Design</p>
