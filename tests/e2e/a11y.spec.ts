@@ -63,6 +63,29 @@ test('axe: yhteenveto – kalenteri valittu, lomakevirheet, kiitossivu', async (
   await axe(page, 'kiitos')
 })
 
+test('axe: palvelutietojen dialogit (OP-32) auki; Esc sulkee ja fokus palaa', async ({ page }) => {
+  await page.goto('/digimarkkinointi?v=1&ugc=3&haastattelu=1')
+  await expect(page.locator('#tiedot-ugc')).toBeVisible()
+  await expect(page.locator('#tiedot-collab')).toBeVisible()
+  await axe(page, 'Okkuva: valintojen tiedot näkyvissä')
+  for (const name of [/^Lisätietoja\W+UGC-markkinointi$/, /^Lisätietoja\W+Kaupallinen yhteistyö$/]) {
+    const button = page.getByRole('button', { name })
+    await button.click()
+    await expect(page.getByRole('dialog')).toBeVisible()
+    await axe(page, String(name))
+    await page.keyboard.press('Escape')
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+    await expect(button).toBeFocused()
+  }
+  await page.goto('/verkkosivut')
+  const talos = page.getByRole('button', { name: 'Lisätietoja automaattisista Facebook-päivityksistä' })
+  await talos.click()
+  await expect(page.getByRole('dialog', { name: 'Automaattiset päivitykset Facebookista' })).toBeVisible()
+  await axe(page, 'TALOS-dialogi')
+  await page.keyboard.press('Escape')
+  await expect(talos).toBeFocused()
+})
+
 test('axe: mobiilin hintaerittely (bottom sheet) auki; Esc sulkee ja fokus palaa', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/kunnon-boosti/valitse?v=1&sivut=moni&kauppa=1&ugc=3')
@@ -88,7 +111,7 @@ test('näppäimistö: palvelukortti, valinta välilyönnillä, kalenteri nuolill
   await page.keyboard.press('Enter')
   await expect(page).toHaveURL(/\/digimarkkinointi$/)
 
-  await page.goto('/digimarkkinointi/valitse')
+  await page.goto('/digimarkkinointi')
   await page.getByRole('radio', { name: /^Ei videoita/ }).focus()
   await page.keyboard.press('ArrowDown')
   await expect(page.getByRole('radio', { name: /^1 video/ })).toBeChecked()

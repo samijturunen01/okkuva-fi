@@ -5,7 +5,7 @@
 export const home = {
   title: 'Mitä yrityksesi tarvitsee seuraavaksi?',
   lead: 'Valitse palvelu, kokoa paketti ja näe hinta heti. Palaveri on maksuton ja sitoumukseton.',
-  guide: ['Valitse palvelu', 'Tutustu', 'Kokoa paketti', 'Varaa palaveri'],
+  guide: ['Valitse palvelu', 'Kokoa paketti', 'Varaa palaveri'],
   portalsLabel: 'Palvelut',
   portals: {
     okkuva: {
@@ -13,14 +13,14 @@ export const home = {
       title: 'Digimarkkinointi',
       description: 'UGC-videot yrityksesi kanaviin ja kaupalliset yhteistyöt Danielin somekanavilla.',
       chips: ['UGC-markkinointi', 'Kaupallinen yhteistyö'],
-      cta: 'Tutustu digimarkkinointiin',
+      cta: 'Kokoa digimarkkinointipaketti',
     },
     hades: {
       eyebrow: 'Hades Design',
       title: 'Verkkosivut',
       description: 'Myyntiä tukevat verkkosivut, jotka päivittyvät Facebookista.',
       chips: ['Yksi- tai monisivuiset', 'Päivittyy Facebook-julkaisuista'],
-      cta: 'Tutustu verkkosivuihin',
+      cta: 'Kokoa verkkosivupaketti',
     },
     boost: {
       eyebrow: 'Okkuva × Hades Design',

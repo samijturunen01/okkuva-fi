@@ -143,10 +143,10 @@ flowchart TB
 | Reitti | Näkymä | Vaihe | Teema | Indeksoitava |
 |---|---|---|---|---|
 | `/` | Etusivu | 1 | duo | kyllä |
-| `/digimarkkinointi` | Okkuvan palvelut | 2 | okkuva | kyllä |
-| `/verkkosivut` | Hades Designin palvelut | 2 | hades | kyllä |
-| `/kunnon-boosti` | Kunnon boosti | 2 | duo (+ brändipinnat) | kyllä |
-| `/digimarkkinointi/valitse` · `/verkkosivut/valitse` · `/kunnon-boosti/valitse` | Konfiguraattori | 3 | polun teema | ei |
+| `/digimarkkinointi` | Okkuvan konfiguraattori (palvelusivu, OP-32) | 3 | okkuva | kyllä |
+| `/verkkosivut` | Hades Designin konfiguraattori (palvelusivu, OP-32) | 3 | hades | kyllä |
+| `/kunnon-boosti` | Kunnon boosti -esittely | 2 | duo (+ brändipinnat) | kyllä |
+| `/kunnon-boosti/valitse` | Kunnon boosti -konfiguraattori | 3 | duo | ei |
 | `/digimarkkinointi/yhteenveto` · `/verkkosivut/yhteenveto` · `/kunnon-boosti/yhteenveto` | Yhteenveto + palaveripyyntö | 4 | polun teema | ei |
 | `/kiitos` | Onnistumisnäkymä | – | polun teema (kuitista) / duo | ei |
 | `/yhteydenotto` | Muu yhteydenotto | – | duo | kyllä |

@@ -10,12 +10,14 @@ import styles from './Talos.module.css'
  * järjestettynä listana (julkaisu → tunnistus → aukioloaikaosio päivittyy), ENNEN | NYT taulukkona
  * (ei pelkkä väri, WCAG 1.4.1), mitä voi päivittyä, hyödyt ja "sisältyy ylläpitoon". Staattinen
  * lopputila – rakenne valmis myöhempää animaatiota varten. Ei upotusvertailua.
+ * Näytetään kokoamissivun ylläpito-osion "Lisätietoja"-dialogissa (OP-32); dialogin otsikko korvaa
+ * yläotsikon (inDialog).
  */
-export function TalosExplainer() {
+export function TalosExplainer({ inDialog = false }: { inDialog?: boolean }) {
   const care = `${t.careLine}: ${formatEuros(CATALOG.items['care-site'].unitCents)}/kk + alv, verkkokaupan kanssa ${formatEuros(CATALOG.items['care-shop'].unitCents)}/kk + alv.`
   return (
-    <section className={styles.talos} aria-labelledby="talos-otsikko" id="automaattiset-paivitykset">
-      <p className={styles.eyebrow}>{t.eyebrow}</p>
+    <section className={styles.talos} aria-labelledby="talos-otsikko" id="automaattiset-paivitykset" data-in-dialog={inDialog || undefined}>
+      {!inDialog && <p className={styles.eyebrow}>{t.eyebrow}</p>}
       <h2 id="talos-otsikko" className={styles.heading}>
         {t.headingFirst} <em>{t.headingSecond}</em>
       </h2>

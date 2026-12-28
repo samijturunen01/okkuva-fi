@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef, type Dispatch, type ReactNode } from 'react'
 import { useLocation, useNavigate } from 'react-router'
+import { CONFIGURE_PATHS } from '../content/copy/common'
 import { CATALOG } from '../domain/catalog/catalog'
 import type { PathId } from '../domain/catalog/types'
 import { encodeSelection } from '../domain/selection/codec'
@@ -141,8 +142,6 @@ export interface PathSwitchState {
   trigger: 'crosssell' | 'intro' | 'invalid-bundle'
 }
 
-const SLUGS: Record<PathId, string> = { okkuva: '/digimarkkinointi', hades: '/verkkosivut', boost: '/kunnon-boosti' }
-
 /**
  * Polunvaihto on aina käyttäjän nimenomainen toiminto (§4.1): navigate(push) + aktivoituvat ja
  * lepäämään jäävät valinnat navigaatiotilana; alkuperämetatiedon polunvaihtolaskuri kasvaa.
@@ -163,7 +162,7 @@ export function usePathSwitch() {
       }
       const q = encodeSelection(state.selection, to)
       const nav: PathSwitchState = { switchedFrom: from, activated: diff.activated.map((i) => i.label), parked: diff.parked.map((i) => i.label), trigger }
-      navigate({ pathname: `${SLUGS[to]}/valitse`, search: q ? `?${q}` : '' }, { state: nav })
+      navigate({ pathname: CONFIGURE_PATHS[to], search: q ? `?${q}` : '' }, { state: nav })
     },
     [state.selection, store, navigate],
   )

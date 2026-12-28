@@ -368,3 +368,10 @@
   box-shadow: inset 0 0 0 1.5px var(--selected-border);
   font-weight: 700;
 }
+
+/* Dialogissa (ylläpito-osion "Lisätietoja") ei sisäkkäistä korttia: dialogi on jo kehys. */
+.talos[data-in-dialog] {
+  padding: var(--sp-2) 0 0;
+  background: transparent;
+  box-shadow: none;
+}

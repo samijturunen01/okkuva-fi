@@ -98,9 +98,9 @@ Backend korvataan `page.route(FORM_ENDPOINT)`-vastaajalla, joka validoi pyynnön
 
 **E2E-O1 – Okkuva (digimarkkinointi)**
 1. `/` → kolme palvelukokonaisuutta allekkain järjestyksessä Okkuva, Hades Design, Kunnon boosti (sama vasen reuna ja leveys, kasvavat yläreunat), referenssit vasta niiden jälkeen; ei `nav`-valikkoa.
-2. Okkuva-kortti → `/digimarkkinointi`, H1 saa fokuksen, etenemispalkki vaihe 2.
-3. "Valitse UGC-videot" → `/digimarkkinointi/valitse?avaa=ugc`; **mitään ei ole valittu**, yhteenveto tyhjä, UGC-osio näkyvissä.
-4. 3 videota → 550 €; Daniel 2 → 650 €; mainosoikeudet 1 → **750 €** (P-U04); URL sisältää `ugc=3&daniel=2&mainosoikeudet=1`.
+2. Okkuva-kortti → `/digimarkkinointi` (kokoamissivu, OP-32), H1 saa fokuksen, etenemispalkki Palvelu · **Kokoa** · Varaa (ei "Tutustu").
+3. **Mitään ei ole valittu**, yhteenveto tyhjä.
+4. 3 videota → 550 € ja "Mitä saat" -tieto ilmestyy; "Lisätietoja: UGC-markkinointi" avaa dialogin (Kenelle, vertailutaulukko), Esc sulkee ja fokus palaa painikkeeseen; Daniel 2 → 650 €; mainosoikeudet 1 → **750 €** (P-U04); URL sisältää `ugc=3&daniel=2&mainosoikeudet=1`.
 5. Sivun päivitys → valinnat ja 750 € säilyvät.
 6. "Jatka yhteenvetoon" → `/digimarkkinointi/yhteenveto`: rivit, 750 € + alv, palaveri 30 min, ei alennusriviä.
 7. Kalenteri: ensimmäinen valittava päivä ti 15.12.2026; klo 9.00 → "9.00–9.30".
@@ -108,7 +108,7 @@ Backend korvataan `page.route(FORM_ENDPOINT)`-vastaajalla, joka validoi pyynnön
 9. `/kiitos`: pyydetty aika "ei vielä vahvistettu", maininta vahvistusviestistä ja Danielin Teams-kutsusta, pyyntötunniste; sessionStoragessa kuitti, valinnat tyhjät; "Palaa etusivulle" → `/`.
 
 **E2E-H1 – Hades Design (verkkosivut)**
-1. `/verkkosivut` → TALOS-pääviesti näkyy sanatarkasti; havainnollistuksessa kolme vaihetta järjestyksessä ja aukioloaikataulukossa sekä Ennen- että Nyt-arvot tekstinä (ma–pe 10–17 → 9–18, la 10–14 → 10–16); merkintä "Havainnollistava esimerkki"; sivulla ei tekstiä "upotus"; "Kokoa verkkosivupaketti".
+1. `/verkkosivut` (kokoamissivu, OP-32) → ylläpito-osion "Lisätietoja automaattisista Facebook-päivityksistä" avaa dialogin, jossa TALOS-pääviesti näkyy sanatarkasti; havainnollistuksessa kolme vaihetta järjestyksessä ja aukioloaikataulukossa sekä Ennen- että Nyt-arvot tekstinä (ma–pe 10–17 → 9–18, la 10–14 → 10–16); merkintä "Havainnollistava esimerkki"; dialogissa ei tekstiä "upotus"; sulkeminen palauttaa fokuksen painikkeeseen.
 2. Maksutavat eivät näy ennen verkkokauppaa.
 3. Monisivuiset (merkintä "Suosittu", ei esivalittu) → verkkokauppa → maksutavat ilmestyvät, kortti valittuna 0 €/kk → 2 lisäkieltä → verkkopankki.
 4. Ylläpito ennen verkkokauppaa = 30 €/kk; verkkokaupan kanssa 70 €/kk + ilmoitus `CARE_TIER_CHANGED` (aria-live).
@@ -128,9 +128,9 @@ Okkuva: 3 UGC → "Siirry Kunnon boostiin" → `/kunnon-boosti/valitse`, ilmoitu
 
 | ID | Skenaario | Odotettu |
 |---|---|---|
-| E2E-F01 | Bundlesta poistetaan UGC | alennus pois heti (1 500 €), varoitus + toiminnot, ei sivunvaihtoa; "Jatka" → virheyhteenveto; "Jatka pelkillä verkkosivuilla" → `/verkkosivut/valitse`, valinnat säilyvät (P-B10, P-B11) |
+| E2E-F01 | Bundlesta poistetaan UGC | alennus pois heti (1 500 €), varoitus + toiminnot, ei sivunvaihtoa; "Jatka" → virheyhteenveto; "Jatka pelkillä verkkosivuilla" → `/verkkosivut`, valinnat säilyvät (P-B10, P-B11) |
 | E2E-F02 | "Poista verkkosivupalvelut" + "Kumoa" | ryhmä tyhjenee, kumoa palauttaa kaiken; 10 s jälkeen kumoa katoaa |
-| E2E-F03 | Suora linkki `/verkkosivut/yhteenveto` tyhjällä tilalla | ohjaus `/verkkosivut/valitse`, virheyhteenveto saa fokuksen |
+| E2E-F03 | Suora linkki `/verkkosivut/yhteenveto` tyhjällä tilalla | ohjaus `/verkkosivut`, virheyhteenveto saa fokuksen |
 | E2E-F04 | Jaettu linkki `?v=1&ugc=2&kielet=99&tuntematon=1` | `ugc` pudotetaan, kielet 10, ilmoitus, ei kaatumista |
 | E2E-F05 | Tyhjä lomake lähetetään | virheyhteenveto (`role="alert"`, fokus, linkit kenttiin), `aria-invalid`; korjauksen jälkeen lähetys onnistuu |
 | E2E-F06 | Turnstile epäonnistuu (testiavain) | virheviesti, valinnat/aika/yhteystiedot säilyvät |

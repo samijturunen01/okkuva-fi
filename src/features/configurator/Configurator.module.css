@@ -9,6 +9,24 @@
   padding-block: var(--sp-3) var(--sp-6);
 }
 
+.lead {
+  max-width: 68ch;
+}
+
+.guideLine {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-small);
+  font-weight: 650;
+  color: var(--ink-2);
+}
+
+.guideLine svg {
+  flex: none;
+  color: var(--accent-text);
+}
+
 .back {
   display: inline-flex;
   align-items: center;
@@ -355,28 +373,6 @@
   color: var(--canvas);
 }
 
-/* Referenssit valintojen mukaan */
-.refs {
-  display: grid;
-  gap: var(--sp-4);
-}
-
-.refsTitle {
-  font-family: var(--f-ui) !important;
-  font-size: var(--fs-h3) !important;
-  font-weight: 750 !important;
-  font-style: normal !important;
-}
-
-.refGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: var(--sp-4);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
 /* Toiminnot */
 .actions {
   display: flex;
@@ -405,6 +401,18 @@
   display: flex;
   gap: var(--sp-3);
   margin-top: calc(-1 * var(--sp-4));
+}
+
+/* Valintojen alla koko levyisinä: työnäytteet ja Kunnon boosti (hintapaneeli ei tartu niihin). */
+.below {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-8);
+  padding-bottom: var(--sp-6);
+}
+
+.crossWrap {
+  min-width: 0;
 }
 
 /* Desktop: tarttuva hintapaneeli */

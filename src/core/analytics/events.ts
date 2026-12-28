@@ -6,7 +6,7 @@
 type Rule = readonly string[] | 'int' | 'bool'
 
 const PATHS = ['okkuva', 'hades', 'boost'] as const
-const PAGES = ['home', 'okkuva-intro', 'hades-intro', 'boost-intro', 'okkuva-configure', 'hades-configure', 'boost-configure', 'okkuva-summary', 'hades-summary', 'boost-summary', 'success', 'contact', 'privacy', 'design', 'not-found'] as const
+const PAGES = ['home', 'boost-intro', 'okkuva-configure', 'hades-configure', 'boost-configure', 'okkuva-summary', 'hades-summary', 'boost-summary', 'success', 'contact', 'privacy', 'design', 'not-found'] as const
 const BACKEND_CODES = ['BAD_REQUEST', 'SPAM_SUSPECTED', 'TURNSTILE_FAILED', 'RATE_LIMITED', 'VALIDATION', 'SELECTION_INVALID', 'SLOT_INVALID', 'PRICE_CHANGED', 'CATALOG_VERSION', 'QUOTA_EXCEEDED', 'IN_PROGRESS', 'MAIL_FAILED', 'SERVER_ERROR', 'CAPTCHA_UNAVAILABLE', 'UNCERTAIN'] as const
 
 export const EVENT_SCHEMA = {

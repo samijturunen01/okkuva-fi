@@ -6,11 +6,14 @@ import { encodeSelection, OPEN_TARGETS, type OpenTarget } from '../../domain/sel
 import { formatEuros, spokenEuros } from '../../domain/pricing/money'
 import type { PriceBreakdown } from '../../domain/pricing/price'
 import type { BundleStatus as Bundle, SelectionError } from '../../domain/selection/validate'
+import { boostIntro } from '../../content/copy/boost'
 import { PATH_NAMES, PATH_SLUGS, noscript } from '../../content/copy/common'
 import { configuratorCopy as t } from '../../content/copy/configurator'
+import { hadesInfo } from '../../content/copy/hades'
+import { okkuvaInfo } from '../../content/copy/okkuva'
 import { VALIDATION_TEXT, bundleCopy } from '../../content/copy/pricing'
 import { REFERENCES } from '../../content/references/references'
-import { forSelection, visible } from '../../content/references/filters'
+import { forPath, visible } from '../../content/references/filters'
 import { focusElement } from '../../core/a11y/focus'
 import { SITE_MODE } from '../../core/runtime'
 import { usePathSwitch, usePathView, useUrlMirror, type PathSwitchState } from '../../state/ConfiguratorProvider'
@@ -20,12 +23,15 @@ import { ErrorSummary, type SummaryError } from '../../ui/ErrorSummary'
 import { Icon } from '../../ui/Icon'
 import { Notice } from '../../ui/Notice'
 import { Sheet } from '../../ui/Sheet'
-import { SiteReferenceCard } from '../references/SiteReferenceCard'
-import { VideoCard } from '../references/VideoCard'
+import { ReferenceShowcase } from '../references/ReferenceShowcase'
 import { CrossSell } from '../shared/CrossSell'
 import { PriceBreakdownView } from '../shared/PriceBreakdown'
 import { AreaNotices, AddonsSection, CareSection, CollabSection, PaymentsBlock, UgcSection, WebsiteTypeSection } from './sections'
 import styles from './Configurator.module.css'
+
+/** Polun pääsivun johdanto (OP-32: Okkuvan ja Hadesin kokoamissivu on myös palvelun esittely). */
+const LEAD: Partial<Record<PathId, string>> = { okkuva: okkuvaInfo.lead, hades: hadesInfo.lead }
+const REFERENCES_COPY: Record<PathId, { heading: string; intro: string }> = { okkuva: okkuvaInfo.references, hades: hadesInfo.references, boost: boostIntro.references }
 
 const OPEN_SECTION: Record<OpenTarget, string> = { sivut: 'osio-sivut', lisat: 'osio-lisat', yllapito: 'osio-yllapito', ugc: 'osio-ugc', yhteistyo: 'osio-yhteistyo' }
 
@@ -184,7 +190,7 @@ export default function ConfiguratorPage({ route }: PageProps) {
   const disabled = !restored
   const nav = (location.state ?? {}) as Partial<PathSwitchState> & GuardState
   const [errors, setErrors] = useState<SummaryError[]>(() => (nav.guardErrors ? summaryErrors(nav.guardErrors.map((code) => ({ code }))) : []))
-  const refs = useMemo(() => forSelection(visible(REFERENCES, SITE_MODE), view.projected, path), [view.projected, path])
+  const refs = useMemo(() => forPath(visible(REFERENCES, SITE_MODE), path), [path])
 
   // Bundle on ollut voimassa → rikkoutuessa varoitus (OP-17). Ilmoitus, kun alennus palautuu (P-B12).
   // Johdetaan renderöinnissä edellisestä arvosta (ei efektiä).
@@ -261,11 +267,21 @@ export default function ConfiguratorPage({ route }: PageProps) {
         </div>
       </noscript>
       <div className={styles.head}>
-        <Link to={PATH_SLUGS[path]} className={styles.back}>
+        <Link to={t.backHref[path]} className={styles.back}>
           <Icon name="arrow-left" size={16} /> {t.back[path]}
         </Link>
+        {LEAD[path] && <p className="eyebrow">{t.eyebrow[path]}</p>}
         <h1>{t.title[path]}</h1>
-        <p className="lead">{t.guide}</p>
+        {LEAD[path] ? (
+          <>
+            <p className={`lead ${styles.lead}`}>{LEAD[path]}</p>
+            <p className={styles.guideLine}>
+              <Icon name="info" size={16} /> {t.guide}
+            </p>
+          </>
+        ) : (
+          <p className="lead">{t.guide}</p>
+        )}
       </div>
 
       <div className={styles.layout}>
@@ -328,23 +344,8 @@ export default function ConfiguratorPage({ route }: PageProps) {
             </>
           )}
 
-          {refs.length > 0 && (
-            <section className={styles.refs} aria-labelledby="valinta-referenssit">
-              <h2 id="valinta-referenssit" className={styles.refsTitle}>
-                {t.references}
-              </h2>
-              <ul className={styles.refGrid} role="list">
-                {refs.map((r) => (
-                  <li key={r.id}>{r.media.video ? <VideoCard reference={r} context={view.projected.collab.interview.selected || view.projected.collab.destination.selected ? 'kaupallinen-yhteistyo' : 'ugc'} /> : <SiteReferenceCard reference={r} />}</li>
-                ))}
-              </ul>
-            </section>
-          )}
-
-          {path !== 'boost' && <CrossSell from={path} selection={restored ? state.selection : undefined} onSwitch={() => switchPath(path, 'boost', 'crosssell')} />}
-
           <div className={styles.actions}>
-            <Link to={PATH_SLUGS[path]} className={styles.backButton}>
+            <Link to={t.backHref[path]} className={styles.backButton}>
               <Icon name="arrow-left" size={18} /> {t.backButton}
             </Link>
             <Button onClick={proceed} arrow disabled={disabled}>
@@ -374,6 +375,16 @@ export default function ConfiguratorPage({ route }: PageProps) {
             </Button>
           </div>
         </aside>
+      </div>
+
+      {/* Hintapaneeli tarttuu vain valintojen ajan; työnäytteet ja Kunnon boosti ovat sen alla koko levyisinä. */}
+      <div className={styles.below}>
+        <ReferenceShowcase groups={refs} heading={REFERENCES_COPY[path].heading} intro={REFERENCES_COPY[path].intro} id="tyonaytteet" context={path === 'okkuva' ? 'kaupallinen-yhteistyo' : null} />
+        {path !== 'boost' && (
+          <div className={styles.crossWrap}>
+            <CrossSell from={path} selection={restored ? state.selection : undefined} onSwitch={() => switchPath(path, 'boost', 'crosssell')} />
+          </div>
+        )}
       </div>
       <MobilePriceBar breakdown={breakdown} loading={!restored} onContinue={proceed} />
       <PriceAnnouncer breakdown={breakdown} restored={restored} />

@@ -104,6 +104,28 @@ test('mobiilin hintapalkki ei peitä viimeistä sisältöä eikä fokusoitua ele
   expect(hidden).toEqual([])
 })
 
+test('desktop: hintapaneeli tarttuu vain valintojen ajan; työnäytteet ja Kunnon boosti koko levyisinä (OP-32)', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  for (const path of ['/digimarkkinointi?v=1&ugc=3', '/verkkosivut?v=1&sivut=moni']) {
+    await page.goto(path)
+    await page.waitForLoadState('networkidle')
+    const refs = page.locator('#tyonaytteet')
+    await refs.scrollIntoViewIfNeeded()
+    await page.evaluate(() => window.scrollBy(0, 300))
+    const m = await page.evaluate(() => {
+      const box = (el: Element | null) => el?.getBoundingClientRect() ?? null
+      const aside = box(document.querySelector('aside[aria-label="Hintayhteenveto"]'))
+      const showcase = box(document.querySelector('#tyonaytteet'))
+      const cross = box(document.querySelector('aside[aria-labelledby^="ristiinmyynti-"]'))
+      const container = box(document.querySelector('main .container'))
+      return { asideBottom: aside?.bottom, showcaseTop: showcase?.top, showcaseWidth: showcase?.width, crossWidth: cross?.width, containerWidth: container?.width }
+    })
+    expect(m.asideBottom!, path).toBeLessThanOrEqual(m.showcaseTop! + 1)
+    expect(m.showcaseWidth!, path).toBeGreaterThan(m.containerWidth! * 0.9)
+    expect(m.crossWidth!, path).toBeGreaterThan(m.containerWidth! * 0.9)
+  }
+})
+
 test('vaiheessa 4 ei kiinteää alapalkkia (virtuaalinäppäimistö)', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/kunnon-boosti/yhteenveto?v=1&sivut=moni&kauppa=1&ugc=3')
@@ -117,7 +139,7 @@ test('valintakorttien otsikko ei valu hinnan päälle (pitkät yhdyssanat) 360�
   const overlaps: string[] = []
   for (const width of WIDTHS) {
     await page.setViewportSize({ width, height: 900 })
-    for (const path of ['/kunnon-boosti/valitse', '/verkkosivut/valitse?v=1&sivut=moni&kauppa=1', '/digimarkkinointi/valitse?v=1&ugc=3']) {
+    for (const path of ['/kunnon-boosti/valitse', '/verkkosivut?v=1&sivut=moni&kauppa=1', '/digimarkkinointi?v=1&ugc=3']) {
       await page.goto(path)
       await page.waitForLoadState('networkidle')
       const found = await page.evaluate(() =>

@@ -6,7 +6,7 @@ import { ugcPackageEconomics } from '../../domain/pricing/price'
 import type { Selection } from '../../domain/selection/types'
 import { RECOMMENDED } from '../../content/copy/common'
 import { configuratorCopy as t } from '../../content/copy/configurator'
-import { hadesIntro } from '../../content/copy/hades'
+import { hadesInfo } from '../../content/copy/hades'
 import type { Action, UiNotice } from '../../state/reducer'
 import { Badge } from '../../ui/Badge'
 import { ChoiceCard } from '../../ui/ChoiceCard'
@@ -16,6 +16,8 @@ import { QuantityStepper } from '../../ui/QuantityStepper'
 import { AreaNotices } from '../shared/AreaNotices'
 export { AreaNotices }
 import { ViewsCalculator } from '../shared/ViewsCalculator'
+import { CollabPricingNotes, MoreInfo, OkkuvaMoreInfo, SelectedInfo } from './ServiceInfo'
+import { TalosExplainer } from './TalosExplainer'
 import styles from './Configurator.module.css'
 
 const i = CATALOG.items
@@ -79,7 +81,7 @@ export function UgcSection({ selection, dispatch, disabled, notices, number, inv
   const videos = selection.ugc.videos
   const options: UgcVideoCount[] = [0, 1, 3, 5]
   return (
-    <SectionBlock id="osio-ugc" number={number} title={t.sections.ugc.title} help={t.sections.ugc.help} invalid={invalid} errorText={errorText}>
+    <SectionBlock id="osio-ugc" number={number} title={t.sections.ugc.title} help={t.sections.ugc.help} invalid={invalid} errorText={errorText} actions={<OkkuvaMoreInfo service="ugc" />}>
       <fieldset className={styles.fieldset} aria-describedby={invalid ? 'osio-ugc-virhe' : undefined}>
         <legend className="sr-only">UGC-videoiden määrä</legend>
         <div className={styles.grid2}>
@@ -123,6 +125,7 @@ export function UgcSection({ selection, dispatch, disabled, notices, number, inv
         </div>
       </fieldset>
       <p className={styles.hint}>{t.sections.ugc.other}</p>
+      {videos > 0 && <SelectedInfo service="ugc" />}
       {videos > 0 && (
         <div className={styles.subBlock} id="osio-ugc-lisat">
           <h3 className={styles.subTitle}>{t.sections.ugcAddons.title}</h3>
@@ -189,7 +192,7 @@ export function CollabSection({ selection, dispatch, disabled, number }: Section
     )
   }
   return (
-    <SectionBlock id="osio-yhteistyo" number={number} title={t.sections.collab.title} help={t.sections.collab.help}>
+    <SectionBlock id="osio-yhteistyo" number={number} title={t.sections.collab.title} help={t.sections.collab.help} actions={<OkkuvaMoreInfo service="collab" />}>
       <fieldset className={styles.fieldset}>
         <legend className="sr-only">Kaupallisen yhteistyön videotyypit</legend>
         <div className={styles.grid2}>
@@ -197,11 +200,15 @@ export function CollabSection({ selection, dispatch, disabled, number }: Section
           {card('destination', 'Kohde-esittely', t.sections.collab.destinationText)}
         </div>
       </fieldset>
+      {(selection.collab.interview.selected || selection.collab.destination.selected) && <SelectedInfo service="collab" />}
       <p className={styles.hint}>{t.sections.collab.more}</p>
       <details className={styles.details} id="lisalaskutus">
         <summary>
           <Icon name="chevron-down" size={18} /> {t.sections.collab.howTitle}
         </summary>
+        <div>
+          <CollabPricingNotes />
+        </div>
         <ViewsCalculator id="laskuri-konfiguraattori" />
       </details>
     </SectionBlock>
@@ -225,7 +232,7 @@ export function WebsiteTypeSection({ selection, dispatch, disabled, number, inva
             onChange={() => dispatch({ type: 'selectWebsiteType', value: 'one-page' })}
             title={i['site-one-page'].label}
             price={formatEuros(i['site-one-page'].unitCents)}
-            description={hadesIntro.size.onePage.text}
+            description={hadesInfo.size.onePage.text}
           />
           <ChoiceCard
             type="radio"
@@ -237,7 +244,7 @@ export function WebsiteTypeSection({ selection, dispatch, disabled, number, inva
             onChange={() => dispatch({ type: 'selectWebsiteType', value: 'multi-page' })}
             title={i['site-multi-page'].label}
             price={formatEuros(i['site-multi-page'].unitCents)}
-            description={hadesIntro.size.multiPage.text}
+            description={hadesInfo.size.multiPage.text}
           />
         </div>
       </fieldset>
@@ -265,9 +272,9 @@ export function AddonsSection({ selection, dispatch, disabled, notices, number, 
       <fieldset className={styles.fieldset}>
         <legend className="sr-only">{t.sections.addons.title}</legend>
         <div className={styles.grid2}>
-          {addon('booking', 'addon-booking', hadesIntro.addons.items.booking)}
-          {addon('shop', 'addon-shop', hadesIntro.addons.items.shop)}
-          {addon('analytics', 'addon-analytics', hadesIntro.addons.items.analytics)}
+          {addon('booking', 'addon-booking', hadesInfo.addons.items.booking)}
+          {addon('shop', 'addon-shop', hadesInfo.addons.items.shop)}
+          {addon('analytics', 'addon-analytics', hadesInfo.addons.items.analytics)}
           <div className={styles.stepperCard}>
             <QuantityStepper
               id="maara-kielet"
@@ -328,14 +335,19 @@ export function CareSection({ selection, dispatch, disabled, notices, number, su
         description={
           <span className={styles.careLists}>
             <span>
-              <strong>Sisältää:</strong> {hadesIntro.care.includes.join(' · ')}
+              <strong>Sisältää:</strong> {hadesInfo.care.includes.join(' · ')}
             </span>
             <span>
-              <strong>Ei sisällä:</strong> {hadesIntro.care.excludes.join(' · ')}
+              <strong>Ei sisällä:</strong> {hadesInfo.care.excludes.join(' · ')}
             </span>
           </span>
         }
       />
+      <div>
+        <MoreInfo id="lisatiedot-facebook" label={hadesInfo.care.talosButton} title={hadesInfo.care.talosSheetTitle}>
+          <TalosExplainer inDialog />
+        </MoreInfo>
+      </div>
       <AreaNotices notices={notices} area="care" dispatch={dispatch} />
       <p className={styles.infoLine}>
         <Icon name="info" size={18} /> {t.sections.care.noCare}

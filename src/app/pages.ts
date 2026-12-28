@@ -9,8 +9,6 @@ export interface PageProps {
 }
 
 const home = lazyPage<PageProps>(() => import('../features/home/HomePage'))
-const okkuvaIntro = lazyPage<PageProps>(() => import('../features/intro/OkkuvaIntro'))
-const hadesIntro = lazyPage<PageProps>(() => import('../features/intro/HadesIntro'))
 const boostIntro = lazyPage<PageProps>(() => import('../features/intro/BoostIntro'))
 const configure = lazyPage<PageProps>(() => import('../features/configurator/ConfiguratorPage'))
 const summary = lazyPage<PageProps>(() => import('../features/summary/SummaryPage'))
@@ -27,8 +25,6 @@ const notFound = lazyPage<PageProps>(() => import('../features/notfound/NotFound
  */
 export const PAGE_FILES: Readonly<Record<string, string>> = {
   home: 'src/features/home/HomePage.tsx',
-  'okkuva-intro': 'src/features/intro/OkkuvaIntro.tsx',
-  'hades-intro': 'src/features/intro/HadesIntro.tsx',
   'boost-intro': 'src/features/intro/BoostIntro.tsx',
   'okkuva-configure': 'src/features/configurator/ConfiguratorPage.tsx',
   'hades-configure': 'src/features/configurator/ConfiguratorPage.tsx',
@@ -45,8 +41,6 @@ export const PAGE_FILES: Readonly<Record<string, string>> = {
 
 export const PAGES: Readonly<Record<string, PreloadableComponent<PageProps>>> = {
   home,
-  'okkuva-intro': okkuvaIntro,
-  'hades-intro': hadesIntro,
   'boost-intro': boostIntro,
   'okkuva-configure': configure,
   'hades-configure': configure,

@@ -35,8 +35,8 @@ export const boostIntro = {
     items: ['Kuukausittaista ylläpitoa', 'Verkkopankkimaksujen kuukausimaksua', 'Kaupallisen yhteistyön myöhempää näyttöpohjaista lisälaskutusta', 'Erikseen sovittavia ulkopuolisen palveluntarjoajan kuluja'],
   },
   panels: {
-    okkuva: { title: 'Okkuva', text: 'UGC-videot ja kaupallinen yhteistyö', link: 'Tutustu digimarkkinointiin' },
-    hades: { title: 'Hades Design', text: 'Verkkosivut ja automaattiset päivitykset', link: 'Tutustu verkkosivuihin' },
+    okkuva: { title: 'Okkuva', text: 'UGC-videot ja kaupallinen yhteistyö', link: 'Kokoa pelkkä digimarkkinointi' },
+    hades: { title: 'Hades Design', text: 'Verkkosivut ja automaattiset päivitykset', link: 'Kokoa pelkät verkkosivut' },
   },
   forWhom: {
     title: 'Kenelle Kunnon boosti sopii',

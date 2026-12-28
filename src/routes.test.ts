@@ -13,11 +13,9 @@ describe('reittirekisteri', () => {
       '/digimarkkinointi',
       '/verkkosivut',
       '/kunnon-boosti',
-      '/digimarkkinointi/valitse',
-      '/digimarkkinointi/yhteenveto',
-      '/verkkosivut/valitse',
-      '/verkkosivut/yhteenveto',
       '/kunnon-boosti/valitse',
+      '/digimarkkinointi/yhteenveto',
+      '/verkkosivut/yhteenveto',
       '/kunnon-boosti/yhteenveto',
       '/kiitos',
       '/yhteydenotto',
@@ -30,9 +28,18 @@ describe('reittirekisteri', () => {
   })
   it('teemat ja vaiheet', () => {
     for (const path of ['okkuva', 'hades', 'boost'] as const) {
-      for (const step of [2, 3, 4] as const) expect(stepRoute(routes, path, step)).toBeDefined()
+      for (const step of [3, 4] as const) expect(stepRoute(routes, path, step)).toBeDefined()
     }
-    expect(matchRoute(routes, '/verkkosivut/valitse')?.theme).toBe('hades')
+    // OP-32: esittelyvaihe (2) vain Kunnon boostilla; Okkuvan ja Hadesin kokoamissivu on polun pääosoite.
+    expect(stepRoute(routes, 'boost', 2)?.path).toBe('/kunnon-boosti')
+    expect(stepRoute(routes, 'okkuva', 2)).toBeUndefined()
+    expect(stepRoute(routes, 'hades', 2)).toBeUndefined()
+    expect(stepRoute(routes, 'okkuva', 3)?.path).toBe('/digimarkkinointi')
+    expect(stepRoute(routes, 'hades', 3)?.path).toBe('/verkkosivut')
+    expect(matchRoute(routes, '/verkkosivut')?.theme).toBe('hades')
+    expect(matchRoute(routes, '/verkkosivut/valitse')).toBeNull()
+    expect(LEGACY_REDIRECTS).toContainEqual({ from: '/verkkosivut/valitse', to: '/verkkosivut', label: 'Verkkosivut' })
+    expect(LEGACY_REDIRECTS).toContainEqual({ from: '/digimarkkinointi/valitse', to: '/digimarkkinointi', label: 'Digimarkkinointi' })
     expect(matchRoute(routes, '/kunnon-boosti/yhteenveto')?.guard).toBe('validSelection')
     expect(matchRoute(routes, '/kiitos')?.guard).toBe('receipt')
   })
@@ -46,7 +53,8 @@ describe('reittirekisteri', () => {
     expect(stripBase('/okkuva-fi/verkkosivut', '/okkuva-fi/')).toBe('/verkkosivut')
     expect(stripBase('/okkuva-fi', '/okkuva-fi/')).toBe('/')
     expect(matchRoute(routes, '/Digimarkkinointi')).toBeNull()
-    expect(ancestorsOf(routes, matchRoute(routes, '/verkkosivut/valitse')!).map((r) => r.path)).toEqual(['/', '/verkkosivut'])
+    expect(ancestorsOf(routes, matchRoute(routes, '/verkkosivut/yhteenveto')!).map((r) => r.path)).toEqual(['/', '/verkkosivut'])
+    expect(ancestorsOf(routes, matchRoute(routes, '/kunnon-boosti/valitse')!).map((r) => r.path)).toEqual(['/', '/kunnon-boosti'])
   })
   it('validointi löytää virheet', () => {
     const bad = validateRoutes(

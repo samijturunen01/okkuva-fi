@@ -10,7 +10,8 @@ describe('head', () => {
   it('robots tilan mukaan', () => {
     expect(robotsFor(route('/'), 'preview')).toBe('noindex, nofollow')
     expect(robotsFor(route('/'), 'production')).toBe('index, follow')
-    expect(robotsFor(route('/verkkosivut/valitse'), 'production')).toBe('noindex, follow')
+    expect(robotsFor(route('/kunnon-boosti/valitse'), 'production')).toBe('noindex, follow')
+    expect(robotsFor(route('/verkkosivut'), 'production')).toBe('index, follow')
     expect(robotsFor(notFoundRoute(routes), 'production')).toBe('noindex, follow')
   })
   it('tuotanto: canonical ilman kyselyä, OG, JSON-LD', () => {

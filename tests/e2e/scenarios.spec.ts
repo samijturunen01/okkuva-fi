@@ -35,7 +35,7 @@ test('E2E-F01 bundlesta poistetaan UGC: alennus pois heti, varoitus, virheyhteen
   await expect(page.getByRole('alert').filter({ hasText: 'Tarkista seuraavat kohdat' })).toBeFocused()
   await expect(page).toHaveURL(/\/kunnon-boosti\/valitse/)
   await warning.getByRole('button', { name: 'Jatka pelkillä verkkosivuilla' }).click()
-  await expect(page).toHaveURL(/\/verkkosivut\/valitse/)
+  await expect(page).toHaveURL(/\/verkkosivut(\?|$)/)
   await expect(page.getByRole('radio', { name: /^Monisivuiset verkkosivut/ })).toBeChecked()
   await expect(page.getByRole('checkbox', { name: /^Verkkokauppa ja hallintapaneeli/ })).toBeChecked()
   await expect(priceArea(page)).toContainText(eur('1 500 €'))
@@ -61,7 +61,7 @@ test('E2E-F02 "Poista verkkosivupalvelut" + "Kumoa"; kumoa katoaa 10 s jälkeen'
 
 test('E2E-F03 suora linkki yhteenvetoon tyhjällä tilalla → konfiguraattori ja virheyhteenveto fokuksessa', async ({ page }) => {
   await page.goto('/verkkosivut/yhteenveto')
-  await expect(page).toHaveURL(/\/verkkosivut\/valitse/)
+  await expect(page).toHaveURL(/\/verkkosivut(\?|$)/)
   const summary = page.getByRole('alert').filter({ hasText: 'Tarkista valinnat ennen yhteenvetoa' })
   await expect(summary).toBeFocused()
   await expect(summary.getByRole('link')).not.toHaveCount(0)
@@ -117,7 +117,7 @@ test('E2E-F15 tallennettu eri hinnastoversio → "Hinnasto on päivittynyt"', as
       JSON.stringify({ schema: 1, catalogVersion: '2025-01-v0', selection: { website: { type: 'one-page', booking: false, shop: false, extraLanguages: 0, analytics: false }, payments: { card: true, bank: false }, care: false, ugc: { videos: 0, danielCount: 0, adRightsCount: 0 }, collab: { interview: { selected: false, rights: false }, destination: { selected: false, rights: false } } }, slot: null, savedAt: 0 }),
     )
   })
-  await page.goto('/verkkosivut/valitse')
+  await page.goto('/verkkosivut')
   await expect(page.getByText('Hinnasto on päivittynyt – tarkista valintasi.')).toBeVisible()
   await expect(page.getByRole('radio', { name: /^Yksisivuiset verkkosivut/ })).toBeChecked()
 })
@@ -132,7 +132,7 @@ test.describe('E2E-F16 JavaScript pois', () => {
     await page.goto('/verkkosivut')
     await expect(page.locator('main')).toContainText(eur('1 000 €'))
     // Chromiumin skriptien emulointi ei renderöi <noscript>-sisältöä → tarkistetaan prerenderöity HTML.
-    for (const path of ['/digimarkkinointi/valitse', '/verkkosivut/valitse', '/kunnon-boosti/valitse']) {
+    for (const path of ['/digimarkkinointi', '/verkkosivut', '/kunnon-boosti/valitse']) {
       const html = await (await request.get(path)).text()
       const box = /<noscript>([\s\S]*?)<\/noscript>/.exec(html)?.[1] ?? ''
       expect(box, path).toContain('<strong>Palvelukonfiguraattori tarvitsee JavaScriptin.</strong>')
@@ -151,7 +151,7 @@ test('E2E-F17 sessionStorage estetty: ostopolku toimii, päivitys menettää val
   })
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))
-  await page.goto('/digimarkkinointi/valitse')
+  await page.goto('/digimarkkinointi')
   await choose(page.getByRole('radio', { name: /^3 videota/ }))
   await expect(priceArea(page)).toContainText(eur('550 €'))
   await continueToSummary(page)
@@ -159,7 +159,7 @@ test('E2E-F17 sessionStorage estetty: ostopolku toimii, päivitys menettää val
   await expect(selectionsCard(page)).toContainText(eur('550 €'))
   expect(errors).toEqual([])
   // URL-peili säilyttää valinnat myös ilman tallennusta; ilman kyselyä ne katoavat (hyväksytty).
-  await page.goto('/digimarkkinointi/valitse')
+  await page.goto('/digimarkkinointi')
   await expect(page.getByRole('radio', { name: /^Ei videoita/ })).toBeChecked()
 })
 

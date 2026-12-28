@@ -8,7 +8,7 @@ import { formatEuros } from '../../domain/pricing/money'
 import { describeSelection } from '../../domain/selection/describe'
 import { hasAnyService } from '../../domain/selection/validate'
 import { FIELD_LIMITS, validateContact, type BookingContact } from '../../domain/submission/submission'
-import { CTA_BOOK, PATH_NAMES, PATH_SLUGS } from '../../content/copy/common'
+import { CONFIGURE_PATHS, CTA_BOOK, PATH_NAMES, PATH_SLUGS } from '../../content/copy/common'
 import { fieldError, summaryCopy as t } from '../../content/copy/summary'
 import { bookingCopy } from '../../content/copy/booking'
 import { track, valueBand } from '../../core/analytics'
@@ -54,7 +54,7 @@ export default function SummaryPage({ route }: PageProps) {
   const restored = state.restored
   const store = getStore()
   const minutes = breakdown.meetingMinutes
-  const configureHref = `${PATH_SLUGS[path]}/valitse${location.search}`
+  const configureHref = `${CONFIGURE_PATHS[path]}${location.search}`
 
   const receipt = restored && store ? readReceipt(store) : null
   const alreadySent = Boolean(receipt) && restored && !hasAnyService(state.selection, path)
@@ -66,7 +66,7 @@ export default function SummaryPage({ route }: PageProps) {
   useEffect(() => {
     if (!restored || alreadySent || validation.valid) return
     navigate(
-      { pathname: `${PATH_SLUGS[path]}/valitse`, search: location.search },
+      { pathname: CONFIGURE_PATHS[path], search: location.search },
       { replace: true, state: { guardErrors: validation.errors.map((e) => e.code) } },
     )
   }, [restored, alreadySent, validation.valid, validation.errors, navigate, path, location.search])

@@ -146,7 +146,7 @@ function Portal({ id, surface, children, visual, price }: PortalProps & { childr
 /**
  * Kortin otsikko on kortin ainoa linkki; sen ::after-pseudoelementti kattaa koko kortin (TP-37:
  * koko kortti yksi linkki ja yksi sarkainpysähdys). Saavutettava nimi = näkyvä otsikko + näkyvä
- * toimintavihje "Tutustu …" (WCAG 2.5.3: puheohjaus toimii kummallakin), kuvaus ja hinta kuvauksena.
+ * toimintavihje (esim. "Kokoa …", WCAG 2.5.3: puheohjaus toimii kummallakin), kuvaus ja hinta kuvauksena.
  */
 function PortalTitle({ id, to, className, children }: { id: PathId; to: string; className: string; children: React.ReactNode }) {
   const onClick = useTransitionLink(to)
@@ -175,7 +175,7 @@ function PortalTitle({ id, to, className, children }: { id: PathId; to: string; 
  * Kolme palvelukokonaisuutta ALLEKKAIN kaikilla leveyksillä (OP-30, R-P1.7, TP-37): täysleveät
  * kortit omilla brändipinnoillaan; ≥ 1024 px teksti 5/12 | visuaali 7/12. Koko kortti on yksi linkki
  * (otsikkolinkki venytetty kortin kokoiseksi), sisällä ei muita interaktiivisia elementtejä
- * ("Tutustu …" on visuaalinen toimintavihje).
+ * ("Kokoa …" / "Tutustu …" on visuaalinen toimintavihje).
  */
 const PORTAL_HREF: Record<PathId, string> = { okkuva: '/digimarkkinointi', hades: '/verkkosivut', boost: '/kunnon-boosti' }
 

@@ -18,6 +18,9 @@ export const LEGACY_REDIRECTS: readonly LegacyRedirect[] = [
   { from: '/hinnasto', to: '/digimarkkinointi', label: 'Digimarkkinointi' },
   { from: '/tulokset', to: '/digimarkkinointi', label: 'Digimarkkinointi' },
   { from: '/ota-yhteytta', to: '/yhteydenotto', label: 'Yhteydenotto' },
+  // OP-32: kokoamissivu siirtyi polun pääosoitteeseen; kysely (valinnat) säilyy ohjauksessa.
+  { from: '/digimarkkinointi/valitse', to: '/digimarkkinointi', label: 'Digimarkkinointi' },
+  { from: '/verkkosivut/valitse', to: '/verkkosivut', label: 'Verkkosivut' },
 ]
 
 export const routes: readonly AppRouteDef[] = defineRoutes(
@@ -33,30 +36,32 @@ export const routes: readonly AppRouteDef[] = defineRoutes(
       analyticsName: 'home',
       ogImage: 'og/duo.png',
     },
+    // OP-32: Okkuvalla ja Hadesilla ei ole erillistä esittelysivua – kokoamissivu on polun pääosoite
+    // ja indeksoitava palvelusivu (esittelysivun title, description, jakokuva ja rakenteinen data).
     {
-      id: 'okkuva-intro',
+      id: 'okkuva-configure',
       path: '/digimarkkinointi',
       title: 'UGC-videot ja kaupallinen yhteistyö yrityksille | Okkuva',
       description:
-        'UGC-mainosvideot yrityksesi kanaviin ja kaupalliset yhteistyöt Danielin Instagramissa, Facebookissa ja TikTokissa. Alkaen 200 € + alv.',
+        'Kokoa UGC-mainosvideot tai kaupallinen yhteistyö Danielin somekanavilla ja näe hinta heti. Alkaen 200 € + alv. Varaa maksuton palaveri.',
       theme: 'okkuva',
       pathId: 'okkuva',
-      step: 2,
-      analyticsName: 'okkuva-intro',
+      step: 3,
+      analyticsName: 'okkuva-configure',
       ogImage: 'og/okkuva.png',
       breadcrumbLabel: 'Digimarkkinointi',
       jsonLd: (ctx) => serviceJsonLd('okkuva', ctx, site),
     },
     {
-      id: 'hades-intro',
+      id: 'hades-configure',
       path: '/verkkosivut',
       title: 'Verkkosivut yritykselle – päivittyvät Facebookista | Hades Design',
       description:
-        'Myyntiä tukevat yksi- tai monisivuiset verkkosivut. Julkaise Facebookissa kuten ennenkin – verkkosivusi päivittyvät automaattisesti.',
+        'Kokoa myyntiä tukevat yksi- tai monisivuiset verkkosivut ja näe hinta heti. Ylläpidolla sivut päivittyvät automaattisesti Facebook-julkaisuista.',
       theme: 'hades',
       pathId: 'hades',
-      step: 2,
-      analyticsName: 'hades-intro',
+      step: 3,
+      analyticsName: 'hades-configure',
       ogImage: 'og/hades.png',
       breadcrumbLabel: 'Verkkosivut',
       jsonLd: (ctx) => serviceJsonLd('hades', ctx, site),
@@ -75,26 +80,26 @@ export const routes: readonly AppRouteDef[] = defineRoutes(
       breadcrumbLabel: 'Kunnon boosti',
       jsonLd: (ctx) => serviceJsonLd('boost', ctx, site),
     },
+    {
+      id: 'boost-configure',
+      path: '/kunnon-boosti/valitse',
+      title: `Kokoa paketti – Kunnon boosti | ${BRAND}`,
+      description: 'Valitse palvelut ja näe hinta heti – kunnon boosti. Kaikki hinnat + alv.',
+      theme: 'duo',
+      pathId: 'boost',
+      step: 3,
+      analyticsName: 'boost-configure',
+      indexable: false,
+      ogImage: 'og/boost.png',
+    },
     ...(
       [
         ['okkuva', 'digimarkkinointi', 'Digimarkkinointi', 'okkuva'],
         ['hades', 'verkkosivut', 'Verkkosivut', 'hades'],
         ['boost', 'kunnon-boosti', 'Kunnon boosti', 'duo'],
       ] as const
-    ).flatMap(([pathId, slug, label, theme]): AppRouteDef[] => [
-      {
-        id: `${pathId}-configure`,
-        path: `/${slug}/valitse`,
-        title: `Kokoa paketti – ${label} | ${BRAND}`,
-        description: `Valitse palvelut ja näe hinta heti – ${label.toLowerCase()}. Kaikki hinnat + alv.`,
-        theme,
-        pathId,
-        step: 3,
-        analyticsName: `${pathId}-configure`,
-        indexable: false,
-        ogImage: `og/${pathId}.png`,
-      },
-      {
+    ).map(
+      ([pathId, slug, label, theme]): AppRouteDef => ({
         id: `${pathId}-summary`,
         path: `/${slug}/yhteenveto`,
         title: `Yhteenveto ja palaveripyyntö – ${label} | ${BRAND}`,
@@ -105,8 +110,8 @@ export const routes: readonly AppRouteDef[] = defineRoutes(
         guard: 'validSelection',
         analyticsName: `${pathId}-summary`,
         indexable: false,
-      },
-    ]),
+      }),
+    ),
     {
       id: 'success',
       path: '/kiitos',

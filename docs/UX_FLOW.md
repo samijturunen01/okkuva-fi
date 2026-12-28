@@ -1,6 +1,6 @@
 # UX-kulku – nelivaiheinen ostopolku
 
-> Phase 2 · 14.12.2026 · tila: **ehdotus** · korjattu 14.12.2026 (OP-30 etusivu §2, OP-31 TALOS-esittely §3.2). Vaatimukset: [REQUIREMENTS.md](REQUIREMENTS.md) §3, §7–§8. Wireframet: [WIREFRAMES.md](WIREFRAMES.md). Tila ja historia: [STATE_MANAGEMENT.md](STATE_MANAGEMENT.md). Komponentit: [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) §6.
+> Phase 2 · 14.12.2026 · tila: **ehdotus** · korjattu 14.12.2026 (OP-30 etusivu §2, OP-31 TALOS-esittely §3.2) ja 28.12.2026 (OP-32: Okkuvan ja Hadesin esittelysivut poistettu, §3). Vaatimukset: [REQUIREMENTS.md](REQUIREMENTS.md) §3, §7–§8. Wireframet: [WIREFRAMES.md](WIREFRAMES.md). Tila ja historia: [STATE_MANAGEMENT.md](STATE_MANAGEMENT.md). Komponentit: [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) §6.
 
 ## 1. Yleiskuva
 
@@ -43,6 +43,8 @@ flowchart TD
 Ei: navigaatiovalikkoa, ylimääräisiä sisältöosioita, henkilöbrändisisältöä, yritysesittelyä, blogia, uutiskirjettä, ponnahdusikkunoita. Analytiikan suostumusrivi vain, jos taso 1 otetaan käyttöön ([SEO_ANALYTICS.md](SEO_ANALYTICS.md) §8.5).
 
 ## 3. Vaihe 2 – Palveluihin tutustuminen
+
+> **OP-32 (28.12.2026):** §3.1 ja §3.2 eivät ole enää omia sivujaan. Okkuvan ja Hadesin polku on Palvelu → Kokoa → Varaa; kokoamissivu on osoitteessa `/digimarkkinointi` / `/verkkosivut` ja sisältää näiden osioiden tiedot valintojen yhteydessä ("Mitä saat" valinnan jälkeen, "Lisätietoja"-dialogit, Hadesin ylläpito-osiossa TALOS-dialogi). Työnäytteet ja Kunnon boosti -kortti ovat kokoamissivulla valintojen alla koko levyisinä. Vain Kunnon boostilla (§3.3) on erillinen esittelyvaihe. Alla oleva teksti säilyy sisällön lähteenä.
 
 Kaikissa kolmessa: etenemispalkki (vaihe 2), "← Kaikki palvelut", yksi ensisijainen toiminto "Kokoa paketti" (näkyy johdannossa ja sivun lopussa; mobiilissa lisäksi kiinteä alapalkki, kun johdannon painike on vieritetty pois näkyvistä).
 

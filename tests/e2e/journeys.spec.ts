@@ -35,25 +35,37 @@ test.beforeEach(async ({ page }) => {
   await fakeTurnstile(page)
 })
 
-test('E2E-O1 Okkuva: etusivu → esittely → UGC 750 € → yhteenveto → pyyntö → kiitos', async ({ page }) => {
+test('E2E-O1 Okkuva: etusivu → kokoamissivu (ei esittelysivua) → UGC 750 € → yhteenveto → pyyntö → kiitos', async ({ page }) => {
   const backend = await mockBackend(page, [ok()])
   await page.goto('/')
   await expect(page.locator('nav').filter({ hasNotText: /Ostopolun vaiheet/ })).toHaveCount(0)
   await page.locator('a[data-path="okkuva"]').click()
   await expect(page).toHaveURL(/\/digimarkkinointi$/)
   await expect(page.getByRole('heading', { level: 1 })).toBeFocused()
-  await expect(page.getByRole('navigation', { name: 'Ostopolun vaiheet' }).locator('[aria-current="step"]')).toContainText('Tutustu')
-
-  await page.getByRole('link', { name: /Valitse UGC-videot/ }).click()
-  await expect(page).toHaveURL(/\/digimarkkinointi\/valitse\?avaa=ugc$/)
+  // OP-32: ei esittelyvaihetta – etenemispalkki Palvelu · Kokoa · Varaa.
+  const progress = page.getByRole('navigation', { name: 'Ostopolun vaiheet' })
+  await expect(progress.locator('[aria-current="step"]')).toContainText('Kokoa')
+  await expect(progress).not.toContainText('Tutustu')
   await expect(page.getByRole('radio', { name: /^Ei videoita/ })).toBeChecked()
   for (const r of await page.getByRole('radio').all()) {
     const name = (await r.getAttribute('name')) ?? ''
     if (name !== 'ugc') expect(await r.isChecked(), name).toBe(false)
   }
 
+  // Palvelutieto ilmestyy vasta valinnasta; tarkemmat tiedot "Lisätietoja"-dialogista.
+  await expect(page.locator('#tiedot-ugc')).toHaveCount(0)
   await choose(page.getByRole('radio', { name: /^3 videota/ }))
   await expect(priceArea(page)).toContainText(eur('550 €'))
+  await expect(page.locator('#tiedot-ugc')).toContainText('Valmiit videot yrityksesi käyttöön')
+  const more = page.getByRole('button', { name: /^Lisätietoja\W+UGC-markkinointi$/ })
+  await more.click()
+  const dialog = page.getByRole('dialog', { name: /UGC-markkinointi/ })
+  await expect(dialog).toBeVisible()
+  await expect(dialog).toContainText('Kenelle')
+  await expect(dialog.getByRole('table')).toContainText('Missä video julkaistaan')
+  await page.keyboard.press('Escape')
+  await expect(dialog).toBeHidden()
+  await expect(more).toBeFocused()
   await page.getByRole('button', { name: 'Lisää: Daniel esiintyy videolla' }).click()
   await page.getByRole('button', { name: 'Lisää: Daniel esiintyy videolla' }).click()
   await expect(priceArea(page)).toContainText(eur('650 €'))
@@ -92,15 +104,21 @@ test('E2E-O1 Okkuva: etusivu → esittely → UGC 750 € → yhteenveto → pyy
   await expect(page).toHaveURL(/\/$/)
 })
 
-test('E2E-H1 Hades: TALOS-viesti, maksutavat verkkokaupan jälkeen, 1 700 € + 95 €/kk', async ({ page }) => {
+test('E2E-H1 Hades: TALOS-viesti ylläpidon lisätiedoissa, maksutavat verkkokaupan jälkeen, 1 700 € + 95 €/kk', async ({ page }) => {
   const backend = await mockBackend(page, [ok()])
   await page.goto('/verkkosivut')
-  await expect(page.getByText('Havainnollistava esimerkki', { exact: false }).first()).toBeVisible()
-  const main = page.locator('main')
-  for (const s of ['ma–pe', '10–17', '9–18', '10–14', '10–16']) await expect(main).toContainText(s)
-  await expect(main).not.toContainText(/upotus/i)
+  // OP-32: TALOS-havainnollistus avautuu ylläpito-osion painikkeesta.
+  const talosButton = page.getByRole('button', { name: 'Lisätietoja automaattisista Facebook-päivityksistä' })
+  await talosButton.click()
+  const talos = page.getByRole('dialog', { name: 'Automaattiset päivitykset Facebookista' })
+  await expect(talos.getByText('Havainnollistava esimerkki', { exact: false })).toBeVisible()
+  await expect(talos).toContainText('Julkaise Facebookissa kuten ennenkin.')
+  for (const s of ['ma–pe', '10–17', '9–18', '10–14', '10–16']) await expect(talos).toContainText(s)
+  await expect(talos).not.toContainText(/upotus/i)
+  await talos.getByRole('button', { name: 'Sulje' }).click()
+  await expect(talos).toBeHidden()
+  await expect(talosButton).toBeFocused()
 
-  await page.goto('/verkkosivut/valitse')
   await expect(page.getByRole('checkbox', { name: /^Suomalaiset verkkopankkimaksut/ })).toHaveCount(0)
   const multi = page.getByRole('radio', { name: /^Monisivuiset verkkosivut/ })
   await expect(multi).not.toBeChecked()
@@ -162,7 +180,7 @@ test('E2E-B1 Kunnon boosti: esimerkkilaskelma, ehtorivi, P-B01 ja 18.00–19.30'
 })
 
 test('E2E-X1 ristiinmyynti: Okkuva 3 UGC → Kunnon boosti, säilyneet valinnat, 1 240 €, takaisin 550 €', async ({ page }) => {
-  await page.goto('/digimarkkinointi/valitse')
+  await page.goto('/digimarkkinointi')
   await choose(page.getByRole('radio', { name: /^3 videota/ }))
   await expect(priceArea(page)).toContainText(eur('550 €'))
   await page.getByRole('button', { name: /Siirry Kunnon boostiin/ }).click()
@@ -174,7 +192,7 @@ test('E2E-X1 ristiinmyynti: Okkuva 3 UGC → Kunnon boosti, säilyneet valinnat,
   await expect(priceArea(page)).toContainText(eur('1 240 €'))
   await expect(priceArea(page)).toContainText(eur('310 €'))
   await page.goBack()
-  await expect(page).toHaveURL(/\/digimarkkinointi\/valitse/)
+  await expect(page).toHaveURL(/\/digimarkkinointi(\?|$)/)
   await expect(priceArea(page)).toContainText(eur('550 €'))
 })
 
@@ -182,7 +200,7 @@ test('E2E-X1b Hades-polulla lepäävä UGC: ristiinmyynti "säästäisit 450 €
   await page.goto('/kunnon-boosti/valitse?v=1&sivut=moni&kauppa=1&kielet=2&ugc=3')
   await expect(page.getByRole('radio', { name: /^3 videota/ })).toBeChecked()
   // Sama istunto, toinen polku: UGC jää lepäämään (ei näy Hades-polun hinnassa).
-  await page.goto('/verkkosivut/valitse')
+  await page.goto('/verkkosivut')
   await expect(page.getByRole('radio', { name: /^Monisivuiset verkkosivut/ })).toBeChecked()
   await expect(priceArea(page)).toContainText(eur('1 700 €'))
   const cross = page.getByRole('complementary', { name: /Lisää näkyvyyttä videoilla/ })

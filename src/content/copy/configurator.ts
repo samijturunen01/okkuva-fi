@@ -5,7 +5,10 @@ import type { PathId } from '../../domain/catalog/types'
 
 export const configuratorCopy = {
   title: { okkuva: 'Kokoa digimarkkinointipaketti', hades: 'Kokoa verkkosivupaketti', boost: 'Kokoa Kunnon boosti' } satisfies Record<PathId, string>,
-  back: { okkuva: 'Digimarkkinointi', hades: 'Verkkosivut', boost: 'Kunnon boosti' } satisfies Record<PathId, string>,
+  back: { okkuva: 'Kaikki palvelut', hades: 'Kaikki palvelut', boost: 'Kunnon boosti' } satisfies Record<PathId, string>,
+  /** Takaisin-linkin kohde: Okkuvalla ja Hadesilla etusivu (ei esittelysivua, OP-32). */
+  backHref: { okkuva: '/', hades: '/', boost: '/kunnon-boosti' } satisfies Record<PathId, string>,
+  eyebrow: { okkuva: 'Okkuva · Digimarkkinointi', hades: 'Hades Design · Verkkosivut', boost: 'Okkuva × Hades Design' } satisfies Record<PathId, string>,
   guide: 'Valitse palvelut – hinta päivittyy heti. Kaikki hinnat + alv.',
   continue: 'Jatka yhteenvetoon',
   backButton: 'Takaisin',
@@ -43,7 +46,6 @@ export const configuratorCopy = {
     okkuvaPanel: 'Digimarkkinointi · Okkuva',
     hadesPanel: 'Verkkosivut · Hades Design',
   },
-  references: 'Työnäytteitä valintojesi mukaan',
   danielLabel: 'Daniel esiintyy videolla',
   adRightsLabel: 'Mainosoikeudet 6 kk',
   perVideoUnit: (price: string, videos: number) => `/ ${videos} ${videos === 1 ? 'video' : 'videota'} · ${price}/video`,
