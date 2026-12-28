@@ -2,9 +2,8 @@ import { track } from '../../core/analytics'
 import { lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import type { Reference } from '../../content/references/types'
 import { Icon } from '../../ui/Icon'
-import { formatDuration, formatMegabytes, posterSources, videoInfo, videoSrc } from './media'
+import { posterSources, videoInfo, videoSrc } from './media'
 import { previewAllowed, previewStore, prefersLightVideo } from './previewStore'
-import { ReferenceLabels } from './ReferenceLabels'
 import styles from './References.module.css'
 
 const VideoDialog = lazy(() => import('./VideoDialog'))
@@ -13,6 +12,8 @@ const VideoDialog = lazy(() => import('./VideoDialog'))
  * Videokortti (DESIGN_SYSTEM.md §6.8, REFERENCE_SYSTEM.md §7.3): sivun avautuessa vain poster.
  * Äänetön ≤ 4,5 s esikatselu vain, kun kaikki ehdot täyttyvät (näkyvissä/hiiren alla, ei reduced
  * motionia, ei Save-Dataa, ei hidasta yhteyttä) ja vain yksi kerrallaan. Täysi video vasta painalluksesta.
+ * Koko kortti on painettava: "Toista video" -painikkeen ::after kattaa kortin (yksi sarkainpysähdys).
+ * Ei merkintälaatikoita eikä videon pituutta/kokoa (OP-35).
  */
 export function VideoCard({ reference, context, eager = false }: { reference: Reference; context?: 'ugc' | 'kaupallinen-yhteistyo' | null; eager?: boolean }) {
   const v = reference.media.video!
@@ -89,7 +90,6 @@ export function VideoCard({ reference, context, eager = false }: { reference: Re
         />
       </div>
       <div className={styles.videoBody}>
-        <ReferenceLabels reference={reference} context={context} />
         <h3 className={styles.refTitle}>{reference.title}</h3>
         <p className={styles.refDesc}>{reference.description}</p>
         <button type="button" className={styles.play} onClick={() => {
@@ -100,12 +100,7 @@ export function VideoCard({ reference, context, eager = false }: { reference: Re
             <Icon name="play" size={16} />
           </span>
           <span>
-            Toista video
-            <span className={styles.playMeta}>
-              {' '}
-              · {formatDuration(v.durationSec)}
-              {info ? ` · ${formatMegabytes(info.bytes.full720)}` : ''}
-            </span>
+            Toista video<span className="sr-only">: {reference.title}</span>
           </span>
         </button>
       </div>

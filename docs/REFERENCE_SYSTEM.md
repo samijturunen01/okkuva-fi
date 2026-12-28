@@ -68,6 +68,8 @@ interface VideoAsset {
 
 ## 3. Kategoriat ja merkinnät
 
+> **OP-35 (28.12.2026):** korteissa ei enää näytetä merkintälaatikoita (asiakastyö/oma video/työnäyte/formaatti/"Oikeudet vahvistamatta") eikä videon pituutta tai kokoa; koko kortti on painettava. Alla olevat kategoriat ohjaavat edelleen suodatusta ja ryhmittelyä.
+
 | Kategoria | Otsikko sivulla | Brändi | Sallitut tyypit | Etusivun järjestys |
 |---|---|---|---|---|
 | `kaupallinen-yhteistyo` | Kaupallinen yhteistyö | Okkuva | **vain** `client-project` | 1 |
@@ -86,7 +88,7 @@ Etusivun järjestys noudattaa palvelupainikkeiden järjestystä (Okkuva → Hade
 | Sääntö | Tuotantobuild | Esikatselubuild |
 |---|---|---|
 | R1 `id` yksilöllinen, kebab-case | virhe | virhe |
-| R2 `published` ⇒ `rights.status = 'verified'` + `verifiedAt` + `verifiedBy` | **virhe** | varoitus; kortissa näkyvä merkintä "Oikeudet vahvistamatta" |
+| R2 `published` ⇒ `rights.status = 'verified'` + `verifiedAt` + `verifiedBy` | **virhe** | varoitus (kortissa ei merkintää, OP-35) |
 | R3 Videolla `published` ⇒ `peopleConsent = true` ja (`musicCleared = true` tai `audio = 'muted'`) | **virhe** | varoitus |
 | R4 Kategoria `ugc`, `kaupallinen-yhteistyo`, `kunnon-boosti`, `verkkosivut`, `yllapito` ⇒ `type = 'client-project'` ja `client` ≠ null | virhe | virhe |
 | R5 Linkit tai kuvaukset eivät viittaa konseptidemoihin (`*-demo`-repot, `github.io/*-demo`, "konseptidemo") | virhe | virhe |

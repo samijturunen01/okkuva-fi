@@ -42,15 +42,3 @@ export function screenSources(key: string) {
 export function videoSrc(key: string, rendition: 'preview' | 'full-540' | 'full-720'): string {
   return mediaUrl(`media/${key}/${rendition}.mp4`)
 }
-
-/** "1.16" (min.s) */
-export function formatDuration(sec: number): string {
-  const s = Math.round(sec)
-  return `${Math.floor(s / 60)}.${String(s % 60).padStart(2, '0')}`
-}
-
-/** "n. 8 Mt" */
-export function formatMegabytes(bytes: number): string {
-  const mb = bytes / 1_048_576
-  return `n. ${mb < 1 ? mb.toFixed(1).replace('.', ',') : Math.round(mb)} Mt`
-}

@@ -35,6 +35,6 @@ export const home = {
   },
   references: {
     heading: 'Referenssit ja työnäytteet',
-    intro: 'Toteutettuja verkkosivuja ja videotyönäytteitä. Jokaisessa kerrotaan, onko kyseessä asiakastyö vai Danielin oma video.',
+    intro: 'Toteutettuja verkkosivuja ja videotyönäytteitä.',
   },
 } as const

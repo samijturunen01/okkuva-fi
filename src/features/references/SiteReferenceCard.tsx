@@ -1,10 +1,12 @@
 import type { Reference } from '../../content/references/types'
 import { Icon } from '../../ui/Icon'
 import { screenSources } from './media'
-import { ReferenceLabels } from './ReferenceLabels'
 import styles from './References.module.css'
 
-/** Verkkosivureferenssi (§6.8): selainkehys, desktop- ja mobiilikaappaus, asiakas, "Asiakastyö", linkki. */
+/**
+ * Verkkosivureferenssi (§6.8): selainkehys, desktop- ja mobiilikaappaus, otsikko, kuvaus ja linkki.
+ * Koko kortti on painettava: linkin ::after kattaa kortin. Ei merkintälaatikoita (OP-35).
+ */
 export function SiteReferenceCard({ reference }: { reference: Reference }) {
   const desktop = reference.media.images?.find((i) => i.role === 'screenshot-desktop')
   const mobile = reference.media.images?.find((i) => i.role === 'screenshot-mobile')
@@ -12,7 +14,7 @@ export function SiteReferenceCard({ reference }: { reference: Reference }) {
   const m = mobile ? screenSources(mobile.key) : null
   const link = reference.links?.find((l) => l.kind === 'website')
   return (
-    <article className={styles.siteCard}>
+    <article className={styles.siteCard} data-linked={link ? true : undefined}>
       <div className={styles.browser} aria-hidden={desktop ? undefined : true}>
         <div className={styles.browserBar}>
           <i />
@@ -36,7 +38,6 @@ export function SiteReferenceCard({ reference }: { reference: Reference }) {
         )}
       </div>
       <div className={styles.siteBody}>
-        <ReferenceLabels reference={reference} />
         <h3 className={styles.refTitle}>{reference.title}</h3>
         <p className={styles.refDesc}>{reference.description}</p>
         {link && (

@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import type { Reference } from '../../content/references/types'
 import { Sheet } from '../../ui/Sheet'
-import { ReferenceLabels } from './ReferenceLabels'
 import styles from './References.module.css'
 
 /**
@@ -16,7 +15,6 @@ export default function VideoDialog({ reference, src, poster, onClose }: { refer
       <div className={styles.dialogBody}>
         <video className={styles.fullVideo} src={src} poster={poster} controls autoPlay playsInline preload="metadata" aria-label={`${reference.title} – video`} />
         <div className={styles.dialogInfo}>
-          <ReferenceLabels reference={reference} />
           <p>{reference.description}</p>
           {transcript && (
             <>

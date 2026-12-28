@@ -58,7 +58,7 @@ export const okkuvaInfo = {
   },
   references: {
     heading: 'Työnäytteitä',
-    intro: 'Esimerkkejä Danielin videoista. Jokaisessa kerrotaan, onko kyseessä asiakastyö vai Danielin oma video.',
+    intro: 'Esimerkkejä Danielin videoista.',
   },
   process: {
     title: 'Näin yhteistyö etenee',

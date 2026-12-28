@@ -85,8 +85,9 @@
   }
 }
 
-/* Videokortti */
+/* Videokortti – koko kortti painettava (OP-35): painikkeen ::after kattaa kortin. */
 .videoCard {
+  position: relative;
   display: grid;
   gap: var(--sp-3);
   height: 100%;
@@ -166,6 +167,24 @@
   transition: background-color var(--dur-2) var(--ease-out);
 }
 
+.play::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: var(--r-lg);
+  cursor: pointer;
+}
+
+.play:focus-visible {
+  outline: none;
+}
+
+.play:focus-visible::after {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
 .playIcon {
   display: grid;
   place-items: center;
@@ -177,31 +196,37 @@
   padding-left: 2px;
 }
 
-.playMeta {
-  font-weight: 500;
-  color: var(--ink-2);
-}
 
 @media (hover: hover) {
-  .play:hover {
+  .play:hover,
+  .videoCard:hover .play {
     background: var(--selected-bg);
+  }
+
+  .videoCard,
+  .siteCard[data-linked] {
+    transition: transform var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out);
+  }
+
+  .videoCard:hover,
+  .siteCard[data-linked]:hover {
+    transform: translateY(-2px);
+    box-shadow: inset 0 0 0 1px var(--border-strong), var(--shadow-raised);
   }
 }
 
-:global(.ref-labels) {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-1) var(--sp-2);
+@media (prefers-reduced-motion: reduce) {
+  .videoCard:hover,
+  .siteCard[data-linked]:hover {
+    transform: none;
+  }
 }
 
-/* Pitkä merkintä (asiakas + toimiala) rivittyy kortin sisään kapealla näytöllä. */
-:global(.ref-labels) > * {
-  max-width: 100%;
-  white-space: normal;
-}
 
-/* Verkkosivureferenssi */
+
+/* Verkkosivureferenssi – koko kortti painettava, kun linkki on (OP-35). */
 .siteCard {
+  position: relative;
   display: grid;
   gap: var(--sp-4);
   height: 100%;
@@ -275,6 +300,23 @@
   justify-self: start;
   min-height: 44px;
   font-weight: 650;
+}
+
+.siteLink::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: var(--r-lg);
+}
+
+.siteLink:focus-visible {
+  outline: none;
+}
+
+.siteLink:focus-visible::after {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
 }
 
 /* Videodialogi */

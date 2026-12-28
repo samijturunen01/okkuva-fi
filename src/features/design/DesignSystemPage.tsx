@@ -78,7 +78,7 @@ function ThemePanel({ theme, title }: { theme: 'duo' | 'okkuva' | 'hades'; title
         <Badge>Neutraali</Badge>
         <Badge tone="accent">Suosittu</Badge>
         <Badge tone="success">Säästät 50 €</Badge>
-        <Badge tone="warning">Oikeudet vahvistamatta</Badge>
+        <Badge tone="warning">Huomio</Badge>
         <Price value="1 640 €" size="xl" spoken="1640 euroa plus alv" />
         <Spinner label="Ladataan" />
         <Skeleton width={120} height={16} />
