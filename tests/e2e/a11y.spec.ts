@@ -100,6 +100,8 @@ test('axe: mobiilin hintaerittely (bottom sheet) auki; Esc sulkee ja fokus palaa
   await details.click()
   const sheet = page.getByRole('dialog', { name: 'Hintaerittely' })
   await expect(sheet).toBeVisible()
+  // Odotetaan avausanimaation loppuun: kesken liu'un läpikuultava teksti antaisi väärän kontrastituloksen.
+  await sheet.evaluate((el) => Promise.all(el.getAnimations({ subtree: true }).map((a) => a.finished)))
   await axe(page, 'bottom sheet')
   await page.keyboard.press('Escape')
   await expect(sheet).toBeHidden()
