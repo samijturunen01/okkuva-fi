@@ -222,6 +222,16 @@
   gap: var(--sp-1);
 }
 
+/* Monisivuisten sivumäärä ja lisäsivujen hinta (OP-37) */
+.pageLimit {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.sameDay {
+  margin-top: var(--sp-1);
+}
+
 .details {
   border-radius: var(--r-md);
   background: var(--surface-alt);

@@ -29,7 +29,7 @@ test('E2E-F01 bundlesta poistetaan UGC: alennus pois heti, varoitus, virheyhteen
   await choose(page.getByRole('radio', { name: /^Ei videoita/ }))
   await expect(priceArea(page)).toContainText(eur('1 500 €'))
   await expect(page).toHaveURL(/\/kunnon-boosti(\?|$)/)
-  const warning = page.getByRole('status').filter({ hasText: 'Kunnon boosti -alennus ei ole voimassa' })
+  const warning = page.getByRole('status').filter({ hasText: 'kunnon boosti -alennus ei ole voimassa' })
   await expect(warning).toBeVisible()
   await continueToSummary(page)
   await expect(page.getByRole('alert').filter({ hasText: 'Tarkista seuraavat kohdat' })).toBeFocused()

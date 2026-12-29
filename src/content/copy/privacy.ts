@@ -54,7 +54,7 @@ export function privacySections({ site, turnstile, analytics }: PrivacyInput): P
       title: '4. Vastaanottajat ja käsittelijät',
       items: [
         `${okk.name} vastaanottaa kaikki pyynnöt sähköpostiin ${site.contactEmail}.`,
-        `${hades.name}: verkkosivuja ja Kunnon boostia koskevista pyynnöistä Okkuva välittää tarvittavat tiedot.`,
+        `${hades.name}: verkkosivuja ja kunnon boostia koskevista pyynnöistä Okkuva välittää tarvittavat tiedot.`,
         'Google (Gmail ja Google Apps Script): pyynnön vastaanotto ja sähköpostit.',
         ...(turnstile ? ['Cloudflare (Turnstile): lomakkeen roskapostisuojaus lomaketta käytettäessä (Cloudflare Turnstile Privacy Addendum).'] : []),
         'GitHub (GitHub Pages): sivuston hosting; GitHub kirjaa kävijöiden IP-osoitteita tietoturvasyistä.',

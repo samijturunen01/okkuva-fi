@@ -20,7 +20,10 @@ const FROM: Record<'okkuva' | 'hades', number> = {
 }
 
 const shown = visible(REFERENCES, SITE_MODE)
-const videoRefs = shown.filter((r) => r.media.video).slice(0, 3)
+/** Puhelinkehysten kuvat: jokainen eri video (OP-37: Pulla Puodin osa 2 vaihdettu Herkkupajaan). */
+const PHONE_REFS = ['pulla-puoti', 'herkkupaja', 'turtiaisen-kioski']
+const withVideo = shown.filter((r) => r.media.video)
+const videoRefs = [...PHONE_REFS.flatMap((id) => withVideo.filter((r) => r.id === id)), ...withVideo.filter((r) => !PHONE_REFS.includes(r.id))].slice(0, 3)
 const siteRef = shown.find((r) => r.media.images?.some((m) => m.role === 'screenshot-desktop'))
 
 function Phones({ eager }: { eager: boolean }) {

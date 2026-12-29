@@ -5,7 +5,7 @@
  */
 export const boostInfo = {
   lead: 'Verkkosivut ja digimarkkinointi yhdessä: Hades Designin verkkosivut ja Okkuvan videot yhtenä kokonaisuutena – ja −20 % kaikista kertaluonteisista hinnoista.',
-  moreButton: 'Lisätietoja Kunnon boostista',
+  moreButton: 'Lisätietoja kunnon boostista',
   sheetTitle: 'Kunnon boosti – verkkosivut ja digimarkkinointi yhdessä',
   how: {
     title: 'Näin se toimii',
@@ -34,7 +34,7 @@ export const boostInfo = {
     items: ['Kuukausittaista ylläpitoa', 'Verkkopankkimaksujen kuukausimaksua', 'Kaupallisen yhteistyön myöhempää näyttöpohjaista lisälaskutusta', 'Erikseen sovittavia ulkopuolisen palveluntarjoajan kuluja'],
   },
   forWhom: {
-    title: 'Kenelle Kunnon boosti sopii',
+    title: 'Kenelle kunnon boosti sopii',
     items: [
       'Yritykselle, joka tarvitsee uudet verkkosivut ja haluaa samalla näkyvyyttä somessa',
       'Kun haluat yhden palaverin ja yhden kokonaisuuden kahden erillisen hankinnan sijaan',

@@ -47,8 +47,8 @@ export const bundleCopy = {
   okkuvaMissing: 'Lisää vähintään yksi Okkuvan palvelu',
   active: '−20 % voimassa',
   inactive: 'Alennus ei vielä voimassa',
-  brokenOkkuva: 'Valinnoissasi ei ole enää Okkuvan palvelua, joten Kunnon boosti -alennus ei ole voimassa.',
-  brokenWebsite: 'Valinnoissasi ei ole enää verkkosivuja, joten Kunnon boosti -alennus ei ole voimassa.',
+  brokenOkkuva: 'Valinnoissasi ei ole enää Okkuvan palvelua, joten kunnon boosti -alennus ei ole voimassa.',
+  brokenWebsite: 'Valinnoissasi ei ole enää verkkosivuja, joten kunnon boosti -alennus ei ole voimassa.',
   addOkkuva: 'Lisää Okkuvan palvelu',
   addWebsite: 'Valitse verkkosivut',
   continueHades: 'Jatka pelkillä verkkosivuilla',
@@ -61,7 +61,7 @@ export const crossSellCopy = {
   hades: { title: 'Lisää näkyvyyttä videoilla', text: 'Kunnon boostina saat −20 % kaikista kertaluonteisista hinnoista. Valintasi säilyvät.' },
   resting: (items: string) => `Sinulla on valittuna myös: ${items}.`,
   saving: (amount: string) => `Kunnon boostina säästäisit ${amount}.`,
-  action: 'Siirry Kunnon boostiin',
+  action: 'Siirry kunnon boostiin',
 }
 
 export const calculatorCopy = {

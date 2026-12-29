@@ -4,7 +4,7 @@
 import type { PathId } from '../../domain/catalog/types'
 
 export const configuratorCopy = {
-  title: { okkuva: 'Kokoa digimarkkinointipaketti', hades: 'Kokoa verkkosivupaketti', boost: 'Kokoa Kunnon boosti' } satisfies Record<PathId, string>,
+  title: { okkuva: 'Kokoa digimarkkinointipaketti', hades: 'Kokoa verkkosivupaketti', boost: 'Kokoa kunnon boosti' } satisfies Record<PathId, string>,
   back: { okkuva: 'Kaikki palvelut', hades: 'Kaikki palvelut', boost: 'Kaikki palvelut' } satisfies Record<PathId, string>,
   eyebrow: { okkuva: 'Okkuva · Digimarkkinointi', hades: 'Hades Design · Verkkosivut', boost: 'Okkuva × Hades Design' } satisfies Record<PathId, string>,
   continue: 'Jatka yhteenvetoon',
@@ -36,10 +36,12 @@ export const configuratorCopy = {
       cardShop: 'Ylläpito ja automaattiset Facebook-päivitykset – sisältää verkkokaupan',
       recommended: 'Suositeltu',
     },
-    monthly: { title: 'Kuukausipalvelut', help: 'Kuukausimaksuihin ei koske Kunnon boosti -alennus.' },
+    monthly: { title: 'Kuukausipalvelut', help: 'Kuukausimaksuihin ei koske kunnon boosti -alennus.' },
     okkuvaPanel: 'Digimarkkinointi · Okkuva',
     hadesPanel: 'Verkkosivut · Hades Design',
   },
+  /** OP-37: useamman videon tilauksessa kaikki videot kuvataan samana päivänä. */
+  sameDayNote: 'Kun valitset useamman kuin yhden videon, kaikkien videoiden on oltava kuvattavissa samana kuvauspäivänä.',
   danielLabel: 'Daniel esiintyy videolla',
   adRightsLabel: 'Mainosoikeudet 6 kk',
   perVideoUnit: (price: string, videos: number) => `/ ${videos} ${videos === 1 ? 'video' : 'videota'} · ${price}/video`,

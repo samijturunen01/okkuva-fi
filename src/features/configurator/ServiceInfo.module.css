@@ -27,6 +27,22 @@
   color: var(--accent-text);
 }
 
+/* Oranssi korostus (OP-37: automaattisten Facebook-päivitysten lisätiedot) – sama toimintaväri kuin CTA:ssa. */
+.moreAccent {
+  background: var(--action-bg);
+  box-shadow: none;
+  color: var(--action-ink);
+}
+
+.moreAccent:hover {
+  box-shadow: var(--glow);
+  filter: brightness(1.04);
+}
+
+.moreAccent svg {
+  color: currentColor;
+}
+
 /* Valinnan alle ilmestyvä tieto */
 .selected {
   display: grid;

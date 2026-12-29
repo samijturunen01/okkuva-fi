@@ -14,11 +14,11 @@ import styles from './ServiceInfo.module.css'
  * yhteydessä – lyhyt "Mitä saat" -tieto ilmestyy, kun palvelu valitaan, ja tarkemmat tiedot avautuvat
  * "Lisätietoja"-painikkeesta modaalidialogiin (natiivi <dialog>, fokus palaa painikkeeseen).
  */
-export function MoreInfo({ id, label, context, title, children }: { id: string; label: string; context?: string; title: string; children: ReactNode }) {
+export function MoreInfo({ id, label, context, title, tone, children }: { id: string; label: string; context?: string; title: string; tone?: 'accent'; children: ReactNode }) {
   const [open, setOpen] = useState(false)
   return (
     <>
-      <button type="button" className={styles.moreButton} onClick={() => setOpen(true)} aria-haspopup="dialog" id={`${id}-painike`}>
+      <button type="button" className={tone === 'accent' ? `${styles.moreButton} ${styles.moreAccent}` : styles.moreButton} onClick={() => setOpen(true)} aria-haspopup="dialog" id={`${id}-painike`}>
         <Icon name="info" size={18} /> {label}
         {context && <span className="sr-only">: {context}</span>}
       </button>

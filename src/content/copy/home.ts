@@ -4,7 +4,7 @@
  */
 export const home = {
   title: 'Digimarkkinointia ja verkkosivuja edullisesti',
-  lead: 'Valitse palvelu, kokoa paketti ja näe hinta heti. Palaveri on maksuton ja sitoumukseton.',
+  lead: 'Valitse palvelu, kokoa paketti ja näe hinta heti. Palaveri on maksuton.',
   guide: ['Valitse palvelu', 'Kokoa paketti', 'Varaa palaveri'],
   portalsLabel: 'Palvelut',
   portals: {
@@ -28,7 +28,7 @@ export const home = {
       description: 'Verkkosivut ja digimarkkinointi yhdessä – yksi kokonaisuus ja yksi maksuton palaveri.',
       badge: '−20 % kaikista kertaluonteisista hinnoista',
       conditions: ['Verkkosivut Hades Designilta', 'Vähintään yksi Okkuvan palvelu', '90 minuutin maksuton palaveri'],
-      cta: 'Kokoa Kunnon boosti',
+      cta: 'Kokoa kunnon boosti',
       okkuvaPanel: 'Digimarkkinointi',
       hadesPanel: 'Verkkosivut',
     },

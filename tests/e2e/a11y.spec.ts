@@ -85,7 +85,7 @@ test('axe: palvelutietojen dialogit (OP-32, OP-33) auki; Esc sulkee ja fokus pal
   await page.keyboard.press('Escape')
   await expect(talos).toBeFocused()
   await page.goto('/kunnon-boosti')
-  const boost = page.getByRole('button', { name: 'Lisätietoja Kunnon boostista' })
+  const boost = page.getByRole('button', { name: 'Lisätietoja kunnon boostista' })
   await boost.click()
   await expect(page.getByRole('dialog', { name: /Kunnon boosti/ })).toBeVisible()
   await axe(page, 'Kunnon boosti -dialogi')

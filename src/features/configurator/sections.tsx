@@ -77,6 +77,23 @@ export function SectionBlock({
 }
 
 /** 1 UGC-markkinointi: radioryhmä Ei videoita · 1 · 3 · 5 (UX_FLOW.md §4.2). */
+/** Okkuvan videoiden kokonaismäärä: UGC-videot + valitut kaupallisen yhteistyön videot. */
+function okkuvaVideoCount(selection: Selection): number {
+  return selection.ugc.videos + Number(selection.collab.interview.selected) + Number(selection.collab.destination.selected)
+}
+
+/**
+ * Useampi video → kaikki kuvataan samana kuvauspäivänä (omistajan päätös 29.12.2026, OP-37).
+ * Näytetään kerran: UGC-osiossa, jos UGC-videoita on useampi, muuten kaupallisen yhteistyön osiossa.
+ */
+function SameDayNote() {
+  return (
+    <Notice tone="info" className={styles.sameDay}>
+      {t.sameDayNote}
+    </Notice>
+  )
+}
+
 export function UgcSection({ selection, dispatch, disabled, notices, number, invalid, errorText }: SectionProps & { number?: number; errorText?: string }) {
   const videos = selection.ugc.videos
   const options: UgcVideoCount[] = [0, 1, 3, 5]
@@ -125,6 +142,7 @@ export function UgcSection({ selection, dispatch, disabled, notices, number, inv
         </div>
       </fieldset>
       {videos > 0 && <SelectedInfo service="ugc" />}
+      {videos > 1 && <SameDayNote />}
       {videos > 0 && (
         <div className={styles.subBlock} id="osio-ugc-lisat">
           <h3 className={styles.subTitle}>{t.sections.ugcAddons.title}</h3>
@@ -200,6 +218,7 @@ export function CollabSection({ selection, dispatch, disabled, number }: Section
         </div>
       </fieldset>
       {(selection.collab.interview.selected || selection.collab.destination.selected) && <SelectedInfo service="collab" />}
+      {selection.ugc.videos <= 1 && okkuvaVideoCount(selection) > 1 && <SameDayNote />}
       <details className={styles.details} id="lisalaskutus">
         <summary>
           <Icon name="chevron-down" size={18} /> {t.sections.collab.howTitle}
@@ -242,7 +261,12 @@ export function WebsiteTypeSection({ selection, dispatch, disabled, number, inva
             onChange={() => dispatch({ type: 'selectWebsiteType', value: 'multi-page' })}
             title={i['site-multi-page'].label}
             price={formatEuros(i['site-multi-page'].unitCents)}
-            description={hadesInfo.size.multiPage.text}
+            description={
+              <span className={styles.careLists}>
+                <span>{hadesInfo.size.multiPage.text}</span>
+                <span className={styles.pageLimit}>{hadesInfo.size.multiPage.limit}</span>
+              </span>
+            }
           />
         </div>
       </fieldset>
@@ -342,7 +366,7 @@ export function CareSection({ selection, dispatch, disabled, notices, number, su
         }
       />
       <div>
-        <MoreInfo id="lisatiedot-facebook" label={hadesInfo.care.talosButton} title={hadesInfo.care.talosSheetTitle}>
+        <MoreInfo id="lisatiedot-facebook" tone="accent" label={hadesInfo.care.talosButton} title={hadesInfo.care.talosSheetTitle}>
           <TalosExplainer inDialog />
         </MoreInfo>
       </div>

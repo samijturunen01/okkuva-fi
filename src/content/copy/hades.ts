@@ -6,7 +6,11 @@ export const hadesInfo = {
   lead: 'Hades Design suunnittelee ja toteuttaa yrityksille selkeät, nopeat ja myyntiä tukevat verkkosivut. Valinnaisella ylläpidolla sivusi pysyvät ajan tasalla myös silloin, kun julkaiset uutiset vain Facebookissa.',
   size: {
     onePage: { text: 'Yksi selkeä sivu, jolla kerrotaan yrityksestä, palveluista ja yhteystiedoista. Sopii, kun asiakkaasi tarvitsevat nopeasti olennaisen.' },
-    multiPage: { text: 'Omat sivut palveluille ja muulle sisällölle. Sopii, kun palveluita on useampi tai haluat erottua hauissa useammalla aiheella.' },
+    multiPage: {
+      text: 'Omat sivut palveluille ja muulle sisällölle. Sopii, kun palveluita on useampi tai haluat erottua hauissa useammalla aiheella.',
+      /** Omistajan päätös 29.12.2026 (OP-37). */
+      limit: 'Hintaan sisältyy enintään 10 sivua. Jokainen 10 sivun ylittävä sivu 100 € + alv.',
+    },
   },
   addons: {
     items: {

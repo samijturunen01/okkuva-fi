@@ -144,7 +144,7 @@ export const routes: readonly AppRouteDef[] = defineRoutes(
       id: 'not-found',
       path: '/404',
       title: `Sivua ei löytynyt | ${BRAND}`,
-      description: 'Etsimääsi sivua ei löytynyt. Valitse palvelu: digimarkkinointi, verkkosivut tai Kunnon boosti.',
+      description: 'Etsimääsi sivua ei löytynyt. Valitse palvelu: digimarkkinointi, verkkosivut tai kunnon boosti.',
       theme: 'duo',
       analyticsName: 'not-found',
       indexable: false,
