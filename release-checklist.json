@@ -14,7 +14,7 @@
     { "id": "J10", "type": "kova", "title": "Okkuvan Google-tili: 2FA, Apps Script valtuutettu ja käyttöönotettu", "refs": "G-N7", "status": "open", "by": "", "date": "", "note": "" },
     { "id": "J11", "type": "kova", "title": "Turnstile-tuotantowidget ja Cloudflare-pääsy", "refs": "G-T6", "status": "open", "by": "", "date": "", "note": "" },
     { "id": "J12", "type": "kova", "title": "Okkuvan logo (vektori tai hyväksytty jäljitys)", "refs": "G-A1", "status": "open", "by": "", "date": "", "note": "" },
-    { "id": "J13", "type": "materiaalikohtainen", "title": "Referenssien ja videoiden oikeudet (asiakkaat, esiintyjät, musiikki), tekstitykset", "refs": "G-A2, G-A3, G-R3, G-N5", "status": "open", "by": "", "date": "", "note": "Vahvistamattomat referenssit eivät näy tuotannossa (check-references)." },
+    { "id": "J13", "type": "materiaalikohtainen", "title": "Referenssien ja videoiden oikeudet (asiakkaat, esiintyjät, musiikki), tekstitykset", "refs": "G-A2, G-A3, G-R3, G-N5", "status": "ok", "by": "omistaja", "date": "2026-12-29", "note": "Omistaja vahvisti kaikkien 11 referenssin oikeudet; puheelliset videot tekstitetty kuvaan." },
     { "id": "J14", "type": "kova", "title": "TESTING §10–§11 portit vihreinä; Lighthouse-budjetit; axe 0 rikkomusta", "refs": "TESTING", "status": "open", "by": "", "date": "", "note": "" },
     { "id": "J15", "type": "kova", "title": "Googlen kiintiöt ja GitHub Pagesin rajat tarkistettu uudelleen julkaisuviikolla", "refs": "EMAIL_BACKEND §7, DEPLOYMENT §7", "status": "open", "by": "", "date": "", "note": "" }
   ]

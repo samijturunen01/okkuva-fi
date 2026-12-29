@@ -2,21 +2,22 @@
  * KESKITETTY REFERENSSITIETOLÄHDE (R-X8, REFERENCE_SYSTEM.md §6 lähtöinventaario).
  *
  * Uuden referenssin lisääminen on datamuutos – käyttöliittymäkomponentteja ei muuteta (R-X9).
- * Ohje: REFERENCE_SYSTEM.md §8. Kaikki alla olevat ovat tilassa `ready`: ne näkyvät vain
- * esikatselussa merkinnällä "Oikeudet vahvistamatta", kunnes käyttöoikeudet on vahvistettu
- * (G-R3, G-A3) ja tila vaihdetaan `published`iksi. Tuotantobuild ei näytä niitä eikä kopioi
- * niiden mediatiedostoja (scripts/build.mjs).
+ * Ohje: REFERENCE_SYSTEM.md §8. Kaikki alla olevat ovat tilassa `published`: omistaja vahvisti
+ * 29.12.2026 asiakkaiden, esiintyjien ja musiikin käyttöoikeudet okkuva.fi:n referenssikäyttöön
+ * (G-R3, G-A3, J13). Puheelliset videot on tekstitetty kuvaan (burned-in, tarkistettu 29.12.2026).
  *
  * Ei: konseptidemoja, vanhaa Okkuva-verkkosivureferenssiä, viihdekonsepteja, vahvistamattomia
  * VisitKarelia-tuloksia, katselulukuja ilman Danielin vahvistusta eikä vanhaa asiakaspalautetta (OP-28).
  */
 import type { Reference } from './types.ts'
 
-const UNVERIFIED_VIDEO = { status: 'unverified', scope: 'okkuva.fi:n referenssikäyttö', peopleConsent: false, musicCleared: false } as const
-const UNVERIFIED_SITE = { status: 'unverified', scope: 'okkuva.fi:n referenssikäyttö (kuvakaappaukset ja linkki)' } as const
+const VERIFIED = { status: 'verified', verifiedAt: '2026-12-29', verifiedBy: 'omistaja', evidence: 'Omistajan kirjallinen vahvistus 29.12.2026' } as const
+const VERIFIED_VIDEO = { ...VERIFIED, scope: 'okkuva.fi:n referenssikäyttö', peopleConsent: true, musicCleared: true } as const
+const VERIFIED_SITE = { ...VERIFIED, scope: 'okkuva.fi:n referenssikäyttö (kuvakaappaukset ja linkki)' } as const
 
+/** Puheelliset videot: tekstitys poltettu kuvaan; puheettomat (musiikki) eivät tarvitse tekstitystä. */
 const video = (key: string, durationSec: number, hasSpeech: boolean) =>
-  ({ key, durationSec, aspect: '9:16', hasSpeech, audio: 'original', captions: 'unverified' }) as const
+  ({ key, durationSec, aspect: '9:16', hasSpeech, audio: 'original', captions: hasSpeech ? 'burned-in' : 'not-needed' }) as const
 
 export const REFERENCES: readonly Reference[] = [
   {
@@ -34,9 +35,9 @@ export const REFERENCES: readonly Reference[] = [
     },
     links: [{ label: 'Katso sivusto', url: 'https://pielisenlumo.net', kind: 'website' }],
     order: 1,
-    status: 'ready',
-    rights: UNVERIFIED_SITE,
-    internalNotes: 'Asiakkaan lupa uuden sivuston referenssikäyttöön (G-R3). Kuvakaappaukset otettava uudelleen ennen julkaisua.',
+    status: 'published',
+    rights: VERIFIED_SITE,
+    internalNotes: 'Asiakkaan lupa vahvistettu 29.12.2026 (G-R3). Kuvakaappaukset 14.10.2026 – päivitä, jos sivusto muuttuu.',
   },
   {
     id: 'kuljetus-jumppanen',
@@ -53,9 +54,9 @@ export const REFERENCES: readonly Reference[] = [
     },
     links: [{ label: 'Katso sivusto', url: 'https://kuljetusjumppanen.fi/', kind: 'website' }],
     order: 2,
-    status: 'ready',
-    rights: UNVERIFIED_SITE,
-    internalNotes: 'Asiakkaan lupa (G-R3).',
+    status: 'published',
+    rights: VERIFIED_SITE,
+    internalNotes: 'Asiakkaan lupa vahvistettu 29.12.2026 (G-R3).',
   },
   {
     id: 'pulla-puoti',
@@ -68,9 +69,9 @@ export const REFERENCES: readonly Reference[] = [
     formatLabel: 'Yrityshaastattelu',
     media: { video: video('pulla-puoti', 75.9, true) },
     order: 1,
-    status: 'ready',
-    rights: UNVERIFIED_VIDEO,
-    internalNotes: 'Esiintyjien suostumus ja musiikki (G-A3). Näyttökertaluku vain Danielin vahvistamana results-kenttään.',
+    status: 'published',
+    rights: VERIFIED_VIDEO,
+    internalNotes: 'Esiintyjien suostumus ja musiikki vahvistettu 29.12.2026 (G-A3). Näyttökertaluku vain Danielin vahvistamana results-kenttään.',
   },
   {
     id: 'pulla-puoti-2',
@@ -83,8 +84,8 @@ export const REFERENCES: readonly Reference[] = [
     formatLabel: 'Yrityshaastattelu',
     media: { video: video('pulla-puoti-2', 89.1, true) },
     order: 2,
-    status: 'ready',
-    rights: UNVERIFIED_VIDEO,
+    status: 'published',
+    rights: VERIFIED_VIDEO,
   },
   {
     id: 'turtiaisen-kioski',
@@ -97,8 +98,8 @@ export const REFERENCES: readonly Reference[] = [
     formatLabel: 'Yrityshaastattelu',
     media: { video: video('turtiaisen-kioski', 86.4, true) },
     order: 3,
-    status: 'ready',
-    rights: UNVERIFIED_VIDEO,
+    status: 'published',
+    rights: VERIFIED_VIDEO,
     internalNotes: 'Yrittäjän oma myyntiarvio vain alkuperäisellä varauksella tai ei lainkaan.',
   },
   {
@@ -112,8 +113,8 @@ export const REFERENCES: readonly Reference[] = [
     formatLabel: 'Yrityshaastattelu',
     media: { video: video('herkkupaja', 65.5, true) },
     order: 4,
-    status: 'ready',
-    rights: UNVERIFIED_VIDEO,
+    status: 'published',
+    rights: VERIFIED_VIDEO,
   },
   {
     id: 'kioski-70-luku',
@@ -125,9 +126,9 @@ export const REFERENCES: readonly Reference[] = [
     formatLabel: 'Haastattelu',
     media: { video: video('kioski-70-luku', 49.4, true) },
     order: 5,
-    status: 'ready',
-    rights: UNVERIFIED_VIDEO,
-    internalNotes: 'Asiakkaan lupa (G-A3). Ei VisitKarelia-tuloslukuja (OP-28).',
+    status: 'published',
+    rights: VERIFIED_VIDEO,
+    internalNotes: 'Asiakkaan lupa vahvistettu 29.12.2026 (G-A3). Ei VisitKarelia-tuloslukuja (OP-28).',
   },
   {
     id: 'paateri-koli',
@@ -140,8 +141,8 @@ export const REFERENCES: readonly Reference[] = [
     formatLabel: 'Kohde-esittely',
     media: { video: video('paateri-koli', 68.9, true) },
     order: 6,
-    status: 'ready',
-    rights: UNVERIFIED_VIDEO,
+    status: 'published',
+    rights: VERIFIED_VIDEO,
   },
   {
     id: 'liekinheitin-kirkossa',
@@ -153,9 +154,9 @@ export const REFERENCES: readonly Reference[] = [
     formatLabel: 'Esitys',
     media: { video: video('liekinheitin-kirkossa', 56.9, false) },
     order: 7,
-    status: 'ready',
-    rights: UNVERIFIED_VIDEO,
-    internalNotes: 'Musiikin käyttöoikeus omalla sivustolla erityisesti tarkistettava (G-A3).',
+    status: 'published',
+    rights: VERIFIED_VIDEO,
+    internalNotes: 'Musiikin käyttöoikeus omalla sivustolla vahvistettu 29.12.2026 (G-A3).',
   },
   {
     id: 'karjalainen-kansanmusiikki',
@@ -167,9 +168,9 @@ export const REFERENCES: readonly Reference[] = [
     formatLabel: 'Tapahtuma',
     media: { video: video('karjalainen-kansanmusiikki', 35.0, false) },
     order: 8,
-    status: 'ready',
-    rights: UNVERIFIED_VIDEO,
-    internalNotes: 'Musiikin käyttöoikeus (G-A3).',
+    status: 'published',
+    rights: VERIFIED_VIDEO,
+    internalNotes: 'Musiikin käyttöoikeus vahvistettu 29.12.2026 (G-A3).',
   },
   {
     id: 'kekrijuhla',
@@ -181,7 +182,7 @@ export const REFERENCES: readonly Reference[] = [
     formatLabel: 'Tapahtuma',
     media: { video: video('kekrijuhla', 61.0, true) },
     order: 9,
-    status: 'ready',
-    rights: UNVERIFIED_VIDEO,
+    status: 'published',
+    rights: VERIFIED_VIDEO,
   },
 ]
