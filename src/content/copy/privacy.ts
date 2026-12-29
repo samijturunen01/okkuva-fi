@@ -1,8 +1,8 @@
 /**
  * Tietosuojaselosteen rakenne (SECURITY_PRIVACY.md §6.3, Starter S25-periaate): teksti generoidaan
- * asetuksista ja buildin todellisista integraatioista, jotta se ei jää jälkeen. LUONNOS – rekisterinpitäjä
- * (G-L1), virallinen nimi (G-L2) ja säilytysaika (G-N4) ovat avoimia; verify-deploy estää
- * tuotantojulkaisun, kunnes ne on asetettu (DEPLOYMENT.md §6 J1–J3).
+ * asetuksista ja buildin todellisista integraatioista, jotta se ei jää jälkeen. Rekisterinpitäjä,
+ * oikeusperuste ja säilytysaika: site.config.ts → privacy (OP-38). Jos jokin on null, seloste näyttää
+ * merkinnän OPEN_MARK ja verify-deploy estää tuotantojulkaisun.
  */
 import type { SiteConfig } from '../../../site.config'
 
@@ -28,7 +28,12 @@ export function privacySections({ site, turnstile, analytics }: PrivacyInput): P
     {
       title: '1. Rekisterinpitäjä ja yhteystiedot',
       paragraphs: c
-        ? [`${c.name} (Y-tunnus ${c.businessId}), ${c.email}.`]
+        ? c.joint
+          ? [
+              `Rekisterinpitäjinä toimivat yhdessä ${c.joint.map((j) => `${j.name} (Y-tunnus ${j.businessId})`).join(' ja ')}. Ne vastaavat yhdessä sivuston kautta lähetettyjen pyyntöjen käsittelystä.`,
+              `Yhteydenotot tietosuoja-asioissa: ${c.email}. Voit käyttää oikeuksiasi kumpaa tahansa rekisterinpitäjää kohtaan.`,
+            ]
+          : [`${c.name} (Y-tunnus ${c.businessId}), ${c.email}.`]
         : [
             `${OPEN_MARK} Rekisterinpitäjä vahvistetaan ennen sivuston julkaisua (G-L1).`,
             `Sivustoa ylläpitävät ${okk.name} (Y-tunnus ${okk.businessId}) ja ${hades.name} (Y-tunnus ${hades.businessId}). Tietosuoja-asioissa voit ottaa yhteyttä osoitteeseen ${site.contactEmail}.`,
@@ -47,7 +52,7 @@ export function privacySections({ site, turnstile, analytics }: PrivacyInput): P
       title: '3. Käsittelyn tarkoitus ja peruste',
       paragraphs: [
         'Käsittelemme tietoja palaveripyynnön tai yhteydenoton hoitamiseksi, sinuun yhteyden ottamiseksi ja tarjouksen valmistelemiseksi. Henkilötiedottomalla alkuperätiedolla seuraamme, mistä yhteydenotot tulevat.',
-        `${OPEN_MARK} Käsittelyn oikeusperuste vahvistetaan rekisterinpitäjän päätöksellä (tyypillisesti sopimusta edeltävät toimet pyynnöstäsi ja oikeutettu etu yritysten välisessä yhteydenpidossa).`,
+        site.privacy.legalBasis ?? `${OPEN_MARK} Käsittelyn oikeusperuste vahvistetaan rekisterinpitäjän päätöksellä (tyypillisesti sopimusta edeltävät toimet pyynnöstäsi ja oikeutettu etu yritysten välisessä yhteydenpidossa).`,
       ],
     },
     {
@@ -55,7 +60,7 @@ export function privacySections({ site, turnstile, analytics }: PrivacyInput): P
       items: [
         `${okk.name} vastaanottaa kaikki pyynnöt sähköpostiin ${site.contactEmail}.`,
         `${hades.name}: verkkosivuja ja kunnon boostia koskevista pyynnöistä Okkuva välittää tarvittavat tiedot.`,
-        'Google (Gmail ja Google Apps Script): pyynnön vastaanotto ja sähköpostit.',
+        `Google (Gmail ja Google Apps Script): lomakkeen käsittely ja sähköpostit. Ilmoitus- ja vahvistusviestit lähetetään ${hades.name}in Google-tilin kautta, jonka lähetettyihin viesteihin niistä jää kopio.`,
         ...(turnstile ? ['Cloudflare (Turnstile): lomakkeen roskapostisuojaus lomaketta käytettäessä (Cloudflare Turnstile Privacy Addendum).'] : []),
         'GitHub (GitHub Pages): sivuston hosting; GitHub kirjaa kävijöiden IP-osoitteita tietoturvasyistä.',
       ],

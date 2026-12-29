@@ -33,7 +33,7 @@ export const PATH_BRANDS: Readonly<Record<PathId, string>> = {
 
 export const footer = {
   okkuva: { name: site.companies.okkuva.name, businessId: site.companies.okkuva.businessId, email: site.companies.okkuva.email },
-  hades: { name: site.companies.hades.name, businessId: site.companies.hades.businessId, url: site.companies.hades.url, urlLabel: 'hadesdesign.fi' },
+  hades: { name: site.companies.hades.name, businessId: site.companies.hades.businessId, email: site.companies.hades.email },
   privacy: 'Tietosuojaseloste',
   contact: 'Muu yhteydenotto',
   contactHint: 'räätälöity videotuotanto, videosarjan sponsorointi',

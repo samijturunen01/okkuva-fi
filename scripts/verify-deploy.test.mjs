@@ -40,7 +40,8 @@ describe('verify-deploy', () => {
   })
 
   it('luonnostilainen seloste, puuttuva rekisterinpitäjä ja säilytysaika estävät tuotannon', () => {
-    const r = verifyDeploy({ site, build: prodBuild, dir: dist({ privacy: '[Avoin ennen julkaisua] Rekisterinpitäjä' }), checklist: checklistAll(), health, coreHash: 'h' })
+    const draftSite = { ...site, privacy: { ...site.privacy, controller: null, legalBasis: null, retention: null } }
+    const r = verifyDeploy({ site: draftSite, build: prodBuild, dir: dist({ privacy: '[Avoin ennen julkaisua] Rekisterinpitäjä' }), checklist: checklistAll(), health, coreHash: 'h' })
     expect(r.errors.join('\n')).toMatch(/avoimia kohtia[\s\S]*controller[\s\S]*retention/)
     expect(verifyDeploy({ site: readySite, build: prodBuild, dir: dist({ privacy: null }), checklist: checklistAll(), health, coreHash: 'h' }).errors.join()).toMatch(/tietosuojaseloste\.html puuttuu/)
   })
@@ -64,11 +65,12 @@ describe('verify-deploy', () => {
     expect(checkChecklist(null).errors).toHaveLength(1)
   })
 
-  it('repositorion release-checklist.json: kaikki J1–J15, kovat avoinna (julkaisua ei ole hyväksytty)', async () => {
+  it('repositorion release-checklist.json: kaikki J1–J15 kuitattu (omistajan julkaisulupa 29.12.2026)', async () => {
     const { readFileSync } = await import('node:fs')
     const list = JSON.parse(readFileSync('release-checklist.json', 'utf8'))
     expect(list.criteria.map((c) => c.id)).toEqual(Array.from({ length: 15 }, (_, i) => `J${i + 1}`))
-    expect(checkChecklist(list).errors.length).toBeGreaterThan(0)
+    expect(list.criteria.every((c) => c.status !== 'open' && c.by && c.date)).toBe(true)
+    expect(checkChecklist(list).errors).toEqual([])
     expect(coreHashOf()).toMatch(/^[0-9a-f]{64}$/)
   })
 })

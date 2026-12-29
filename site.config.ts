@@ -52,11 +52,13 @@ export interface SiteConfig {
   danielChannels: { instagram: string; facebook: string; tiktok: string }
   privacy: {
     /**
-     * Rekisterinpitäjä (G-L1) – AVOIN. null = selosteessa näkyy esikatselussa merkintä
-     * "Rekisterinpitäjä vahvistetaan ennen julkaisua"; verify-deploy estää tuotantojulkaisun.
+     * Rekisterinpitäjä (G-L1). null = selosteessa näkyy merkintä "vahvistetaan ennen julkaisua"
+     * ja verify-deploy estää tuotantojulkaisun. `joint` = yhteisrekisterinpitäjät (OP-38).
      */
-    controller: { name: string; businessId: string; email: string } | null
-    /** Pyyntöjen säilytysaika Gmailissa (G-N4) – AVOIN. */
+    controller: { name: string; businessId: string; email: string; joint?: ReadonlyArray<{ name: string; businessId: string }> } | null
+    /** Käsittelyn oikeusperuste (OP-38). null = avoin. */
+    legalBasis: string | null
+    /** Pyyntöjen säilytysaika (G-N4, OP-38). null = avoin. */
     retention: string | null
     /** Selosteen versio ja päivityspäivä. */
     version: string
@@ -102,7 +104,8 @@ export const site: SiteConfig = {
       businessId: '3578899-3',
       email: 'contact.hadesdesign@gmail.com',
       phone: '',
-      url: 'https://hadesdesign.fi/',
+      /** hadesdesign.fi ohjautuu 29.12.2026 alkaen tänne (301, Cloudflare). */
+      url: 'https://okkuva.fi/verkkosivut',
       sameAs: [],
     },
   },
@@ -112,10 +115,22 @@ export const site: SiteConfig = {
     tiktok: '',
   },
   privacy: {
-    controller: null,
-    retention: null,
-    version: '0.1-luonnos',
-    updated: '2026-12-14',
+    /** OP-38 (29.12.2026): omistaja antoi selosteen kirjoittamisen Clauden tehtäväksi – tarkistettava. */
+    controller: {
+      name: 'Okkuva ja Hades Design (yhteisrekisterinpitäjät)',
+      businessId: '3457728-9 ja 3578899-3',
+      email: 'okkuvalle@gmail.com',
+      joint: [
+        { name: 'Okkuva', businessId: '3457728-9' },
+        { name: 'Hades Design', businessId: '3578899-3' },
+      ],
+    },
+    legalBasis:
+      'Käsittely perustuu pyyntöösi perustuviin, mahdollista sopimusta edeltäviin toimiin (EU:n yleinen tietosuoja-asetus, 6 artiklan 1 kohdan b alakohta) sekä rekisterinpitäjien oikeutettuun etuun hoitaa yritysten välistä yhteydenpitoa ja tarjouspyyntöjä (6 artiklan 1 kohdan f alakohta).',
+    retention:
+      'Palaveripyynnöt, yhteydenotot ja niihin liittyvä sähköpostiviestintä säilytetään enintään 12 kuukautta viimeisestä yhteydenpidosta, minkä jälkeen ne poistetaan. Jos pyynnöstä syntyy asiakassuhde, tietoja säilytetään asiakassuhteen ajan ja niin kauan kuin laki (esimerkiksi kirjanpitolaki) edellyttää.',
+    version: '1.0',
+    updated: '2026-12-29',
   },
   seo: {
     titleTemplate: '%s',

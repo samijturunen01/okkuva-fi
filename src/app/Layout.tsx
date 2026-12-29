@@ -68,10 +68,7 @@ function SiteFooter() {
             {footer.okkuva.name} · Y-tunnus {footer.okkuva.businessId} · <a href={`mailto:${footer.okkuva.email}`}>{footer.okkuva.email}</a>
           </span>
           <span>
-            {footer.hades.name} · Y-tunnus {footer.hades.businessId} ·{' '}
-            <a href={footer.hades.url} rel="noopener">
-              {footer.hades.urlLabel}
-            </a>
+            {footer.hades.name} · Y-tunnus {footer.hades.businessId} · <a href={`mailto:${footer.hades.email}`}>{footer.hades.email}</a>
           </span>
         </p>
         <p className={styles.links}>
